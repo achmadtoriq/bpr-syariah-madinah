@@ -12,6 +12,7 @@ use App\Controllers\KarirController;
 use App\Controllers\ManagemenController;
 use App\Controllers\NewsController;
 use App\Controllers\ProdukController;
+use App\Controllers\SitemapController;
 use App\Controllers\UploadController;
 use App\Controllers\InboxController;
 use CodeIgniter\Router\RouteCollection;
@@ -21,6 +22,7 @@ use CodeIgniter\Router\RouteCollection;
  */
 /** Landing Route */
 $routes->get('/', [Home::class, 'index']);
+$routes->get('sitemap.xml', [SitemapController::class, 'index']);
 
 /* Tentang Kami */
 $routes->get('/profil', [AboutUsController::class, 'index']);
