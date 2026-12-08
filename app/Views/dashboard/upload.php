@@ -110,15 +110,27 @@
                 <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     <?php if (count($images) > 0): ?>
                         <?php foreach ($images as $value): ?>
-                            <div class="group relative overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200" x-data x-ref="img<?= $value['id'] ?>">
+                            <div class="group relative overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200" data-description="<?= esc($value['description'], 'attr') ?>" x-data="galleryImage(<?= (int) $value['id'] ?>, $el.dataset.description)" x-ref="img<?= $value['id'] ?>">
                                 <button
                                     @click.prevent="removeImage($refs.img<?= $value['id'] ?>, <?= $value['id'] ?>)"
                                     class="absolute right-2 top-2 z-10 inline-flex size-8 items-center justify-center rounded-full bg-white text-xs text-red-600 opacity-100 shadow transition hover:bg-red-50 md:opacity-0 md:group-hover:opacity-100">
                                     <i class="fa-solid fa-trash-can"></i>
                                 </button>
-                                <img src="<?= base_url($value['image_url']) ?>" alt="<?= esc($value['description']) ?>" class="aspect-[4/3] w-full object-cover">
+                                <img src="<?= base_url($value['image_url']) ?>" alt="<?= esc($value['description']) ?>" :alt="description" class="aspect-[4/3] w-full object-cover">
                                 <div class="p-3">
-                                    <p class="truncate text-sm font-semibold text-slate-800"><?= esc($value['description']) ?></p>
+                                    <div x-show="!editing">
+                                        <p class="truncate text-sm font-semibold text-slate-800" x-text="description"><?= esc($value['description']) ?></p>
+                                        <button type="button" @click="draft = description; editing = true; message = ''; $nextTick(() => $refs.descriptionInput.focus())" class="mt-2 text-xs font-bold text-emerald-700 hover:underline">Edit deskripsi</button>
+                                    </div>
+                                    <form x-show="editing" style="display: none;" @submit.prevent="save">
+                                        <label for="image-description-<?= (int) $value['id'] ?>" class="block text-xs font-bold text-slate-700">Deskripsi</label>
+                                        <input id="image-description-<?= (int) $value['id'] ?>" x-ref="descriptionInput" x-model="draft" type="text" required maxlength="255" :disabled="saving" class="mt-2 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900">
+                                        <div class="mt-2 flex gap-3">
+                                            <button type="submit" :disabled="saving" class="rounded-md bg-emerald-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50" x-text="saving ? 'Menyimpan…' : 'Simpan'">Simpan</button>
+                                            <button type="button" @click="editing = false; message = ''" :disabled="saving" class="text-xs font-bold text-slate-600">Batal</button>
+                                        </div>
+                                    </form>
+                                    <p x-show="message" x-text="message" role="status" class="mt-2 text-xs" :class="failed ? 'text-red-700' : 'text-emerald-700'"></p>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -134,6 +146,48 @@
 </main>
 
 <script>
+    function galleryImage(id, description) {
+        return {
+            description,
+            draft: description,
+            editing: false,
+            saving: false,
+            message: '',
+            failed: false,
+
+            async save() {
+                if (this.saving) return;
+                this.saving = true;
+                this.message = '';
+                this.failed = false;
+                try {
+                    const body = new FormData();
+                    body.append('description', this.draft);
+                    const response = await fetch('<?= base_url('upload/update') ?>/' + id, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body,
+                    });
+                    if (response.status === 401) {
+                        window.location.href = '<?= base_url('login') ?>';
+                        return;
+                    }
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.message || 'Deskripsi gagal disimpan.');
+                    this.description = data.description;
+                    this.editing = false;
+                    this.message = data.message;
+                } catch (error) {
+                    this.failed = true;
+                    this.message = error.message || 'Terjadi kesalahan. Silakan coba lagi.';
+                } finally {
+                    this.saving = false;
+                }
+            },
+        };
+    }
+
     function imageCropper() {
         return {
             imageUrl: null,

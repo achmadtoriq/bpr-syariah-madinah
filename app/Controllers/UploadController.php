@@ -61,6 +61,31 @@ class UploadController extends BaseController
         ]);
     }
 
+    public function update($id)
+    {
+        if (!$this->imageModel->find($id)) {
+            return $this->response->setStatusCode(404)
+                ->setJSON(['message' => 'Gambar tidak ditemukan.']);
+        }
+
+        $description = $this->request->getPost('description');
+        if (!is_string($description) || trim($description) === '' || mb_strlen(trim($description)) > 255) {
+            return $this->response->setStatusCode(422)
+                ->setJSON(['message' => 'Deskripsi wajib diisi, maksimal 255 karakter.']);
+        }
+
+        $description = trim($description);
+        if (!$this->imageModel->update($id, ['description' => $description])) {
+            return $this->response->setStatusCode(500)
+                ->setJSON(['message' => 'Deskripsi gagal disimpan. Silakan coba lagi.']);
+        }
+
+        return $this->response->setJSON([
+            'description' => $description,
+            'message' => 'Deskripsi berhasil diperbarui.',
+        ]);
+    }
+
     function delete($id)
     {
         $image = $this->imageModel->find($id);

@@ -55,6 +55,7 @@ $routes->group('/', function($routes) {
 
     $routes->get('upload', [UploadController::class, 'index']);
     $routes->post('upload/proses', [UploadController::class, 'proses']);
+    $routes->post('upload/update/(:num)', [UploadController::class, 'update'], ['filter' => 'auth']);
     $routes->delete('upload/delete/(:num)', [UploadController::class, 'delete']);
 
     $routes->get('artikel-list', [NewsController::class, 'index']);
