@@ -10,7 +10,7 @@
     },
     formatNumberInput(num) {
         if (!num && num !== 0) return '';
-        return num.toString().replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return num.toString().replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     },
     get marginRate() {
         if (this.tenor <= 12) return 0.085; // 8.5% p.a equivalent
@@ -233,7 +233,6 @@
                             <span>Rp 100 Juta</span>
                             <span>Rp 250 Juta</span>
                         </div>
-                    </div>
 
                     <!-- Preset Plafon Pills -->
                     <div class="flex flex-wrap gap-2">

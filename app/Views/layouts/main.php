@@ -66,6 +66,7 @@
             if (window.AOS) AOS.refresh();
         });
 
+        document.addEventListener('DOMContentLoaded', () => {
             if (window.jQuery && jQuery.fn.select2) {
                 jQuery('[data-select2]').each(function() {
                     const select = jQuery(this);
@@ -145,6 +146,7 @@
         .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
             background-color: #2563eb;
         }
+    </style>
     <!-- 💬 FLOATING WHATSAPP BUTTON -->
     <div x-data="{ openWa: false }" class="fixed bottom-6 right-6 z-50">
         <!-- Popup Menu -->

@@ -7,7 +7,7 @@
     },
     formatNumberInput(num) {
         if (!num && num !== 0) return '';
-        return num.toString().replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return num.toString().replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     },
     get indicativeRate() {
         if (this.tenor == 1) return 0.045; // 4.5% p.a equivalent
@@ -123,7 +123,6 @@
                             <span>Rp 50 Juta</span>
                             <span>Rp 100 Juta</span>
                         </div>
-                    </div>
 
                     <!-- Preset Nominal Pills -->
                     <div class="flex flex-wrap gap-2">
