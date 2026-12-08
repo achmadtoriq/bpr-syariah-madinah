@@ -6,7 +6,7 @@
                 <div class="flex items-center gap-3">
                     <img src="/assets/madinah.png" alt="Logo BPRS Syariah Madinah" class="h-10 w-auto bg-white p-2 rounded-xl shadow">
                     <div>
-                        <h3 class="font-bold text-white text-base">PT BPRS Syariah Madinah</h3>
+                        <h2 class="font-bold text-white text-base">PT BPRS Syariah Madinah</h2>
                         <p class="text-xs text-slate-400">Lamongan, Jawa Timur</p>
                     </div>
                 </div>
@@ -31,7 +31,7 @@
 
             <!-- Col 2: Navigasi / Tentang -->
             <div class="space-y-3">
-                <h4 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Tentang Kami</h4>
+                <h2 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Tentang Kami</h2>
                 <ul class="space-y-2 text-xs text-slate-400">
                     <li><a href="<?= base_url('/profil') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Profil Perusahaan</a></li>
                     <li><a href="<?= base_url('/managemen') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Manajemen</a></li>
@@ -43,7 +43,7 @@
 
             <!-- Col 3: Produk -->
             <div class="space-y-3">
-                <h4 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Produk Syariah</h4>
+                <h2 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Produk Syariah</h2>
                 <ul class="space-y-2 text-xs text-slate-400">
                     <li><a href="<?= base_url('/tabungan') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Tabungan Syariah</a></li>
                     <li><a href="<?= base_url('/deposito') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Deposito Mudharabah</a></li>
@@ -55,7 +55,7 @@
 
             <!-- Col 4: Trust & Protection Disclaimer -->
             <div class="space-y-4">
-                <h4 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Media Sosial</h4>
+                <h2 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Media Sosial</h2>
                 <div class="flex items-center gap-3">
                     <a href="https://www.instagram.com/bprsmadinahlamongan?igsh=bjZtNjljaTJxaTJ2" target="_blank" rel="noopener noreferrer" aria-label="Instagram BPRS Madinah" class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800 text-slate-300 hover:bg-blue-600 hover:text-white transition">
                         <i class="fa-brands fa-instagram text-base"></i>
@@ -77,7 +77,7 @@
         </div>
 
         <!-- Bottom Copyright & Disclaimer -->
-        <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+        <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
             <p>&copy; <?= date('Y') ?> PT BPRS Syariah Madinah Lamongan. All Rights Reserved.</p>
             <div class="flex items-center gap-6">
                 <span class="hover:text-slate-400 transition cursor-pointer">Syarat & Ketentuan</span>

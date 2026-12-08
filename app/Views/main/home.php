@@ -70,7 +70,7 @@
                                         <i class="fa-solid fa-vault text-2xl"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-bold text-slate-900 text-base">Deposito Mudharabah</h3>
+                                        <h2 class="font-bold text-slate-900 text-base">Deposito Mudharabah</h2>
                                         <p class="text-xs text-slate-500">Investasi Aman Syariah</p>
                                     </div>
                                 </div>
@@ -116,7 +116,7 @@
     <!-- 🛡️ TRUST & REGULATORY BADGES BAR -->
     <section class="bg-white py-8 border-y border-slate-200 shadow-sm overflow-hidden">
         <div class="mx-auto max-w-7xl px-5 md:px-8">
-            <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-400 mb-6">Lembaga Penjamin & Mitra Resmi Bank</p>
+            <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-600 mb-6">Lembaga Penjamin & Mitra Resmi Bank</p>
             <div class="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-8 opacity-90 hover:opacity-100 transition">
                 <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
                     <img src="/assets/ib_perbankan_syariah.png" alt="iB Perbankan Syariah" class="h-10 md:h-12 w-auto object-contain">
@@ -164,10 +164,10 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div class="space-y-6">
                             <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wide mb-2">Nominal Deposito (Rp)</label>
+                                <label for="deposito-nominal" class="block text-xs font-bold text-slate-300 uppercase tracking-wide mb-2">Nominal Deposito (Rp)</label>
                                 <div class="relative">
                                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-blue-400 font-bold text-base">Rp</span>
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(depositoNominal)" @input="let val = $event.target.value.replace(/\D/g, ''); depositoNominal = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(depositoNominal)" class="w-full bg-slate-900/80 border border-white/15 rounded-xl pl-12 pr-4 py-3 text-blue-400 font-bold text-lg focus:outline-none focus:border-blue-400 transition shadow-inner" />
+                                    <input id="deposito-nominal" type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(depositoNominal)" @input="let val = $event.target.value.replace(/\D/g, ''); depositoNominal = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(depositoNominal)" class="w-full bg-slate-900/80 border border-white/15 rounded-xl pl-12 pr-4 py-3 text-blue-400 font-bold text-lg focus:outline-none focus:border-blue-400 transition shadow-inner" />
                                 </div>
                                 <div class="flex flex-wrap gap-2 mt-3">
                                     <button @click="depositoNominal = 10000000" class="px-3 py-1 bg-white/10 hover:bg-white/20 rounded-lg text-xs text-slate-300 transition">10 Juta</button>
@@ -190,7 +190,7 @@
 
                         <!-- Result Box Deposito -->
                         <div class="rounded-2xl border border-blue-500/30 bg-blue-950/40 p-6 space-y-4">
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-blue-400">Hasil Estimasi Bagi Hasil</h4>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400">Hasil Estimasi Bagi Hasil</h3>
                             <div class="space-y-3">
                                 <div>
                                     <p class="text-xs text-slate-400">Perkiraan Bagi Hasil / Bulan</p>
@@ -213,10 +213,10 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div class="space-y-6">
                             <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wide mb-2">Jumlah Pembiayaan (Rp)</label>
+                                <label for="pembiayaan-nominal" class="block text-xs font-bold text-slate-300 uppercase tracking-wide mb-2">Jumlah Pembiayaan (Rp)</label>
                                 <div class="relative">
                                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-base">Rp</span>
-                                    <input type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(pembiayaanNominal)" @input="let val = $event.target.value.replace(/\D/g, ''); pembiayaanNominal = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(pembiayaanNominal)" class="w-full bg-slate-900/80 border border-white/15 rounded-xl pl-12 pr-4 py-3 text-amber-400 font-bold text-lg focus:outline-none focus:border-amber-400 transition shadow-inner" />
+                                    <input id="pembiayaan-nominal" type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(pembiayaanNominal)" @input="let val = $event.target.value.replace(/\D/g, ''); pembiayaanNominal = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(pembiayaanNominal)" class="w-full bg-slate-900/80 border border-white/15 rounded-xl pl-12 pr-4 py-3 text-amber-400 font-bold text-lg focus:outline-none focus:border-amber-400 transition shadow-inner" />
                                 </div>
                                 <div class="flex flex-wrap gap-2 mt-3">
                                     <button @click="pembiayaanNominal = 10000000" class="px-3 py-1 bg-white/10 hover:bg-white/20 rounded-lg text-xs text-slate-300 transition">10 Juta</button>
@@ -238,7 +238,7 @@
 
                         <!-- Result Box Pembiayaan -->
                         <div class="rounded-2xl border border-amber-500/30 bg-amber-950/40 p-6 space-y-4">
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Hasil Estimasi Angsuran Syariah</h4>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Hasil Estimasi Angsuran Syariah</h3>
                             <div class="space-y-3">
                                 <div>
                                     <p class="text-xs text-slate-400">Perkiraan Angsuran / Bulan</p>
@@ -304,10 +304,10 @@
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
                             <img src="/assets/produk/brosur_deposito.webp" alt="Produk Deposito BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                            <span class="absolute top-3 left-3 rounded-full bg-amber-600 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Mudharabah Mutlaqah</span>
+                            <span class="absolute top-3 left-3 rounded-full bg-amber-700 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Mudharabah Mutlaqah</span>
                         </div>
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Deposito Syariah</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Deposito Syariah</span>
                             <h3 class="mt-1 text-xl font-bold text-slate-900">Investasi Berjangka Bagi Hasil</h3>
                             <p class="mt-2 text-xs text-slate-600 leading-relaxed">Pengelolaan investasi dana berjangka dengan bagi hasil kompetitif, aman, dan transparan.</p>
                         </div>
@@ -318,7 +318,7 @@
                         </ul>
                     </div>
                     <div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between gap-3">
-                        <a href="<?= base_url('/deposito') ?>" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-amber-600 text-white text-xs font-bold transition">
+                        <a href="<?= base_url('/deposito') ?>" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-amber-700 text-white text-xs font-bold transition">
                             Detail Deposito <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>
@@ -329,10 +329,10 @@
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
                             <img src="/assets/produk/pembiayaan_murabahah.webp" alt="Produk Pembiayaan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                            <span class="absolute top-3 left-3 rounded-full bg-sky-600 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Murabahah / Jual Beli</span>
+                            <span class="absolute top-3 left-3 rounded-full bg-sky-700 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Murabahah / Jual Beli</span>
                         </div>
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Pembiayaan Syariah</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Pembiayaan Syariah</span>
                             <h3 class="mt-1 text-xl font-bold text-slate-900">Modal Usaha & Konsumtif</h3>
                             <p class="mt-2 text-xs text-slate-600 leading-relaxed">Dukungan modal pengembangan UMKM, kebutuhan renovasi rumah, atau kendaraan tanpa riba.</p>
                         </div>
@@ -343,7 +343,7 @@
                         </ul>
                     </div>
                     <div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between gap-3">
-                        <a href="<?= base_url('/pembiayaan') ?>" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white text-xs font-bold transition">
+                        <a href="<?= base_url('/pembiayaan') ?>" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-sky-700 text-white text-xs font-bold transition">
                             Detail Pembiayaan <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>
@@ -499,7 +499,7 @@
                             <div class="relative h-48 bg-slate-200 overflow-hidden">
                                 <img src="/assets/produk/tabungan_simpel.png" alt="Program Edukasi SimPel BPRS Madinah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase shadow-md">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold uppercase shadow-md">
                                     Kegiatan & CSR
                                 </span>
                             </div>
@@ -528,7 +528,7 @@
                             <div class="relative h-48 bg-slate-200 overflow-hidden">
                                 <img src="/assets/produk/brosur_deposito.webp" alt="Tips Investasi Deposito Syariah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-500 text-white text-[10px] font-extrabold uppercase shadow-md">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-800 text-white text-[10px] font-extrabold uppercase shadow-md">
                                     Tips Finansial
                                 </span>
                             </div>
@@ -606,7 +606,7 @@
                                 <i class="fa-solid fa-location-dot"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Alamat Kantor</h4>
+                                <h3 class="font-bold text-slate-900 text-sm">Alamat Kantor</h3>
                                 <p class="text-xs text-slate-600 mt-0.5">Jl. Lamongrejo No.77, Krajan, Jetis, Kec. Lamongan, Kab. Lamongan, Jawa Timur 62214</p>
                             </div>
                         </div>
@@ -616,7 +616,7 @@
                                 <i class="fa-solid fa-clock"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Jam Operasional Layanan</h4>
+                                <h3 class="font-bold text-slate-900 text-sm">Jam Operasional Layanan</h3>
                                 <p class="text-xs text-slate-600 mt-0.5">Senin - Jumat: 08.00 - 15.00 WIB (Sabtu & Minggu Libur)</p>
                             </div>
                         </div>
@@ -626,7 +626,7 @@
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Telepon & Layanan Nasabah</h4>
+                                <h3 class="font-bold text-slate-900 text-sm">Telepon & Layanan Nasabah</h3>
                                 <p class="text-xs text-slate-600 mt-0.5">(0322) 314 999 | Email: bank.madinah@gmail.com</p>
                             </div>
                         </div>
