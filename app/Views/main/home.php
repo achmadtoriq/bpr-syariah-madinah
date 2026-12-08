@@ -671,9 +671,9 @@
                 return this.hitungBagiHasilBulanan() * this.depositoTenor;
             },
 
-            // Estimasi margin murabahah flat per tahun ~ 9%
+            // Estimasi margin murabahah flat 1,75% per bulan
             hitungAngsuranPembiayaan() {
-                const marginTotal = this.pembiayaanNominal * (0.09 * (this.pembiayaanTenor / 12));
+                const marginTotal = this.pembiayaanNominal * 0.0175 * this.pembiayaanTenor;
                 const totalBayar = this.pembiayaanNominal + marginTotal;
                 return Math.round(totalBayar / this.pembiayaanTenor);
             },
