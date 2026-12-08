@@ -6,6 +6,7 @@
     <meta name="description" content="PT BPRS Syariah Madinah Lamongan - Bank Perbankan Syariah terpercaya untuk tabungan, deposito, dan pembiayaan syariah. Berizin & diawasi OJK serta peserta penjaminan LPS.">
     <meta name="keywords" content="BPRS Madinah, Bank Syariah Lamongan, Deposito Syariah, Tabungan Syariah, Pembiayaan Murabahah, Bank Lamongan">
     <title><?= esc($title ?? 'BPRS Syariah Madinah Lamongan - Perbankan Syariah Terpercaya') ?></title>
+    <link rel="canonical" href="<?= esc(base_url(trim(uri_string(), '/')), 'attr') ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="/assets/icon_madinah.ico" rel="shortcut icon" type="image/x-icon">
 
