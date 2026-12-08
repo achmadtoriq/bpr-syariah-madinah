@@ -194,6 +194,7 @@
                             <div class="space-y-3">
                                 <div>
                                     <p class="text-xs text-slate-400">Perkiraan Bagi Hasil / Bulan</p>
+                                    <p class="text-xs text-slate-400">Asumsi <?= number_format(config('Simulation')->annualDepositReturn * 100, 1, ',', '.') ?>% per tahun; hasil aktual mengikuti ketentuan bank.</p>
                                     <p class="text-2xl font-extrabold text-blue-400" x-text="formatRupiah(hitungBagiHasilBulanan())"></p>
                                 </div>
                                 <div class="border-t border-blue-500/20 pt-3">
@@ -245,6 +246,7 @@
                                     <p class="text-2xl font-extrabold text-amber-400" x-text="formatRupiah(hitungAngsuranPembiayaan())"></p>
                                 </div>
                                 <div class="border-t border-amber-500/20 pt-3">
+                                    <p class="text-xs text-slate-400">Margin simulasi: <?= number_format(config('Simulation')->monthlyFinancingMargin * 100, 2, ',', '.') ?>% flat per bulan</p>
                                     <p class="text-xs text-slate-400">Prinsip Akad</p>
                                     <p class="text-xs font-bold text-white">Murabahah / Jual Beli Flat Tanpa Denda Riba</p>
                                 </div>
@@ -278,7 +280,7 @@
                 <div class="group rounded-3xl bg-white p-7 shadow-sm border border-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-blue-500/40 flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
-                            <img width="1280" height="1173" loading="lazy" decoding="async" src="/assets/produk/brosur_tabungan.webp" alt="Produk Tabungan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img width="768" height="704" loading="lazy" decoding="async" src="/assets/produk/brosur_tabungan-card.webp" alt="Produk Tabungan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute top-3 left-3 rounded-full bg-blue-600 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Wadiah / Mudharabah</span>
                         </div>
                         <div>
@@ -303,7 +305,7 @@
                 <div class="group rounded-3xl bg-white p-7 shadow-sm border border-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-amber-500/40 flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
-                            <img width="1280" height="1173" loading="lazy" decoding="async" src="/assets/produk/brosur_deposito.webp" alt="Produk Deposito BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img width="768" height="704" loading="lazy" decoding="async" src="/assets/produk/brosur_deposito-card.webp" alt="Produk Deposito BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute top-3 left-3 rounded-full bg-amber-700 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Mudharabah Mutlaqah</span>
                         </div>
                         <div>
@@ -328,7 +330,7 @@
                 <div class="group rounded-3xl bg-white p-7 shadow-sm border border-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-sky-500/40 flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
-                            <img width="1080" height="1350" loading="lazy" decoding="async" src="/assets/produk/pembiayaan_murabahah.webp" alt="Produk Pembiayaan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img width="768" height="960" loading="lazy" decoding="async" src="/assets/produk/pembiayaan_murabahah-card.webp" alt="Produk Pembiayaan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute top-3 left-3 rounded-full bg-sky-700 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Murabahah / Jual Beli</span>
                         </div>
                         <div>
@@ -434,7 +436,7 @@
                             <div class="space-y-4">
                                 <!-- Image Header -->
                                 <div class="relative h-48 bg-slate-200 overflow-hidden">
-                                    <img width="800" height="450" loading="lazy" decoding="async" src="<?= !empty($art['thumbnail']) ? base_url($art['thumbnail']) : base_url('assets/rumah_bprs.jpg') ?>" alt="<?= esc($art['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
+                                    <img width="800" height="450" loading="lazy" decoding="async" src="<?= esc(\App\Libraries\SeoMetadata::articleImage($art['thumbnail'] ?? null), 'attr') ?>" alt="<?= esc($art['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
                                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
                                     <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-extrabold uppercase shadow-md">
                                         Perbankan Syariah
@@ -445,7 +447,7 @@
                                 <div class="px-6 space-y-3">
                                     <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
                                         <i class="fa-regular fa-calendar-check text-blue-600"></i>
-                                        <span><?= !empty($art['created_at']) ? date('d M Y', strtotime($art['created_at'])) : date('d M Y') ?></span>
+                                        <span><?= !empty($art['created_at']) ? date('d M Y', strtotime($art['created_at'])) : 'Tanggal belum tersedia' ?></span>
                                     </div>
                                     <h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-2 leading-snug">
                                         <?= esc($art['clean_title'] ?? $art['title']) ?>
@@ -526,7 +528,7 @@
                     <article class="bg-slate-50 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
                         <div class="space-y-4">
                             <div class="relative h-48 bg-slate-200 overflow-hidden">
-                                <img width="1280" height="1173" loading="lazy" decoding="async" src="/assets/produk/brosur_deposito.webp" alt="Tips Investasi Deposito Syariah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
+                                <img width="768" height="704" loading="lazy" decoding="async" src="/assets/produk/brosur_deposito-card.webp" alt="Tips Investasi Deposito Syariah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-800 text-white text-[10px] font-extrabold uppercase shadow-md">
                                     Tips Finansial
@@ -661,9 +663,9 @@
             pembiayaanNominal: 50000000,
             pembiayaanTenor: 24,
 
-            // Estimasi indikatif bagi hasil per tahun ~ 6.5%
+            // Asumsi estimasi bagi hasil tahunan dari konfigurasi simulasi
             hitungBagiHasilBulanan() {
-                const rateBulanan = (0.065) / 12;
+                const rateBulanan = <?= json_encode(config('Simulation')->annualDepositReturn) ?> / 12;
                 return Math.round(this.depositoNominal * rateBulanan);
             },
 
@@ -671,9 +673,9 @@
                 return this.hitungBagiHasilBulanan() * this.depositoTenor;
             },
 
-            // Estimasi margin murabahah flat 1,75% per bulan
+            // Asumsi margin flat bulanan dari konfigurasi simulasi
             hitungAngsuranPembiayaan() {
-                const marginTotal = this.pembiayaanNominal * 0.0175 * this.pembiayaanTenor;
+                const marginTotal = this.pembiayaanNominal * <?= json_encode(config('Simulation')->monthlyFinancingMargin) ?> * this.pembiayaanTenor;
                 const totalBayar = this.pembiayaanNominal + marginTotal;
                 return Math.round(totalBayar / this.pembiayaanTenor);
             },
@@ -689,12 +691,12 @@
 
             getWaLinkDeposito() {
                 const msg = `Halo CS BPRS Madinah, saya berminat membuka Deposito Mudharabah sebesar ${this.formatRupiah(this.depositoNominal)} dengan tenor ${this.depositoTenor} bulan. Mohon informasi lebih lanjut.`;
-                return `https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`;
+                return `https://wa.me/6282229995259?text=${encodeURIComponent(msg)}`;
             },
 
             getWaLinkPembiayaan() {
                 const msg = `Halo CS BPRS Madinah, saya berminat pengajuan Pembiayaan Syariah sebesar ${this.formatRupiah(this.pembiayaanNominal)} dengan tenor ${this.pembiayaanTenor} bulan. Mohon bantuan konsultasinya.`;
-                return `https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`;
+                return `https://wa.me/6282229995259?text=${encodeURIComponent(msg)}`;
             }
         }
     }

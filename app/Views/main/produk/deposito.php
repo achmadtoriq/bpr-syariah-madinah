@@ -10,10 +10,7 @@
         return num.toString().replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     },
     get indicativeRate() {
-        if (this.tenor == 1) return 0.045; // 4.5% p.a equivalent
-        if (this.tenor == 3) return 0.050; // 5.0% p.a equivalent
-        if (this.tenor == 6) return 0.055; // 5.5% p.a equivalent
-        return 0.060;                      // 6.0% p.a equivalent for 12 months
+        return <?= json_encode(config('Simulation')->annualDepositReturn) ?>;
     },
     get monthlyReturn() {
         return Math.round((this.nominal * this.indicativeRate) / 12);
@@ -83,7 +80,7 @@
                         <button @click="showImageModal = true" class="py-3 bg-slate-100 hover:bg-blue-50 text-blue-700 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-image"></i> Lihat Brosur Full
                         </button>
-                        <a :href="'https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20Deposito%20Syariah%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan'" target="_blank" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 cursor-pointer">
+                        <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20Deposito%20Syariah%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan'" target="_blank" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-sm"></i> Buka Deposito WA
                         </a>
                     </div>
@@ -111,13 +108,13 @@
                 <div class="md:col-span-7 space-y-6">
                     <!-- Nominal Slider & Input -->
                         <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-1">
-                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Nominal Penempatan Deposito</label>
+                            <label for="deposit-amount" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Nominal Penempatan Deposito</label>
                             <div class="relative w-full sm:w-56">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-700 font-bold text-xs">Rp</span>
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(nominal)" @input="let val = $event.target.value.replace(/\D/g, ''); nominal = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(nominal)" class="w-full bg-white border border-slate-300 focus:border-blue-600 rounded-xl pl-9 pr-3 py-1.5 text-blue-700 font-extrabold text-sm focus:outline-none transition shadow-sm text-right">
+                                <input id="deposit-amount" type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(nominal)" @input="let val = $event.target.value.replace(/\D/g, ''); nominal = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(nominal)" class="w-full bg-white border border-slate-300 focus:border-blue-600 rounded-xl pl-9 pr-3 py-1.5 text-blue-700 font-extrabold text-sm focus:outline-none transition shadow-sm text-right">
                             </div>
                         </div>
-                        <input type="range" min="500000" max="100000000" step="500000" x-model.number="nominal" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        <input aria-label="Atur nominal deposito" type="range" min="500000" max="100000000" step="500000" x-model.number="nominal" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
                         <div class="flex justify-between text-[10px] font-bold text-slate-400">
                             <span>Min. Rp 500 Ribu</span>
                             <span>Rp 50 Juta</span>
@@ -146,19 +143,19 @@
                         <div class="grid grid-cols-4 gap-3">
                             <button @click="tenor = 1" :class="tenor === 1 ? 'bg-blue-600 text-white font-bold border-blue-600 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 font-semibold'" class="py-3 px-2 text-xs rounded-2xl border text-center transition cursor-pointer">
                                 <span class="block text-sm font-extrabold">1 Bulan</span>
-                                <span class="text-[10px] opacity-80">Nisbah 4.5%*</span>
+                                <span class="text-[10px] opacity-80">Estimasi <?= number_format(config('Simulation')->annualDepositReturn * 100, 1, ',', '.') ?>%/tahun*</span>
                             </button>
                             <button @click="tenor = 3" :class="tenor === 3 ? 'bg-blue-600 text-white font-bold border-blue-600 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 font-semibold'" class="py-3 px-2 text-xs rounded-2xl border text-center transition cursor-pointer">
                                 <span class="block text-sm font-extrabold">3 Bulan</span>
-                                <span class="text-[10px] opacity-80">Nisbah 5.0%*</span>
+                                <span class="text-[10px] opacity-80">Estimasi <?= number_format(config('Simulation')->annualDepositReturn * 100, 1, ',', '.') ?>%/tahun*</span>
                             </button>
                             <button @click="tenor = 6" :class="tenor === 6 ? 'bg-blue-600 text-white font-bold border-blue-600 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 font-semibold'" class="py-3 px-2 text-xs rounded-2xl border text-center transition cursor-pointer">
                                 <span class="block text-sm font-extrabold">6 Bulan</span>
-                                <span class="text-[10px] opacity-80">Nisbah 5.5%*</span>
+                                <span class="text-[10px] opacity-80">Estimasi <?= number_format(config('Simulation')->annualDepositReturn * 100, 1, ',', '.') ?>%/tahun*</span>
                             </button>
                             <button @click="tenor = 12" :class="tenor === 12 ? 'bg-blue-600 text-white font-bold border-blue-600 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400 font-semibold'" class="py-3 px-2 text-xs rounded-2xl border text-center transition cursor-pointer">
                                 <span class="block text-sm font-extrabold">12 Bulan</span>
-                                <span class="text-[10px] opacity-80">Nisbah 6.0%*</span>
+                                <span class="text-[10px] opacity-80">Estimasi <?= number_format(config('Simulation')->annualDepositReturn * 100, 1, ',', '.') ?>%/tahun*</span>
                             </button>
                         </div>
                     </div>
@@ -175,7 +172,7 @@
                         <div>
                             <span class="text-xs text-blue-200 block">Estimasi Bagi Hasil Bulanan</span>
                             <span class="text-2xl font-black text-amber-300" x-text="formatRupiah(monthlyReturn)"></span>
-                            <span class="text-[10px] text-blue-300 block mt-0.5">*Ditransfer langsung ke rekening tabungan nasabah tiap bulan</span>
+                            <span class="text-[10px] text-blue-300 block mt-0.5">*Estimasi simulasi; hasil aktual mengikuti ketentuan dan akad bank.</span>
                         </div>
 
                         <div class="border-t border-blue-700/50 pt-3">
@@ -184,7 +181,7 @@
                         </div>
                     </div>
 
-                    <a :href="'https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20membuka%20Deposito%20Syariah%20dengan%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20membuka%20Deposito%20Syariah%20dengan%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i> Buka Deposito Ini via WA
                     </a>
                 </div>
@@ -412,7 +409,7 @@
                     </div>
 
                     <div class="pt-4 border-t border-blue-700/50">
-                        <a href="https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20syarat%20dan%20pembukaan%20Deposito%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold rounded-2xl transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20syarat%20dan%20pembukaan%20Deposito%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold rounded-2xl transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-base"></i> Tanya Syarat via Customer Service
                         </a>
                     </div>

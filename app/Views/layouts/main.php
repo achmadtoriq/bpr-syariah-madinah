@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ open: false }" class="scroll-smooth">
+<html lang="id" x-data="{ open: false }" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="PT BPRS Syariah Madinah Lamongan - Bank Perbankan Syariah terpercaya untuk tabungan, deposito, dan pembiayaan syariah. Berizin & diawasi OJK serta peserta penjaminan LPS.">
-    <meta name="keywords" content="BPRS Madinah, Bank Syariah Lamongan, Deposito Syariah, Tabungan Syariah, Pembiayaan Murabahah, Bank Lamongan">
     <title><?= esc($title ?? 'BPRS Syariah Madinah Lamongan - Perbankan Syariah Terpercaya') ?></title>
-    <link rel="canonical" href="<?= esc(base_url(trim(uri_string(), '/')), 'attr') ?>">
+    <?= view('layouts/seo', ['seo' => $seo ?? \App\Libraries\SeoMetadata::build(uri_string())]) ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="/assets/icon_madinah.ico" rel="shortcut icon" type="image/x-icon">
 
@@ -172,7 +170,7 @@
             </div>
             <div class="p-4 space-y-3 bg-slate-50">
                 <p class="text-xs text-slate-600 leading-relaxed">Assalamu'alaikum! Ada yang bisa kami bantu mengenai tabungan, deposito, atau pembiayaan syariah?</p>
-                <a href="https://wa.me/6281234567890?text=Halo%20BPRS%20Syariah%20Madinah,%20saya%20ingin%20bertanya%20mengenai%20produk%20dan%20layanan" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition">
+                <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Syariah%20Madinah,%20saya%20ingin%20bertanya%20mengenai%20produk%20dan%20layanan" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition">
                     <i class="fa-brands fa-whatsapp text-base"></i> Chat WhatsApp
                 </a>
             </div>

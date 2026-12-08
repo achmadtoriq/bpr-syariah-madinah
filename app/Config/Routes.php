@@ -93,5 +93,5 @@ $routes->set404Override(function() {
             ->setJSON(['message' => 'Halaman tidak ditemukan']);
     }
 
-    return view('errors/html/custom_404');
+    return service('response')->setStatusCode(404)->setBody(view('errors/html/custom_404'));
 });

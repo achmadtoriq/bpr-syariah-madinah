@@ -195,7 +195,7 @@
                             <span class="text-[11px] text-blue-100 font-semibold">Setoran Awal Min.</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pembukaan%20Tabungan%20Syariah" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pembukaan%20Tabungan%20Syariah" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Buka Rekening via WhatsApp
                     </a>
                 </div>
@@ -283,7 +283,7 @@
                                 <button @click="openProductModal(prod)" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-700 hover:text-blue-800 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-circle-info"></i> Detail Syarat
                                 </button>
-                                <a :href="'https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                                <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp text-sm"></i> Buka WA
                                 </a>
                             </div>
@@ -374,7 +374,7 @@
                     <button @click="showModal = false" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
                         Tutup
                     </button>
-                    <a :href="'https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Buka Rekening via WhatsApp
                     </a>
                 </div>

@@ -12,14 +12,11 @@
         if (!num && num !== 0) return '';
         return num.toString().replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     },
-    get marginRate() {
-        if (this.tenor <= 12) return 0.085; // 8.5% p.a equivalent
-        if (this.tenor <= 24) return 0.090; // 9.0% p.a equivalent
-        if (this.tenor <= 36) return 0.095; // 9.5% p.a equivalent
-        return 0.100;                       // 10.0% p.a equivalent
+    get monthlyMarginRate() {
+        return <?= json_encode(config('Simulation')->monthlyFinancingMargin) ?>;
     },
     get monthlyInstallment() {
-        const totalProfit = this.plafon * (this.marginRate * (this.tenor / 12));
+        const totalProfit = this.plafon * this.monthlyMarginRate * this.tenor;
         return Math.round((this.plafon + totalProfit) / this.tenor);
     },
     products: [
@@ -195,7 +192,7 @@
                             <span>Skema perorangan & instansi/lembaga</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20Pembiayaan%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20Pembiayaan%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i> Konsultasi Pembiayaan via WA
                     </a>
                 </div>
@@ -221,13 +218,13 @@
                 <!-- Inputs Left -->
                 <div class="md:col-span-7 space-y-6">
                         <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-1">
-                            <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Plafon Pembiayaan</label>
+                            <label for="financing-amount" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Plafon Pembiayaan</label>
                             <div class="relative w-full sm:w-56">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-700 font-bold text-xs">Rp</span>
-                                <input type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(plafon)" @input="let val = $event.target.value.replace(/\D/g, ''); plafon = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(plafon)" class="w-full bg-white border border-slate-300 focus:border-blue-600 rounded-xl pl-9 pr-3 py-1.5 text-blue-700 font-extrabold text-sm focus:outline-none transition shadow-sm text-right">
+                                <input id="financing-amount" type="text" inputmode="numeric" pattern="[0-9]*" :value="formatNumberInput(plafon)" @input="let val = $event.target.value.replace(/\D/g, ''); plafon = val ? parseInt(val, 10) : 0; $event.target.value = formatNumberInput(plafon)" class="w-full bg-white border border-slate-300 focus:border-blue-600 rounded-xl pl-9 pr-3 py-1.5 text-blue-700 font-extrabold text-sm focus:outline-none transition shadow-sm text-right">
                             </div>
                         </div>
-                        <input type="range" min="5000000" max="250000000" step="5000000" x-model.number="plafon" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        <input aria-label="Atur plafon pembiayaan" type="range" min="5000000" max="250000000" step="5000000" x-model.number="plafon" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
                         <div class="flex justify-between text-[10px] font-bold text-slate-400">
                             <span>Min. Rp 5 Juta</span>
                             <span>Rp 100 Juta</span>
@@ -281,7 +278,7 @@
                         <div>
                             <span class="text-xs text-blue-200 block">Estimasi Angsuran Per Bulan</span>
                             <span class="text-2xl font-black text-amber-300" x-text="formatRupiah(monthlyInstallment)"></span>
-                            <span class="text-[10px] text-blue-300 block mt-0.5">*Angsuran bersifat tetap tidak berubah hingga lunas</span>
+                            <span class="text-[10px] text-blue-300 block mt-0.5">*Simulasi margin flat <?= number_format(config('Simulation')->monthlyFinancingMargin * 100, 2, ',', '.') ?>% per bulan. Ketentuan akhir mengikuti akad.</span>
                         </div>
 
                         <div class="border-t border-blue-700/50 pt-3 flex justify-between items-center text-xs">
@@ -290,7 +287,7 @@
                         </div>
                     </div>
 
-                    <a :href="'https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20tertarik%20mengajukan%20pembiayaan%20plafon%20' + encodeURIComponent(formatRupiah(plafon)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20tertarik%20mengajukan%20pembiayaan%20plafon%20' + encodeURIComponent(formatRupiah(plafon)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i> Ajukan Pembiayaan Ini via WA
                     </a>
                 </div>
@@ -360,7 +357,7 @@
                                 <button @click="openProductModal(prod)" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-solid fa-circle-info"></i> Detail
                                 </button>
-                                <a :href="'https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20mengajukan%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1 cursor-pointer">
+                                <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20mengajukan%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp"></i> Ajukan
                                 </a>
                             </div>
@@ -512,7 +509,7 @@
                     <button @click="showModal = false" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
                         Tutup
                     </button>
-                    <a :href="'https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Ajukan Pembiayaan via WhatsApp
                     </a>
                 </div>

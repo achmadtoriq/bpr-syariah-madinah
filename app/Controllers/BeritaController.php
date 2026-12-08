@@ -58,15 +58,21 @@ class BeritaController extends BaseController
         ]
     ];
 
+    protected function newsModel(): NewsModel
+    {
+        return new NewsModel();
+    }
+
     public function index()
     {
         $title = "Berita & Artikel | BPRS Madinah Lamongan";
-        $newsModel = new NewsModel();
+        $newsModel = $this->newsModel();
         $articles = [];
 
         try {
-            $rawArticles = $newsModel->orderBy('created_at', 'DESC')->findAll();
+            $rawArticles = $newsModel->where('status', 'published')->orderBy('created_at', 'DESC')->findAll();
             foreach ($rawArticles as $art) {
+                $art['thumbnail'] = \App\Libraries\SeoMetadata::articleImage($art['thumbnail'] ?? null);
                 $art['clean_title'] = $this->cleanText($art['title'] ?? '');
                 $art['clean_content'] = $this->cleanText($art['content'] ?? '');
                 $articles[] = $art;
@@ -80,7 +86,7 @@ class BeritaController extends BaseController
 
     public function detail($slug = null)
     {
-        $newsModel = new NewsModel();
+        $newsModel = $this->newsModel();
         $article = null;
 
         if (!empty($slug)) {
@@ -92,21 +98,21 @@ class BeritaController extends BaseController
             // 2. Try finding in DB by exact slug
             if (!$article) {
                 try {
-                    $article = $newsModel->where('slug', $slug)->first();
+                    $article = $newsModel->where('status', 'published')->where('slug', $slug)->first();
                 } catch (\Exception $e) {}
             }
 
             // 3. Try finding in DB by id (if numeric)
             if (!$article && is_numeric($slug)) {
                 try {
-                    $article = $newsModel->find($slug);
+                    $article = $newsModel->where('status', 'published')->find($slug);
                 } catch (\Exception $e) {}
             }
 
             // 4. Try finding in DB by generated slug from title
             if (!$article) {
                 try {
-                    $allDb = $newsModel->findAll();
+                    $allDb = $newsModel->where('status', 'published')->findAll();
                     foreach ($allDb as $item) {
                         $cleanTitle = $this->cleanText($item['title'] ?? '');
                         $generatedSlug = url_title($cleanTitle, '-', true);
@@ -119,19 +125,8 @@ class BeritaController extends BaseController
             }
         }
 
-        // 5. Try partial match in default articles
-        if (!$article && !empty($slug)) {
-            foreach ($this->defaultArticles as $defKey => $defArt) {
-                if (str_contains($slug, $defKey) || str_contains($defKey, (string)$slug)) {
-                    $article = $defArt;
-                    break;
-                }
-            }
-        }
-
-        // 6. Fallback to first curated default article
         if (!$article) {
-            $article = reset($this->defaultArticles);
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
         }
 
         // Clean article title & content
@@ -141,7 +136,7 @@ class BeritaController extends BaseController
         // Load other articles for sidebar
         $otherArticles = [];
         try {
-            $rawOthers = $newsModel->orderBy('created_at', 'DESC')->limit(4)->findAll();
+            $rawOthers = $newsModel->where('status', 'published')->orderBy('created_at', 'DESC')->limit(4)->findAll();
             foreach ($rawOthers as $o) {
                 $o['clean_title'] = $this->cleanText($o['title'] ?? '');
                 $o['clean_content'] = $this->cleanText($o['content'] ?? '');
@@ -155,7 +150,10 @@ class BeritaController extends BaseController
 
         $title = ($article['clean_title'] ?? 'Detail Berita') . " | BPRS Madinah";
 
-        return $this->render('/main/berita_detail', compact('title', 'article', 'otherArticles', 'slug'));
+        $articleSlug = !empty($article['slug']) ? $article['slug'] : url_title($article['clean_title'], '-', true);
+        $canonicalPath = 'berita/' . rawurlencode($articleSlug);
+
+        return $this->render('/main/berita_detail', compact('title', 'article', 'otherArticles', 'slug', 'canonicalPath'));
     }
 
     private function cleanText($str)

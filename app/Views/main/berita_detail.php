@@ -23,7 +23,7 @@
                     </span>
                     <span class="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
                         <i class="fa-regular fa-calendar-check text-blue-600"></i>
-                        <?= !empty($article['published_at']) ? date('d M Y', strtotime($article['published_at'])) : date('d M Y') ?>
+                        <?= !empty($article['published_at']) ? date('d M Y', strtotime($article['published_at'])) : 'Tanggal belum tersedia' ?>
                     </span>
                 </div>
                 <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
@@ -52,7 +52,7 @@
                     
                     <!-- Featured Article Image -->
                     <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner">
-                        <img src="<?= !empty($article['thumbnail']) ? base_url($article['thumbnail']) : base_url('assets/rumah_bprs.jpg') ?>" alt="<?= esc($article['clean_title'] ?? '') ?>" class="w-full h-auto max-h-[480px] object-cover rounded-xl" onerror="this.src='<?= base_url('assets/rumah_bprs.jpg') ?>'">
+                        <img src="<?= esc(\App\Libraries\SeoMetadata::articleImage($article['thumbnail'] ?? null), 'attr') ?>" alt="<?= esc($article['clean_title'] ?? '') ?>" class="w-full h-auto max-h-[480px] object-cover rounded-xl" onerror="this.src='<?= base_url('assets/rumah_bprs.jpg') ?>'">
                     </div>
 
                     <!-- Article Content Paragraphs -->
@@ -110,14 +110,14 @@
                                 <?php foreach ($otherArticles as $other): ?>
                                     <a href="<?= base_url('/berita/' . ($other['slug'] ?? $other['id'])) ?>" class="flex items-center gap-3 group border-b border-slate-100 pb-3 last:border-0 last:pb-0">
                                         <div class="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-slate-200">
-                                            <img src="<?= !empty($other['thumbnail']) ? base_url($other['thumbnail']) : base_url('assets/rumah_bprs.jpg') ?>" alt="<?= esc($other['clean_title']) ?>" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='<?= base_url('assets/rumah_bprs.jpg') ?>'">
+                                            <img src="<?= esc(\App\Libraries\SeoMetadata::articleImage($other['thumbnail'] ?? null), 'attr') ?>" alt="<?= esc($other['clean_title']) ?>" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='<?= base_url('assets/rumah_bprs.jpg') ?>'">
                                         </div>
                                         <div class="space-y-1">
                                             <h4 class="text-xs font-bold text-slate-900 group-hover:text-blue-700 transition line-clamp-2 leading-snug">
                                                 <?= esc($other['clean_title']) ?>
                                             </h4>
                                             <span class="text-[10px] text-slate-400 font-semibold block">
-                                                <?= !empty($other['created_at']) ? date('d M Y', strtotime($other['created_at'])) : date('d M Y') ?>
+                                                <?= !empty($other['created_at']) ? date('d M Y', strtotime($other['created_at'])) : 'Tanggal belum tersedia' ?>
                                             </span>
                                         </div>
                                     </a>
@@ -133,7 +133,7 @@
                         <p class="text-xs text-blue-100 leading-relaxed">
                             Tim Customer Service BPRS Madinah Lamongan siap melayani kebutuhan informasi perbankan Anda secara ramah & amanah.
                         </p>
-                        <a href="https://wa.me/6281234567890?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20bertanya%20seputar%20informasi%20layanan" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20bertanya%20seputar%20informasi%20layanan" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-sm"></i> Hubungi Customer Service
                         </a>
                     </div>

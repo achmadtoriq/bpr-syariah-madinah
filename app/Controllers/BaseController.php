@@ -60,6 +60,8 @@ abstract class BaseController extends Controller
     protected function render(string $view, array $data = [], string $layout = 'layouts/main')
     {
         $data['pageView'] = ltrim($view, '/');
+        $data['seo'] = \App\Libraries\SeoMetadata::build(uri_string(), $data);
+        $data['title'] = $data['seo']['title'];
         // Render isi view dulu (sebagai konten)
         $data['header'] = view('layouts/header', $data);
         $data['content'] = view($view, $data);
@@ -72,6 +74,7 @@ abstract class BaseController extends Controller
     protected function render_dashboard(string $view, array $data = [], bool $isLoginPage = false, string $layout = 'layouts/main')
     {
         $data['pageView'] = ltrim($view, '/');
+        $data['seo'] = \App\Libraries\SeoMetadata::build(uri_string(), $data, true);
         if(!$isLoginPage) {
             $data['header'] = view('layouts/header_dashboard', $data);
         }

@@ -12,7 +12,7 @@ class Home extends BaseController
         $articles = [];
 
         try {
-            $rawArticles = $newsModel->orderBy('created_at', 'DESC')->limit(3)->findAll();
+            $rawArticles = $newsModel->where('status', 'published')->orderBy('created_at', 'DESC')->limit(3)->findAll();
             foreach ($rawArticles as $art) {
                 $art['clean_title'] = $this->cleanText($art['title'] ?? '');
                 $art['clean_content'] = $this->cleanText($art['content'] ?? '');

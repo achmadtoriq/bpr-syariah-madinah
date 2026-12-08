@@ -54,7 +54,7 @@
         }
     ],
     get allArticles() {
-        const rawDb = <?= json_encode($articles ?? []) ?>;
+        const rawDb = <?= esc(json_encode($articles ?? [], JSON_INVALID_UTF8_SUBSTITUTE), 'attr') ?>;
         if (rawDb && rawDb.length > 0) {
             return rawDb.map(a => {
                 const title = a.clean_title || a.title || '';
@@ -68,7 +68,7 @@
                     categoryLabel: 'Berita Terbaru',
                     date: a.created_at ? new Date(a.created_at).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) : 'Terbaru',
                     author: 'Admin BPRS',
-                    thumbnail: a.thumbnail ? ('<?= base_url() ?>' + a.thumbnail) : '<?= base_url('assets/rumah_bprs.jpg') ?>',
+                    thumbnail: a.thumbnail ? a.thumbnail : '<?= base_url('assets/rumah_bprs.jpg') ?>',
                     excerpt: content.length > 130 ? content.substring(0, 130) + '...' : content,
                     content: content
                 };
