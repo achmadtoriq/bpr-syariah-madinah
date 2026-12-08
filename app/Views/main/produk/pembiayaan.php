@@ -192,7 +192,7 @@
                             <span>Skema perorangan & instansi/lembaga</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20Pembiayaan%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20Pembiayaan%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i> Konsultasi Pembiayaan via WA
                     </a>
                 </div>
@@ -225,7 +225,7 @@
                             </div>
                         </div>
                         <input aria-label="Atur plafon pembiayaan" type="range" min="5000000" max="250000000" step="5000000" x-model.number="plafon" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
-                        <div class="flex justify-between text-[10px] font-bold text-slate-400">
+                        <div class="flex justify-between text-[10px] font-bold text-slate-600">
                             <span>Min. Rp 5 Juta</span>
                             <span>Rp 100 Juta</span>
                             <span>Rp 250 Juta</span>
@@ -287,7 +287,7 @@
                         </div>
                     </div>
 
-                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20tertarik%20mengajukan%20pembiayaan%20plafon%20' + encodeURIComponent(formatRupiah(plafon)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20tertarik%20mengajukan%20pembiayaan%20plafon%20' + encodeURIComponent(formatRupiah(plafon)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i> Ajukan Pembiayaan Ini via WA
                     </a>
                 </div>
@@ -324,10 +324,10 @@
                                 <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[10px] font-extrabold uppercase shadow-md" x-text="prod.acad"></span>
                             </div>
                             <div class="absolute top-3 right-3">
-                                <span class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow-md" x-text="prod.badge"></span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-800 text-white text-[10px] font-bold shadow-md" x-text="prod.badge"></span>
                             </div>
 
-                            <div class="absolute bottom-3 left-4 right-4">
+                            <div class="absolute bottom-3 left-4 right-4 rounded-xl bg-slate-900 p-3">
                                 <h3 class="text-lg font-extrabold text-white group-hover:text-blue-200 transition-colors drop-shadow-md" x-text="prod.title"></h3>
                             </div>
                         </div>
@@ -357,7 +357,7 @@
                                 <button @click="openProductModal(prod)" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-solid fa-circle-info"></i> Detail
                                 </button>
-                                <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20mengajukan%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1 cursor-pointer">
+                                <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20mengajukan%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp"></i> Ajukan
                                 </a>
                             </div>
@@ -414,7 +414,7 @@
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3 relative">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center text-sm">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white font-black flex items-center justify-center text-sm">
                         04
                     </div>
                     <h3 class="font-extrabold text-slate-900 text-base">Penandatanganan & Cair</h3>
@@ -436,7 +436,7 @@
                     <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wider" x-text="modalData.acadLabel"></span>
                     <h3 class="text-2xl font-extrabold text-slate-900" x-text="modalData.title"></h3>
                 </div>
-                <button @click="showModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+                <button aria-label="Tutup dialog" @click="showModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
             </div>
 
             <!-- Modal Content Grid -->
@@ -450,7 +450,7 @@
                 <div class="md:col-span-7 space-y-5">
                     <!-- Description -->
                     <div class="space-y-1.5">
-                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Deskripsi Pembiayaan</h4>
+                        <h4 class="text-xs font-bold text-slate-600 uppercase tracking-widest">Deskripsi Pembiayaan</h4>
                         <p class="text-sm text-slate-700 leading-relaxed" x-text="modalData.desc"></p>
                     </div>
 
@@ -509,7 +509,7 @@
                     <button @click="showModal = false" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
                         Tutup
                     </button>
-                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pengajuan%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Ajukan Pembiayaan via WhatsApp
                     </a>
                 </div>

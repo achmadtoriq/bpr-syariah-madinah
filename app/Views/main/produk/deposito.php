@@ -72,7 +72,7 @@
                             <span class="text-xs font-bold text-white flex items-center gap-1.5">
                                 <i class="fa-solid fa-magnifying-glass-plus text-blue-300"></i> Klik untuk memperbesar brosur
                             </span>
-                            <span class="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold uppercase">Buka Min. Rp 500rb</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold uppercase">Buka Min. Rp 500rb</span>
                         </div>
                     </div>
                     
@@ -80,7 +80,7 @@
                         <button @click="showImageModal = true" class="py-3 bg-slate-100 hover:bg-blue-50 text-blue-700 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-image"></i> Lihat Brosur Full
                         </button>
-                        <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20Deposito%20Syariah%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan'" target="_blank" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 cursor-pointer">
+                        <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20Deposito%20Syariah%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan'" target="_blank" class="py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-sm"></i> Buka Deposito WA
                         </a>
                     </div>
@@ -115,7 +115,7 @@
                             </div>
                         </div>
                         <input aria-label="Atur nominal deposito" type="range" min="500000" max="100000000" step="500000" x-model.number="nominal" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
-                        <div class="flex justify-between text-[10px] font-bold text-slate-400">
+                        <div class="flex justify-between text-[10px] font-bold text-slate-600">
                             <span>Min. Rp 500 Ribu</span>
                             <span>Rp 50 Juta</span>
                             <span>Rp 100 Juta</span>
@@ -181,7 +181,7 @@
                         </div>
                     </div>
 
-                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20membuka%20Deposito%20Syariah%20dengan%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20membuka%20Deposito%20Syariah%20dengan%20nominal%20' + encodeURIComponent(formatRupiah(nominal)) + '%20tenor%20' + tenor + '%20bulan.'" target="_blank" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i> Buka Deposito Ini via WA
                     </a>
                 </div>
@@ -212,7 +212,7 @@
                             <i class="fa-solid fa-calendar-day"></i>
                         </div>
                         <div>
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Jangka Pendek</span>
+                            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jangka Pendek</span>
                             <h3 class="text-xl font-extrabold text-slate-900">Tenor 1 Bulan</h3>
                         </div>
                         <p class="text-slate-600 text-xs leading-relaxed">
@@ -227,7 +227,7 @@
                         </div>
                         <div class="flex justify-between items-center text-xs">
                             <span class="text-slate-500">Fasilitas ARO:</span>
-                            <span class="font-bold text-emerald-600">Tersedia</span>
+                            <span class="font-bold text-emerald-700">Tersedia</span>
                         </div>
                         <button @click="tenor = 1; window.scrollTo({top: 550, behavior: 'smooth'})" class="w-full py-2.5 bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold rounded-xl transition cursor-pointer">
                             Simulasikan Tenor Ini
@@ -242,7 +242,7 @@
                             <i class="fa-solid fa-calendar-week"></i>
                         </div>
                         <div>
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Triwulan</span>
+                            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Triwulan</span>
                             <h3 class="text-xl font-extrabold text-slate-900">Tenor 3 Bulan</h3>
                         </div>
                         <p class="text-slate-600 text-xs leading-relaxed">
@@ -257,7 +257,7 @@
                         </div>
                         <div class="flex justify-between items-center text-xs">
                             <span class="text-slate-500">Fasilitas ARO:</span>
-                            <span class="font-bold text-emerald-600">Tersedia</span>
+                            <span class="font-bold text-emerald-700">Tersedia</span>
                         </div>
                         <button @click="tenor = 3; window.scrollTo({top: 550, behavior: 'smooth'})" class="w-full py-2.5 bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold rounded-xl transition cursor-pointer">
                             Simulasikan Tenor Ini
@@ -272,7 +272,7 @@
                             <i class="fa-solid fa-calendar-days"></i>
                         </div>
                         <div>
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Semester</span>
+                            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Semester</span>
                             <h3 class="text-xl font-extrabold text-slate-900">Tenor 6 Bulan</h3>
                         </div>
                         <p class="text-slate-600 text-xs leading-relaxed">
@@ -287,7 +287,7 @@
                         </div>
                         <div class="flex justify-between items-center text-xs">
                             <span class="text-slate-500">Fasilitas ARO:</span>
-                            <span class="font-bold text-emerald-600">Tersedia</span>
+                            <span class="font-bold text-emerald-700">Tersedia</span>
                         </div>
                         <button @click="tenor = 6; window.scrollTo({top: 550, behavior: 'smooth'})" class="w-full py-2.5 bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold rounded-xl transition cursor-pointer">
                             Simulasikan Tenor Ini
@@ -322,7 +322,7 @@
                             <span class="text-blue-200">Fasilitas ARO:</span>
                             <span class="font-bold text-emerald-300">Tersedia</span>
                         </div>
-                        <button @click="tenor = 12; window.scrollTo({top: 550, behavior: 'smooth'})" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer">
+                        <button @click="tenor = 12; window.scrollTo({top: 550, behavior: 'smooth'})" class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition shadow-md cursor-pointer">
                             Simulasikan Tenor Ini
                         </button>
                     </div>
@@ -409,7 +409,7 @@
                     </div>
 
                     <div class="pt-4 border-t border-blue-700/50">
-                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20syarat%20dan%20pembukaan%20Deposito%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold rounded-2xl transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20syarat%20dan%20pembukaan%20Deposito%20Syariah" target="_blank" class="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold rounded-2xl transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-base"></i> Tanya Syarat via Customer Service
                         </a>
                     </div>
@@ -424,7 +424,7 @@
         <div @click.away="showImageModal = false" class="relative max-w-4xl w-full bg-white rounded-3xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3">
                 <h4 class="font-extrabold text-slate-900 text-base">Brosur Asli Deposito Syariah BPRS Madinah</h4>
-                <button @click="showImageModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+                <button aria-label="Tutup dialog" @click="showImageModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
             </div>
             <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 p-2">
                 <img src="<?= base_url('assets/produk/brosur_deposito.webp') ?>" alt="Brosur Deposito Syariah" class="w-full h-auto rounded-xl mx-auto border border-slate-200">

@@ -87,7 +87,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
             </div>
 
             <!-- Mobile Button -->
-            <button class="md:hidden text-slate-700 hover:text-blue-600 focus:outline-none p-2 rounded-lg" @click="open = !open" aria-label="Toggle Mobile Menu">
+            <button class="md:hidden text-slate-700 hover:text-blue-600 focus:outline-none p-2 rounded-lg" @click="open = !open" aria-label="Menu navigasi" aria-controls="mobile-navigation" :aria-expanded="open">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     <path x-show="open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" style="display: none;" />
@@ -97,7 +97,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" class="md:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden" style="display: none;" x-data="{ openTentangKami: false, openProduk: false }">
+    <div id="mobile-navigation" x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" class="md:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden" style="display: none;" x-data="{ openTentangKami: false, openProduk: false }">
         <div class="px-5 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
             <a href="<?= base_url('/') ?>" class="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 rounded-lg">Home</a>
 

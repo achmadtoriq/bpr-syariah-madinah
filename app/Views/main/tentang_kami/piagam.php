@@ -38,12 +38,12 @@
                     </div>
 
                     <!-- Input Field -->
-                    <input 
+                    <input aria-label="Cari dokumen piagam audit"
                         type="text" 
                         x-model="searchQuery" 
                         placeholder="Cari dokumen piagam audit (contoh: Piagam, SKAI, Audit)..." 
                         style="padding-left: 3.2rem !important; padding-right: 2.5rem !important;"
-                        class="w-full bg-transparent py-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none border-0 focus:ring-0"
+                        class="w-full bg-transparent py-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-600 outline-none border-0 focus:ring-0"
                     />
 
                     <!-- Clear Button -->
@@ -71,17 +71,17 @@
                     <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white font-bold text-lg shadow">
                         <i class="fa-solid fa-shield"></i>
                     </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Independensi & Objektivitas</h4>
+                    <h2 class="font-bold text-slate-900 text-sm">Independensi & Objektivitas</h2>
                     <p class="text-xs text-slate-600 leading-relaxed">
                         SKAI berada langsung di bawah pengawasan Komite Audit dan Direktur Utama untuk menjaga independensi audit secara objektif.
                     </p>
                 </div>
 
                 <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-100 space-y-2">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold text-lg shadow">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white font-bold text-lg shadow">
                         <i class="fa-solid fa-folder-tree"></i>
                     </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Aksesibilitas Informasi</h4>
+                    <h2 class="font-bold text-slate-900 text-sm">Aksesibilitas Informasi</h2>
                     <p class="text-xs text-slate-600 leading-relaxed">
                         SKAI memiliki wewenang penuh untuk mengakses seluruh dokumen, sistem informasi, dan fasilitas operasional bank.
                     </p>
@@ -91,7 +91,7 @@
                     <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-600 text-white font-bold text-lg shadow">
                         <i class="fa-solid fa-scale-balanced"></i>
                     </div>
-                    <h4 class="font-bold text-slate-900 text-sm">Kepatuhan Syariah & Regulasi</h4>
+                    <h2 class="font-bold text-slate-900 text-sm">Kepatuhan Syariah & Regulasi</h2>
                     <p class="text-xs text-slate-600 leading-relaxed">
                         Audit dilaksanakan sesuai standar profesional internal audit serta regulasi Otoritas Jasa Keuangan (OJK).
                     </p>

@@ -125,8 +125,8 @@
     >
         <div @click.away="showModal = false" class="relative max-w-4xl w-full bg-white rounded-3xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-                <h4 class="font-extrabold text-slate-900 text-base" x-text="modalAlt || 'Foto Dokumentasi Aktivitas'"></h4>
-                <button @click="showModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+                <h2 class="font-extrabold text-slate-900 text-base" x-text="modalAlt || 'Foto Dokumentasi Aktivitas'"></h2>
+                <button aria-label="Tutup dialog" @click="showModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
             </div>
             <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 flex justify-center p-2">
                 <img :src="modalImg" :alt="modalAlt" class="max-h-[70vh] w-auto object-contain rounded-xl shadow-md">
@@ -143,7 +143,7 @@
     <!-- 🔗 QUICK NAVIGATION FOOTER BANNER -->
     <section class="py-12 bg-slate-100 border-t border-slate-200">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 text-center space-y-6">
-            <h3 class="text-xl font-bold text-slate-900">Tautan Seputar Perusahaan</h3>
+            <h2 class="text-xl font-bold text-slate-900">Tautan Seputar Perusahaan</h2>
             <div class="flex flex-wrap justify-center items-center gap-4">
                 <a href="<?= base_url('/profil') ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:border-blue-600 hover:text-blue-700 shadow-sm transition">
                     <i class="fa-solid fa-building text-blue-600"></i> Profil & Sejarah BPRS

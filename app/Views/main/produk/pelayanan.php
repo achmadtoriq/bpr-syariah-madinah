@@ -71,7 +71,7 @@
                             <span>Jemput Setoran Langsung ke Lokasi</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20layanan%20Madinah%20Payment%20System%20/%20Pelayanan" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20layanan%20Madinah%20Payment%20System%20/%20Pelayanan" target="_blank" class="w-full py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-base"></i> Hubungi Customer Service
                     </a>
                 </div>
@@ -126,12 +126,12 @@
                                 </span>
                             </div>
                             <div class="absolute top-4 right-4">
-                                <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-bold shadow-md">
+                                <span class="px-3 py-1 rounded-full bg-amber-800 text-white text-xs font-bold shadow-md">
                                     100% Software Gratis
                                 </span>
                             </div>
 
-                            <div class="absolute bottom-4 left-4 right-4">
+                            <div class="absolute bottom-4 left-4 right-4 rounded-xl bg-slate-900 p-3">
                                 <h3 class="text-2xl font-extrabold text-white group-hover:text-blue-200 transition-colors drop-shadow-md">
                                     Madinah Payment System (MPS)
                                 </h3>
@@ -201,7 +201,7 @@
                         })" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-circle-info"></i> Detail & Syarat MPS
                         </button>
-                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20kami%20tertarik%20mengintegrasikan%20Madinah%20Payment%20System%20untuk%20sekolah/pesantren%20kami" target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20kami%20tertarik%20mengintegrasikan%20Madinah%20Payment%20System%20untuk%20sekolah/pesantren%20kami" target="_blank" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-sm"></i> Konsultasi Sekolah
                         </a>
                     </div>
@@ -233,7 +233,7 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
 
                             <div class="absolute top-4 left-4">
-                                <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold uppercase shadow-md">
+                                <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold uppercase shadow-md">
                                     <i class="fa-solid fa-receipt mr-1"></i> PPOB Real-Time
                                 </span>
                             </div>
@@ -243,7 +243,7 @@
                                 </span>
                             </div>
 
-                            <div class="absolute bottom-4 left-4 right-4">
+                            <div class="absolute bottom-4 left-4 right-4 rounded-xl bg-slate-900 p-3">
                                 <h3 class="text-2xl font-extrabold text-white group-hover:text-blue-200 transition-colors drop-shadow-md">
                                     Payment Online (PPOB)
                                 </h3>
@@ -309,7 +309,7 @@
                         })" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-700 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-circle-info"></i> Detail Layanan PPOB
                         </button>
-                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20bertanya%20mengenai%20layanan%20pembayaran%20PPOB%20/%20tagihan" target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20bertanya%20mengenai%20layanan%20pembayaran%20PPOB%20/%20tagihan" target="_blank" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-sm"></i> Tanya Customer Service
                         </a>
                     </div>
@@ -385,7 +385,7 @@
                     <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wider" x-text="modalData.subtitle"></span>
                     <h3 class="text-2xl font-extrabold text-slate-900" x-text="modalData.title"></h3>
                 </div>
-                <button @click="showModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+                <button aria-label="Tutup dialog" @click="showModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
             </div>
 
             <!-- Modal Content Grid -->
@@ -448,7 +448,7 @@
                     <button @click="showModal = false" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
                         Tutup
                     </button>
-                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20layanan%20perbankan" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20layanan%20perbankan" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Konsultasi via WhatsApp
                     </a>
                 </div>

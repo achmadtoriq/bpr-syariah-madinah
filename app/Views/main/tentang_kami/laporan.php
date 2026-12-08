@@ -38,12 +38,12 @@
                     </div>
 
                     <!-- Input Field -->
-                    <input 
+                    <input aria-label="Cari laporan keuangan dan GCG"
                         type="text" 
                         x-model="searchQuery" 
                         placeholder="Cari laporan (contoh: 2023, Triwulan, GCG)..." 
                         style="padding-left: 3.2rem !important; padding-right: 2.5rem !important;"
-                        class="w-full bg-transparent py-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none border-0 focus:ring-0"
+                        class="w-full bg-transparent py-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-600 outline-none border-0 focus:ring-0"
                     />
 
                     <!-- Clear Button -->
@@ -72,7 +72,7 @@
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
                     <div class="space-y-0.5">
-                        <h4 class="font-bold text-slate-900 text-sm md:text-base">Transparansi Perbankan Terjamin</h4>
+                        <h2 class="font-bold text-slate-900 text-sm md:text-base">Transparansi Perbankan Terjamin</h2>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Seluruh laporan yang diunggah dipublikasikan secara terbuka sesuai Peraturan Otoritas Jasa Keuangan (POJK) mengenai Keterbukaan Informasi dan Pelaporan Perbankan Syariah.
                         </p>

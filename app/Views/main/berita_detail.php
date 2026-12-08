@@ -35,7 +35,7 @@
                     </div>
                     <div>
                         <p class="text-slate-900 font-bold"><?= esc($article['user_id'] ?? 'Humas BPRS Madinah') ?></p>
-                        <p class="text-[10px] text-slate-400 font-medium">BPRS Syariah Madinah Lamongan</p>
+                        <p class="text-[10px] text-slate-600 font-medium">BPRS Syariah Madinah Lamongan</p>
                     </div>
                 </div>
             </div>
@@ -79,7 +79,7 @@
                             <i class="fa-solid fa-share-nodes text-blue-600"></i> Bagikan Berita Ini:
                         </span>
                         <div class="flex items-center gap-3">
-                            <a href="https://wa.me/?text=<?= urlencode(($article['clean_title'] ?? 'Berita BPRS Madinah') . ' - ' . current_url()) ?>" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                            <a href="https://wa.me/?text=<?= urlencode(($article['clean_title'] ?? 'Berita BPRS Madinah') . ' - ' . current_url()) ?>" target="_blank" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
                             </a>
                             <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode(current_url()) ?>" target="_blank" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
@@ -99,9 +99,9 @@
                     <!-- Related Articles Widget -->
                     <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-newspaper text-blue-600"></i> Berita Terkait
-                            </h3>
+                            </h2>
                             <a href="<?= base_url('/berita') ?>" class="text-xs font-bold text-blue-700 hover:underline">Lihat Semua</a>
                         </div>
 
@@ -113,10 +113,10 @@
                                             <img src="<?= esc(\App\Libraries\SeoMetadata::articleImage($other['thumbnail'] ?? null), 'attr') ?>" alt="<?= esc($other['clean_title']) ?>" class="w-full h-full object-cover group-hover:scale-110 transition duration-300" onerror="this.src='<?= base_url('assets/rumah_bprs.jpg') ?>'">
                                         </div>
                                         <div class="space-y-1">
-                                            <h4 class="text-xs font-bold text-slate-900 group-hover:text-blue-700 transition line-clamp-2 leading-snug">
+                                            <h3 class="text-xs font-bold text-slate-900 group-hover:text-blue-700 transition line-clamp-2 leading-snug">
                                                 <?= esc($other['clean_title']) ?>
-                                            </h4>
-                                            <span class="text-[10px] text-slate-400 font-semibold block">
+                                            </h3>
+                                            <span class="text-[10px] text-slate-600 font-semibold block">
                                                 <?= !empty($other['created_at']) ? date('d M Y', strtotime($other['created_at'])) : 'Tanggal belum tersedia' ?>
                                             </span>
                                         </div>
@@ -129,11 +129,11 @@
                     <!-- Customer Service Quick CTA Card -->
                     <div class="bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 rounded-3xl p-6 shadow-xl text-white space-y-4 border border-blue-700">
                         <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase border border-emerald-400/30">Layanan Fast Response</span>
-                        <h4 class="text-lg font-extrabold text-white leading-snug">Punya Pertanyaan Seputar Layanan Syariah?</h4>
+                        <h2 class="text-lg font-extrabold text-white leading-snug">Punya Pertanyaan Seputar Layanan Syariah?</h2>
                         <p class="text-xs text-blue-100 leading-relaxed">
                             Tim Customer Service BPRS Madinah Lamongan siap melayani kebutuhan informasi perbankan Anda secara ramah & amanah.
                         </p>
-                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20bertanya%20seputar%20informasi%20layanan" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20bertanya%20seputar%20informasi%20layanan" target="_blank" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-sm"></i> Hubungi Customer Service
                         </a>
                     </div>
@@ -147,7 +147,7 @@
     <!-- 🔗 QUICK NAVIGATION FOOTER BANNER -->
     <section class="py-12 bg-slate-100 border-t border-slate-200">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 text-center space-y-6">
-            <h3 class="text-xl font-bold text-slate-900">Produk & Layanan Utama</h3>
+            <h2 class="text-xl font-bold text-slate-900">Produk & Layanan Utama</h2>
             <div class="flex flex-wrap justify-center items-center gap-4">
                 <a href="<?= base_url('/tabungan') ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:border-blue-600 hover:text-blue-700 shadow-sm transition">
                     <i class="fa-solid fa-piggy-bank text-blue-600"></i> Tabungan Syariah

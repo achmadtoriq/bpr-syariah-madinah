@@ -34,7 +34,7 @@
                         <img src="/assets/kantor_madinah.jpeg" alt="Kantor BPRS Syariah Madinah Lamongan" class="w-full h-[420px] object-cover transition duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
                         
-                        <div class="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                        <div class="absolute bottom-6 left-6 right-6 rounded-xl bg-slate-900 p-3 text-white space-y-1">
                             <span class="inline-block rounded-full bg-blue-600 px-3 py-1 text-[11px] font-bold">Kantor Pusat Lamongan</span>
                             <p class="text-xs text-slate-300">Jl. Lamongrejo No.77, Jetis, Lamongan</p>
                         </div>
@@ -75,17 +75,17 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
                         <div class="bg-blue-50/60 border border-blue-100 p-4 rounded-2xl space-y-1">
                             <span class="text-xs font-bold text-blue-700">13 Okt 2008</span>
-                            <h4 class="font-bold text-slate-900 text-sm">Akta Pendirian</h4>
+                            <h3 class="font-bold text-slate-900 text-sm">Akta Pendirian</h3>
                             <p class="text-[11px] text-slate-500">Notaris Haryo Bimo, SH</p>
                         </div>
                         <div class="bg-blue-50/60 border border-blue-100 p-4 rounded-2xl space-y-1">
                             <span class="text-xs font-bold text-blue-700">09 Juni 2009</span>
-                            <h4 class="font-bold text-slate-900 text-sm">Resmi Beroperasi</h4>
+                            <h3 class="font-bold text-slate-900 text-sm">Resmi Beroperasi</h3>
                             <p class="text-[11px] text-slate-500">Izin Gubernur Bank Indonesia</p>
                         </div>
                         <div class="bg-blue-50/60 border border-blue-100 p-4 rounded-2xl space-y-1">
                             <span class="text-xs font-bold text-blue-700">Regulasi OJK</span>
-                            <h4 class="font-bold text-slate-900 text-sm">Terjamin LPS</h4>
+                            <h3 class="font-bold text-slate-900 text-sm">Terjamin LPS</h3>
                             <p class="text-[11px] text-slate-500">Maks. Rp 2 M per Nasabah</p>
                         </div>
                     </div>
@@ -133,7 +133,7 @@
                                 <i class="fa-solid fa-bullseye"></i>
                             </div>
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Misi Perusahaan</span>
+                                <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Misi Perusahaan</span>
                                 <h3 class="text-2xl font-extrabold text-slate-900">3 Pilar Utama Pelayanan</h3>
                             </div>
                         </div>

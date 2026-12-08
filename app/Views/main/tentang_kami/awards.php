@@ -51,7 +51,7 @@
                 </div>
 
                 <div class="flex items-center justify-center md:justify-start gap-4 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold text-xl shadow">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-700 text-white font-bold text-xl shadow">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
                     <div>
@@ -153,7 +153,7 @@
                     <h4 class="font-extrabold text-slate-900 text-base" x-text="activeTitle"></h4>
                     <p class="text-xs text-slate-500" x-text="activeYear"></p>
                 </div>
-                <button @click="openModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+                <button aria-label="Tutup dialog" @click="openModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
             </div>
             <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 flex justify-center p-2">
                 <img :src="activeImage" :alt="activeTitle" class="max-h-[70vh] w-auto object-contain rounded-xl shadow-md">

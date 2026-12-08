@@ -195,7 +195,7 @@
                             <span class="text-[11px] text-blue-100 font-semibold">Setoran Awal Min.</span>
                         </div>
                     </div>
-                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pembukaan%20Tabungan%20Syariah" target="_blank" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
+                    <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20ingin%20konsultasi%20pembukaan%20Tabungan%20Syariah" target="_blank" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold transition shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Buka Rekening via WhatsApp
                     </a>
                 </div>
@@ -229,8 +229,8 @@
 
                 <!-- Live Search Bar -->
                 <div class="relative w-full md:w-72">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
-                    <input type="text" x-model="searchQuery" placeholder="Cari jenis tabungan..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-100 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition shadow-inner">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-xs pointer-events-none"></i>
+                    <input type="text" aria-label="Cari jenis tabungan" x-model="searchQuery" placeholder="Cari jenis tabungan..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-100 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-600 focus:outline-none focus:border-blue-600 focus:bg-white transition shadow-inner">
                 </div>
             </div>
         </div>
@@ -238,6 +238,7 @@
 
     <!-- 📦 SAVINGS PRODUCTS GRID SECTION -->
     <section class="py-12 md:py-20">
+        <h2 class="sr-only">Pilihan Produk Tabungan Syariah</h2>
         <div class="container mx-auto max-w-7xl px-5 md:px-8 space-y-8">
             
             <!-- Products Grid -->
@@ -259,7 +260,7 @@
                             </div>
 
                             <!-- Bottom Title inside Overlay -->
-                            <div class="absolute bottom-3 left-4 right-4">
+                            <div class="absolute bottom-3 left-4 right-4 rounded-xl bg-slate-900 p-3">
                                 <h3 class="text-xl font-extrabold text-white group-hover:text-blue-200 transition-colors drop-shadow-md" x-text="prod.title"></h3>
                             </div>
                         </div>
@@ -283,7 +284,7 @@
                                 <button @click="openProductModal(prod)" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-blue-700 hover:text-blue-800 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-solid fa-circle-info"></i> Detail Syarat
                                 </button>
-                                <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                                <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(prod.title)" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i class="fa-brands fa-whatsapp text-sm"></i> Buka WA
                                 </a>
                             </div>
@@ -295,7 +296,7 @@
             <!-- Empty State -->
             <div x-show="filteredProducts.length === 0" class="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 space-y-3">
                 <i class="fa-solid fa-folder-open text-4xl text-slate-300"></i>
-                <h4 class="text-base font-bold text-slate-800">Tidak ada produk tabungan yang cocok</h4>
+                <h3 class="text-base font-bold text-slate-800">Tidak ada produk tabungan yang cocok</h3>
                 <p class="text-xs text-slate-500">Coba ubah kata kunci pencarian atau pilih kategori tabungan lainnya.</p>
                 <button @click="searchQuery = ''; selectedCategory = 'all'" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition">
                     Reset Filter
@@ -313,9 +314,9 @@
             <div class="flex justify-between items-start border-b border-slate-200 pb-4">
                 <div class="space-y-1">
                     <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wider" x-text="modalData.acadLabel"></span>
-                    <h3 class="text-2xl font-extrabold text-slate-900" x-text="modalData.title"></h3>
+                    <h2 class="text-2xl font-extrabold text-slate-900" x-text="modalData.title"></h2>
                 </div>
-                <button @click="showModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+                <button aria-label="Tutup dialog" @click="showModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
             </div>
 
             <!-- Modal Content Grid -->
@@ -329,15 +330,15 @@
                 <div class="md:col-span-7 space-y-5">
                     <!-- Description -->
                     <div class="space-y-1.5">
-                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Deskripsi Produk</h4>
+                        <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest">Deskripsi Produk</h3>
                         <p class="text-sm text-slate-700 leading-relaxed" x-text="modalData.desc"></p>
                     </div>
 
                     <!-- Benefits Card -->
                     <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2">
-                        <h4 class="text-xs font-bold text-blue-900 uppercase tracking-widest flex items-center gap-1.5">
+                        <h3 class="text-xs font-bold text-blue-900 uppercase tracking-widest flex items-center gap-1.5">
                             <i class="fa-solid fa-star text-amber-500"></i> Keunggulan & Manfaat Nasabah
-                        </h4>
+                        </h3>
                         <ul class="space-y-2 text-xs font-semibold text-slate-800">
                             <template x-for="item in modalData.benefit" :key="item">
                                 <li class="flex items-start gap-2">
@@ -350,9 +351,9 @@
 
                     <!-- Requirements Card -->
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-widest flex items-center gap-1.5">
+                        <h3 class="text-xs font-bold text-slate-900 uppercase tracking-widest flex items-center gap-1.5">
                             <i class="fa-solid fa-clipboard-list text-blue-600"></i> Persyaratan Pembukaan Rekening
-                        </h4>
+                        </h3>
                         <ul class="space-y-2 text-xs font-medium text-slate-700">
                             <template x-for="item in modalData.features" :key="item">
                                 <li class="flex items-start gap-2">
@@ -374,7 +375,7 @@
                     <button @click="showModal = false" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
                         Tutup
                     </button>
-                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
+                    <a :href="'https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah,%20saya%20berminat%20membuka%20' + encodeURIComponent(modalData.title)" target="_blank" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Buka Rekening via WhatsApp
                     </a>
                 </div>
@@ -386,7 +387,7 @@
     <!-- 🔗 POJK COMPLIANCE & QUICK NAVIGATION FOOTER BANNER -->
     <section class="py-12 bg-slate-100 border-t border-slate-200">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 text-center space-y-6">
-            <h3 class="text-xl font-bold text-slate-900">Produk & Layanan Perbankan Lainnya</h3>
+            <h2 class="text-xl font-bold text-slate-900">Produk & Layanan Perbankan Lainnya</h2>
             <div class="flex flex-wrap justify-center items-center gap-4">
                 <a href="<?= base_url('/deposito') ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:border-blue-600 hover:text-blue-700 shadow-sm transition">
                     <i class="fa-solid fa-vault text-blue-600"></i> Deposito Syariah

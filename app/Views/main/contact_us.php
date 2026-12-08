@@ -35,7 +35,7 @@
                     </div>
                     <div>
                         <span class="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Telepon Kantor</span>
-                        <h4 class="font-extrabold text-slate-900 text-base">(0322) 314 999</h4>
+                        <h2 class="font-extrabold text-slate-900 text-base">(0322) 314 999</h2>
                         <p class="text-xs text-slate-500">Fax: (0322) 324 999</p>
                     </div>
                     <a href="tel:0322314999" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 underline pt-1">
@@ -45,12 +45,12 @@
 
                 <!-- WhatsApp -->
                 <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-3 hover:shadow-md transition">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-600 text-white font-bold text-lg shadow">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-700 text-white font-bold text-lg shadow">
                         <i class="fa-brands fa-whatsapp"></i>
                     </div>
                     <div>
                         <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">WhatsApp Resmi</span>
-                        <h4 class="font-extrabold text-slate-900 text-base">+62 822-2999-5259</h4>
+                        <h2 class="font-extrabold text-slate-900 text-base">+62 822-2999-5259</h2>
                         <p class="text-xs text-slate-500">Respons Cepat Jam Kerja</p>
                     </div>
                     <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Madinah%20Lamongan,%20saya%20ingin%20bertanya%20informasi%20layanan." target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 underline pt-1">
@@ -65,7 +65,7 @@
                     </div>
                     <div>
                         <span class="text-[11px] font-bold text-sky-700 uppercase tracking-wider">Email Layanan</span>
-                        <h4 class="font-extrabold text-slate-900 text-sm truncate">bank.madinah@gmail.com</h4>
+                        <h2 class="font-extrabold text-slate-900 text-sm truncate">bank.madinah@gmail.com</h2>
                         <p class="text-xs text-slate-500">Kirim Pertanyaan / Dokumen</p>
                     </div>
                     <a href="mailto:bank.madinah@gmail.com" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-900 underline pt-1">
@@ -80,7 +80,7 @@
                     </div>
                     <div>
                         <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">Jam Operasional Kas</span>
-                        <h4 class="font-extrabold text-slate-900 text-base">Senin - Jumat</h4>
+                        <h2 class="font-extrabold text-slate-900 text-base">Senin - Jumat</h2>
                         <p class="text-xs text-slate-600 font-semibold">08.00 - 15.00 WIB</p>
                     </div>
                     <span class="inline-block text-[11px] text-amber-800 font-bold bg-amber-100 px-2.5 py-0.5 rounded-full">
@@ -99,9 +99,9 @@
                 <!-- LEFT COLUMN: GOOGLE MAPS EMBED (7 COLS) -->
                 <div class="lg:col-span-7 flex flex-col h-full justify-between space-y-4">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
                             <i class="fa-solid fa-map-location-dot text-blue-600"></i> Lokasi Google Maps Kantor Pusat
-                        </h3>
+                        </h2>
                         <a 
                             href="https://maps.google.com/?q=-7.1153689,112.4168065" 
                             target="_blank" 
@@ -168,29 +168,29 @@
 
                         <!-- Direct Inquiry Message Form -->
                         <div class="pt-6 border-t border-slate-100 space-y-4">
-                            <h4 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
+                            <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
                                 <i class="fa-solid fa-paper-plane text-emerald-600"></i> Kirim Pesan Cepat ke Customer Service
-                            </h4>
+                            </h3>
 
                             <div class="space-y-3 text-xs">
                                 <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Nama Lengkap</label>
-                                    <input type="text" x-model="nama" placeholder="Masukkan nama Anda..." class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 px-3.5 py-2.5 outline-none transition">
+                                    <label for="contact-name" class="block font-bold text-slate-700 mb-1">Nama Lengkap</label>
+                                    <input id="contact-name" type="text" x-model="nama" placeholder="Masukkan nama Anda..." class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 px-3.5 py-2.5 outline-none transition">
                                 </div>
 
                                 <div>
-                                    <label class="block font-bold text-slate-700 mb-1">No. WhatsApp / Telepon</label>
-                                    <input type="text" x-model="hp" placeholder="Contoh: 08123456789" class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 px-3.5 py-2.5 outline-none transition">
+                                    <label for="contact-phone" class="block font-bold text-slate-700 mb-1">No. WhatsApp / Telepon</label>
+                                    <input id="contact-phone" type="text" x-model="hp" placeholder="Contoh: 08123456789" class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 px-3.5 py-2.5 outline-none transition">
                                 </div>
 
                                 <div>
-                                    <label class="block font-bold text-slate-700 mb-1">Pesan / Pertanyaan Anda</label>
-                                    <textarea x-model="pesan" rows="3" placeholder="Tuliskan pertanyaan informasi produk tabungan, deposito, atau pembiayaan..." class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 px-3.5 py-2.5 outline-none transition resize-none"></textarea>
+                                    <label for="contact-message" class="block font-bold text-slate-700 mb-1">Pesan / Pertanyaan Anda</label>
+                                    <textarea id="contact-message" x-model="pesan" rows="3" placeholder="Tuliskan pertanyaan informasi produk tabungan, deposito, atau pembiayaan..." class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 px-3.5 py-2.5 outline-none transition resize-none"></textarea>
                                 </div>
 
                                 <button 
                                     @click="kirimWA()" 
-                                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+                                    class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
                                 >
                                     <i class="fa-brands fa-whatsapp text-sm"></i> Kirim Pesan via WhatsApp Direct
                                 </button>

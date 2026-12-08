@@ -86,12 +86,4 @@ $routes->group('/', function($routes) {
     $routes->delete('inbox/delete/(:num)', [InboxController::class, 'delete']);
 });
 
-$routes->set404Override(function() {
-    if (service('request')->isAJAX()) {
-        return service('response')
-            ->setStatusCode(404)
-            ->setJSON(['message' => 'Halaman tidak ditemukan']);
-    }
-
-    return service('response')->setStatusCode(404)->setBody(view('errors/html/custom_404'));
-});
+$routes->set404Override('\App\Controllers\ErrorsController::notFound');

@@ -146,8 +146,8 @@
 
                 <!-- Live Search Bar -->
                 <div class="relative w-full md:w-80">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
-                    <input type="text" x-model="searchQuery" placeholder="Cari judul berita atau artikel..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-100 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition shadow-inner">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-xs pointer-events-none"></i>
+                    <input type="text" aria-label="Cari berita dan artikel" x-model="searchQuery" placeholder="Cari judul berita atau artikel..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-100 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-600 focus:outline-none focus:border-blue-600 focus:bg-white transition shadow-inner">
                 </div>
             </div>
         </div>
@@ -166,10 +166,10 @@
                 </a>
                 <div class="lg:col-span-5 p-6 md:p-10 space-y-4 flex flex-col justify-between h-full">
                     <div class="space-y-3">
-                        <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
+                        <div class="flex items-center gap-3 text-xs font-bold text-slate-600">
                             <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar-check text-blue-600"></i> <span x-text="allArticles[0].date"></span></span>
                             <span>•</span>
-                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-user-pen text-slate-400"></i> <span x-text="allArticles[0].author"></span></span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-user-pen text-slate-600"></i> <span x-text="allArticles[0].author"></span></span>
                         </div>
                         <a :href="'<?= base_url('/berita/') ?>' + (allArticles[0].slug || allArticles[0].id)" class="block">
                             <h2 class="text-2xl font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors leading-tight" x-text="allArticles[0].title"></h2>
@@ -202,10 +202,10 @@
 
                             <!-- Body Content -->
                             <div class="px-6 space-y-3">
-                                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-400">
+                                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
                                     <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar-check text-blue-600"></i> <span x-text="art.date"></span></span>
                                     <span>•</span>
-                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-user text-slate-400"></i> <span x-text="art.author"></span></span>
+                                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-user text-slate-600"></i> <span x-text="art.author"></span></span>
                                 </div>
                                 <a :href="'<?= base_url('/berita/') ?>' + (art.slug || art.id)" class="block">
                                     <h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-2 leading-snug" x-text="art.title"></h3>
@@ -219,7 +219,7 @@
                             <a :href="'<?= base_url('/berita/') ?>' + (art.slug || art.id)" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 group-hover:translate-x-1 transition-transform">
                                 Baca Artikel <i class="fa-solid fa-chevron-right text-[10px]"></i>
                             </a>
-                            <button @click="openArticleModal(art)" class="text-[10px] text-slate-400 hover:text-blue-600 font-semibold flex items-center gap-1 cursor-pointer">
+                            <button @click="openArticleModal(art)" class="text-[10px] text-slate-600 hover:text-blue-600 font-semibold flex items-center gap-1 cursor-pointer">
                                 <i class="fa-regular fa-eye"></i> Quick View
                             </button>
                         </div>
@@ -231,7 +231,7 @@
             <!-- Empty State -->
             <div x-show="filteredArticles.length === 0" class="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 space-y-3">
                 <i class="fa-solid fa-newspaper text-4xl text-slate-300"></i>
-                <h4 class="text-base font-bold text-slate-800">Artikel tidak ditemukan</h4>
+                <h2 class="text-base font-bold text-slate-800">Artikel tidak ditemukan</h2>
                 <p class="text-xs text-slate-500">Coba ubah kata kunci pencarian atau pilih kategori berita lainnya.</p>
                 <button @click="searchQuery = ''; selectedCategory = 'all'" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition">
                     Reset Filter
@@ -250,14 +250,14 @@
                 <div class="space-y-1 pr-6">
                     <div class="flex items-center gap-2 mb-1">
                         <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wider" x-text="modalData.categoryLabel"></span>
-                        <span class="text-xs text-slate-400 font-semibold" x-text="modalData.date"></span>
+                        <span class="text-xs text-slate-600 font-semibold" x-text="modalData.date"></span>
                     </div>
-                    <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight" x-text="modalData.title"></h3>
+                    <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight" x-text="modalData.title"></h2>
                     <p class="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
                         <i class="fa-solid fa-user-pen text-blue-600"></i> Oleh <span x-text="modalData.author"></span>
                     </p>
                 </div>
-                <button @click="showModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1 cursor-pointer">&times;</button>
+                <button aria-label="Tutup dialog" @click="showModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1 cursor-pointer">&times;</button>
             </div>
 
             <!-- Modal Body Content -->
@@ -290,7 +290,7 @@
     <!-- 🔗 QUICK NAVIGATION FOOTER BANNER -->
     <section class="py-12 bg-slate-100 border-t border-slate-200">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 text-center space-y-6">
-            <h3 class="text-xl font-bold text-slate-900">Produk & Layanan Utama</h3>
+            <h2 class="text-xl font-bold text-slate-900">Produk & Layanan Utama</h2>
             <div class="flex flex-wrap justify-center items-center gap-4">
                 <a href="<?= base_url('/tabungan') ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:border-blue-600 hover:text-blue-700 shadow-sm transition">
                     <i class="fa-solid fa-piggy-bank text-blue-600"></i> Tabungan Syariah

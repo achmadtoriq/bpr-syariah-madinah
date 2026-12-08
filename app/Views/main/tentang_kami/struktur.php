@@ -117,12 +117,13 @@
                         <line x1="550" y1="674" x2="562" y2="674" stroke="#0d9488" stroke-width="2" />
                     </svg>
 
+                    <h2 class="sr-only">Bagan kepengurusan BPRS Madinah</h2>
                     <!-- ==================== TIER 1 CARDS ==================== -->
                     <!-- RUPS (Top Center, x=388 to 612, Center=500) -->
-                    <div class="absolute top-[5px] left-[388px] w-[224px] py-3 px-4 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 border-2 border-amber-400/60 rounded-2xl text-center shadow-lg shadow-amber-500/20 text-white z-10 hover:scale-105 transition">
+                    <div class="absolute top-[5px] left-[388px] w-[224px] py-3 px-4 bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900 border-2 border-amber-400/60 rounded-2xl text-center shadow-lg shadow-amber-500/20 text-white z-10 hover:scale-105 transition">
                         <div class="flex items-center justify-center gap-2">
                             <i class="fa-solid fa-crown text-amber-200"></i>
-                            <h3 class="font-extrabold text-sm tracking-wider">RUPS</h3>
+                            <p class="font-extrabold text-sm tracking-wider">RUPS</p>
                         </div>
                     </div>
 
@@ -130,7 +131,7 @@
                     <div class="absolute top-[5px] left-[660px] w-[240px] py-3 px-4 bg-gradient-to-r from-blue-900 to-slate-900 border-2 border-blue-700/60 rounded-2xl text-center shadow-lg text-white z-10 hover:scale-105 transition">
                         <div class="flex items-center justify-center gap-2">
                             <i class="fa-solid fa-chart-pie text-blue-300"></i>
-                            <h3 class="font-extrabold text-xs tracking-wider">PEMEGANG SAHAM</h3>
+                            <p class="font-extrabold text-xs tracking-wider">PEMEGANG SAHAM</p>
                         </div>
                     </div>
 
@@ -139,7 +140,7 @@
                     <div class="absolute top-[110px] left-[30px] w-[260px] py-3.5 px-3 bg-blue-900 border-2 border-blue-950 rounded-2xl text-center shadow-lg text-white z-10 hover:border-blue-400 transition">
                         <div class="flex items-center justify-center gap-2">
                             <i class="fa-solid fa-building-columns text-blue-300 text-xs"></i>
-                            <h4 class="font-extrabold text-xs tracking-wider">DEWAN KOMISARIS</h4>
+                            <p class="font-extrabold text-xs tracking-wider">DEWAN KOMISARIS</p>
                         </div>
                     </div>
 
@@ -154,7 +155,7 @@
                     <div class="absolute top-[110px] left-[710px] w-[260px] py-3.5 px-3 bg-emerald-800 border-2 border-emerald-900 rounded-2xl text-center shadow-lg text-white z-10 hover:border-emerald-400 transition">
                         <div class="flex items-center justify-center gap-2">
                             <i class="fa-solid fa-kaaba text-emerald-200 text-xs"></i>
-                            <h4 class="font-extrabold text-xs tracking-wider">DEWAN PENGAWASAN SYARIAH</h4>
+                            <p class="font-extrabold text-xs tracking-wider">DEWAN PENGAWASAN SYARIAH</p>
                         </div>
                     </div>
 
@@ -163,7 +164,7 @@
                     <div class="absolute top-[285px] left-[320px] w-[360px] h-[60px] bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 border-2 border-blue-500 rounded-2xl text-center shadow-xl shadow-blue-600/20 text-white flex items-center justify-center z-10 hover:scale-[1.02] transition">
                         <div class="flex items-center justify-center gap-2">
                             <i class="fa-solid fa-user-tie text-blue-200 text-base"></i>
-                            <h3 class="font-extrabold text-sm tracking-wider">DEWAN DIREKSI</h3>
+                            <p class="font-extrabold text-sm tracking-wider">DEWAN DIREKSI</p>
                         </div>
                     </div>
 
@@ -172,9 +173,9 @@
                     <!-- COLUMN 1: MARKETING (Header x=0 to 220, Center=110) -->
                     <div class="absolute top-[420px] left-[0px] w-[220px] z-10">
                         <div class="w-full py-3 px-2 bg-gradient-to-r from-blue-700 to-blue-800 border border-blue-900 rounded-xl text-center shadow-md text-white">
-                            <h5 class="font-extrabold text-xs flex items-center justify-center gap-1.5">
+                            <p class="font-extrabold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-hand-holding-dollar text-blue-300"></i> KEPALA BAGIAN MARKETING
-                            </h5>
+                            </p>
                         </div>
                     </div>
                     <!-- MARKETING SUB-CARDS WITH ROUNDED LEFT ACCENT BORDER (Matching Screenshot) -->
@@ -191,9 +192,9 @@
                     <!-- COLUMN 2: OPERASIONAL (Header x=245 to 515, Center=380) -->
                     <div class="absolute top-[420px] left-[245px] w-[270px] z-10">
                         <div class="w-full py-3 px-2 bg-gradient-to-r from-amber-600 to-amber-700 border border-amber-800 rounded-xl text-center shadow-md text-white">
-                            <h5 class="font-extrabold text-xs flex items-center justify-center gap-1.5">
+                            <p class="font-extrabold text-xs flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-piggy-bank text-amber-200"></i> KEPALA BAGIAN OPERASIONAL
-                            </h5>
+                            </p>
                         </div>
                     </div>
                     <!-- OPERASIONAL SUB-CARDS 2A (Left Cards x=270 with Amber Left Border) -->
@@ -224,9 +225,9 @@
                     <!-- COLUMN 3: KEUANGAN (Header x=535 to 765, Center=650) -->
                     <div class="absolute top-[420px] left-[535px] w-[230px] z-10">
                         <div class="w-full py-3 px-2 bg-gradient-to-r from-teal-700 to-teal-800 border border-teal-900 rounded-xl text-center shadow-md text-white">
-                            <h5 class="font-extrabold text-[11px] flex items-center justify-center gap-1.5 leading-tight">
+                            <p class="font-extrabold text-[11px] flex items-center justify-center gap-1.5 leading-tight">
                                 <i class="fa-solid fa-calculator text-teal-200"></i> KEPALA BAGIAN KEUANGAN / PELAPORAN dan UMUM
-                            </h5>
+                            </p>
                         </div>
                     </div>
                     <!-- KEUANGAN SUB-CARDS (x=562 with Teal Left Border) -->
@@ -246,9 +247,9 @@
                     <!-- COLUMN 4: KANTOR KAS (x=785 to 985, Center=885) -->
                     <div class="absolute top-[420px] left-[785px] w-[200px] z-10">
                         <div class="w-full py-3.5 px-3 bg-gradient-to-r from-sky-600 to-sky-700 border border-sky-800 rounded-xl text-center shadow-md text-white hover:scale-105 transition">
-                            <h5 class="font-extrabold text-xs tracking-wide flex items-center justify-center gap-1.5">
+                            <p class="font-extrabold text-xs tracking-wide flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-store text-sky-200"></i> Kantor Kas
-                            </h5>
+                            </p>
                         </div>
                     </div>
 
@@ -269,8 +270,8 @@
     <div x-show="showImageModal" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md" style="display: none;">
         <div @click.away="showImageModal = false" class="relative max-w-5xl w-full bg-white rounded-3xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3">
-                <h4 class="font-extrabold text-slate-900 text-base">Gambar Asli Struktur Organisasi BPRS Madinah</h4>
-                <button @click="showImageModal = false" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+                <h2 class="font-extrabold text-slate-900 text-base">Gambar Asli Struktur Organisasi BPRS Madinah</h2>
+                <button aria-label="Tutup dialog" @click="showImageModal = false" class="text-slate-600 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
             </div>
             <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 p-2">
                 <img src="/assets/struktur_bprs.png" alt="Gambar Asli Struktur Organisasi" class="w-full h-auto rounded-xl mx-auto border border-slate-200">
@@ -286,7 +287,7 @@
     <!-- 🔗 QUICK NAVIGATION FOOTER BANNER -->
     <section class="py-12 bg-slate-100 border-t border-slate-200">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 text-center space-y-6">
-            <h3 class="text-xl font-bold text-slate-900">Tautan Seputar Perusahaan</h3>
+            <h2 class="text-xl font-bold text-slate-900">Tautan Seputar Perusahaan</h2>
             <div class="flex flex-wrap justify-center items-center gap-4">
                 <a href="<?= base_url('/profil') ?>" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:border-blue-600 hover:text-blue-700 shadow-sm transition">
                     <i class="fa-solid fa-building text-blue-600"></i> Profil & Sejarah BPRS

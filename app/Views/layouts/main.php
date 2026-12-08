@@ -170,14 +170,14 @@
             </div>
             <div class="p-4 space-y-3 bg-slate-50">
                 <p class="text-xs text-slate-600 leading-relaxed">Assalamu'alaikum! Ada yang bisa kami bantu mengenai tabungan, deposito, atau pembiayaan syariah?</p>
-                <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Syariah%20Madinah,%20saya%20ingin%20bertanya%20mengenai%20produk%20dan%20layanan" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition">
+                <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Syariah%20Madinah,%20saya%20ingin%20bertanya%20mengenai%20produk%20dan%20layanan" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow transition">
                     <i class="fa-brands fa-whatsapp text-base"></i> Chat WhatsApp
                 </a>
             </div>
         </div>
 
         <!-- Floating Button -->
-        <button @click="openWa = !openWa" aria-label="Chat WhatsApp CS BPRS Madinah" class="flex items-center justify-center h-14 w-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl shadow-emerald-500/30 transition hover:scale-105 active:scale-95 focus:outline-none relative group">
+        <button @click="openWa = !openWa" aria-label="Chat WhatsApp CS BPRS Madinah" class="flex items-center justify-center h-14 w-14 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xl shadow-emerald-500/30 transition hover:scale-105 active:scale-95 focus:outline-none relative group">
             <span class="absolute -top-1 -right-1 flex h-4 w-4">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-400 border-2 border-white"></span>
