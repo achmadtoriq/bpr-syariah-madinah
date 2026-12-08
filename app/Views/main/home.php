@@ -119,16 +119,16 @@
             <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-600 mb-6">Lembaga Penjamin & Mitra Resmi Bank</p>
             <div class="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-8 opacity-90 hover:opacity-100 transition">
                 <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
-                    <img loading="lazy" decoding="async" src="/assets/ib_perbankan_syariah.png" alt="iB Perbankan Syariah" class="h-10 md:h-12 w-auto object-contain">
+                    <img width="160" height="186" loading="lazy" decoding="async" src="/assets/ib_perbankan_syariah.webp" alt="iB Perbankan Syariah" class="h-10 md:h-12 w-auto object-contain">
                 </div>
                 <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
-                    <img loading="lazy" decoding="async" src="/assets/bpr_syariah_sahabat_umkm.png" alt="BPR Syariah Sahabat UMKM" class="h-10 md:h-12 w-auto object-contain">
+                    <img width="640" height="320" loading="lazy" decoding="async" src="/assets/bpr_syariah_sahabat_umkm.webp" alt="BPR Syariah Sahabat UMKM" class="h-10 md:h-12 w-auto object-contain">
                 </div>
                 <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
-                    <img loading="lazy" decoding="async" src="/assets/himbarsi_logo.png" alt="Himbarsi" class="h-10 md:h-12 w-auto object-contain">
+                    <img width="640" height="167" loading="lazy" decoding="async" src="/assets/himbarsi_logo.webp" alt="Himbarsi" class="h-10 md:h-12 w-auto object-contain">
                 </div>
                 <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
-                    <img loading="lazy" decoding="async" src="/assets/ayo_ke_bank_syariah.png" alt="Ayo ke Bank Syariah" class="h-9 md:h-11 w-auto object-contain">
+                    <img width="640" height="165" loading="lazy" decoding="async" src="/assets/ayo_ke_bank_syariah.webp" alt="Ayo ke Bank Syariah" class="h-9 md:h-11 w-auto object-contain">
                 </div>
             </div>
         </div>
@@ -278,7 +278,7 @@
                 <div class="group rounded-3xl bg-white p-7 shadow-sm border border-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-blue-500/40 flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
-                            <img loading="lazy" decoding="async" src="/assets/produk/brosur_tabungan.webp" alt="Produk Tabungan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img width="1280" height="1173" loading="lazy" decoding="async" src="/assets/produk/brosur_tabungan.webp" alt="Produk Tabungan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute top-3 left-3 rounded-full bg-blue-600 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Wadiah / Mudharabah</span>
                         </div>
                         <div>
@@ -303,7 +303,7 @@
                 <div class="group rounded-3xl bg-white p-7 shadow-sm border border-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-amber-500/40 flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
-                            <img loading="lazy" decoding="async" src="/assets/produk/brosur_deposito.webp" alt="Produk Deposito BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img width="1280" height="1173" loading="lazy" decoding="async" src="/assets/produk/brosur_deposito.webp" alt="Produk Deposito BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute top-3 left-3 rounded-full bg-amber-700 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Mudharabah Mutlaqah</span>
                         </div>
                         <div>
@@ -328,7 +328,7 @@
                 <div class="group rounded-3xl bg-white p-7 shadow-sm border border-slate-200/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-sky-500/40 flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="relative h-48 w-full overflow-hidden rounded-2xl bg-slate-100">
-                            <img loading="lazy" decoding="async" src="/assets/produk/pembiayaan_murabahah.webp" alt="Produk Pembiayaan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                            <img width="1080" height="1350" loading="lazy" decoding="async" src="/assets/produk/pembiayaan_murabahah.webp" alt="Produk Pembiayaan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
                             <span class="absolute top-3 left-3 rounded-full bg-sky-700 px-3 py-1 text-[11px] font-bold text-white shadow">Akad Murabahah / Jual Beli</span>
                         </div>
                         <div>
@@ -396,7 +396,7 @@
                 </div>
 
                 <div class="lg:col-span-6 relative">
-                    <img loading="lazy" decoding="async" src="/assets/rumah_bprs.jpg" alt="Layanan BPRS Syariah Madinah" class="h-[460px] w-full rounded-3xl object-cover shadow-xl border border-slate-200">
+                    <img width="259" height="160" loading="lazy" decoding="async" src="/assets/rumah_bprs.jpg" alt="Layanan BPRS Syariah Madinah" class="h-[460px] w-full rounded-3xl object-cover shadow-xl border border-slate-200">
                 </div>
             </div>
         </div>
@@ -434,7 +434,7 @@
                             <div class="space-y-4">
                                 <!-- Image Header -->
                                 <div class="relative h-48 bg-slate-200 overflow-hidden">
-                                    <img loading="lazy" decoding="async" src="<?= !empty($art['thumbnail']) ? base_url($art['thumbnail']) : base_url('assets/rumah_bprs.jpg') ?>" alt="<?= esc($art['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
+                                    <img width="800" height="450" loading="lazy" decoding="async" src="<?= !empty($art['thumbnail']) ? base_url($art['thumbnail']) : base_url('assets/rumah_bprs.jpg') ?>" alt="<?= esc($art['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
                                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
                                     <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-extrabold uppercase shadow-md">
                                         Perbankan Syariah
@@ -468,7 +468,7 @@
                     <article class="bg-slate-50 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
                         <div class="space-y-4">
                             <div class="relative h-48 bg-slate-200 overflow-hidden">
-                                <img loading="lazy" decoding="async" src="/assets/rumah_bprs.jpg" alt="Edukasi Keuangan Syariah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img width="259" height="160" loading="lazy" decoding="async" src="/assets/rumah_bprs.jpg" alt="Edukasi Keuangan Syariah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-extrabold uppercase shadow-md">
                                     Edukasi Syariah
@@ -497,7 +497,7 @@
                     <article class="bg-slate-50 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
                         <div class="space-y-4">
                             <div class="relative h-48 bg-slate-200 overflow-hidden">
-                                <img loading="lazy" decoding="async" src="/assets/produk/tabungan_simpel.webp" alt="Program Edukasi SimPel BPRS Madinah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
+                                <img width="768" height="960" loading="lazy" decoding="async" src="/assets/produk/tabungan_simpel.webp" alt="Program Edukasi SimPel BPRS Madinah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold uppercase shadow-md">
                                     Kegiatan & CSR
@@ -526,7 +526,7 @@
                     <article class="bg-slate-50 rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
                         <div class="space-y-4">
                             <div class="relative h-48 bg-slate-200 overflow-hidden">
-                                <img loading="lazy" decoding="async" src="/assets/produk/brosur_deposito.webp" alt="Tips Investasi Deposito Syariah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
+                                <img width="1280" height="1173" loading="lazy" decoding="async" src="/assets/produk/brosur_deposito.webp" alt="Tips Investasi Deposito Syariah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/assets/rumah_bprs.jpg'">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-800 text-white text-[10px] font-extrabold uppercase shadow-md">
                                     Tips Finansial
@@ -577,7 +577,7 @@
                                 <div class="grid grid-cols-2 gap-4 md:grid-cols-4 p-4 bg-white">
                                     <template x-for="image in group" :key="image.image_url">
                                         <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-[4/3]">
-                                            <img loading="lazy" decoding="async" :src="image.image_url" alt="Dokumentasi kegiatan BPRS Syariah Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+                                            <img width="800" height="600" loading="lazy" decoding="async" :src="image.image_url" alt="Dokumentasi kegiatan BPRS Syariah Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
                                         </div>
                                     </template>
                                 </div>

@@ -27,7 +27,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
         <div class="container mx-auto max-w-7xl px-5 md:px-8 py-3.5 flex items-center justify-between">
             <!-- Logo -->
             <a href="<?= base_url() ?>" class="flex items-center gap-3 group">
-                <img src="/assets/madinah.png" alt="Logo BPRS Syariah Madinah" class="h-9 md:h-11 w-auto transition group-hover:scale-105">
+                <img width="640" height="157" src="/assets/madinah.webp" alt="Logo BPRS Syariah Madinah" class="h-9 md:h-11 w-auto transition group-hover:scale-105">
             </a>
 
             <!-- Desktop Nav -->

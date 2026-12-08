@@ -4,7 +4,7 @@
             <!-- Col 1: About & Logo -->
             <div class="lg:col-span-2 space-y-4">
                 <div class="flex items-center gap-3">
-                    <img src="/assets/madinah.png" alt="Logo BPRS Syariah Madinah" class="h-10 w-auto bg-white p-2 rounded-xl shadow">
+                    <img width="640" height="157" src="/assets/madinah.webp" alt="Logo BPRS Syariah Madinah" class="h-10 w-auto bg-white p-2 rounded-xl shadow">
                     <div>
                         <h2 class="font-bold text-white text-base">PT BPRS Syariah Madinah</h2>
                         <p class="text-xs text-slate-400">Lamongan, Jawa Timur</p>
