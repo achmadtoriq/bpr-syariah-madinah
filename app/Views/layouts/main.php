@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title><?= esc($title ?? 'BPRS Syariah Madinah Lamongan - Perbankan Syariah Terpercaya') ?></title>
     <?= view('layouts/seo', ['seo' => $seo ?? \App\Libraries\SeoMetadata::build(uri_string())]) ?>
+    <?= view('layouts/analytics', ['seo' => $seo ?? []]) ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="/assets/icon_madinah.ico" rel="shortcut icon" type="image/x-icon">
 

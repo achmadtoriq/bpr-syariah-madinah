@@ -188,7 +188,7 @@
                                     <textarea id="contact-message" x-model="pesan" rows="3" placeholder="Tuliskan pertanyaan informasi produk tabungan, deposito, atau pembiayaan..." class="w-full rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-emerald-600 px-3.5 py-2.5 outline-none transition resize-none"></textarea>
                                 </div>
 
-                                <button 
+                                <button data-analytics-contact="whatsapp"
                                     @click="kirimWA()" 
                                     class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
                                 >

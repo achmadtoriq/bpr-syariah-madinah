@@ -201,7 +201,7 @@
     </section>
 
     <!-- 🧮 INTERACTIVE INSTALLMENT SIMULATOR SECTION -->
-    <section class="py-12 md:py-16 bg-white border-b border-slate-200 shadow-sm">
+    <section data-analytics-calculator="pembiayaan" class="py-12 md:py-16 bg-white border-b border-slate-200 shadow-sm">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 space-y-8">
             <div class="text-center max-w-2xl mx-auto space-y-2">
                 <span class="inline-block rounded-full bg-blue-100 border border-blue-200 px-4 py-1 text-xs font-bold text-blue-800 uppercase tracking-widest">

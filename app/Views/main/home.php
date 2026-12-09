@@ -160,7 +160,7 @@
             <!-- Calculator Body -->
             <div class="mt-10 max-w-4xl mx-auto rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 sm:p-10 shadow-2xl">
                 <!-- TAB 1: DEPOSITO -->
-                <div x-show="tab === 'deposito'" class="space-y-8">
+                <div data-analytics-calculator="deposito" x-show="tab === 'deposito'" class="space-y-8">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div class="space-y-6">
                             <div>
@@ -210,7 +210,7 @@
                 </div>
 
                 <!-- TAB 2: PEMBIAYAAN -->
-                <div x-show="tab === 'pembiayaan'" class="space-y-8" style="display: none;">
+                <div data-analytics-calculator="pembiayaan" x-show="tab === 'pembiayaan'" class="space-y-8" style="display: none;">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                         <div class="space-y-6">
                             <div>
