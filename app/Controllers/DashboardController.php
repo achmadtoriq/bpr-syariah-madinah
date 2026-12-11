@@ -7,13 +7,16 @@ use App\Models\DocumentModel;
 use App\Models\ImageModel;
 use App\Models\ManagemenModel;
 use App\Models\NewsModel;
+use App\Models\ComplaintModel;
+use App\Models\InboxEmailModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class DashboardController extends BaseController
 {
     public function index()
     {
-        $title = 'Dashboard Page';
+        $this->response->setHeader('Cache-Control', 'private, no-store');
+        $title = 'Dashboard | Madinah';
         $image = new ImageModel();
         $article = new NewsModel();
         $docs = new DocumentModel();
@@ -31,6 +34,11 @@ class DashboardController extends BaseController
         $countManagement = $man->select('COUNT(*) as total')
         ->findAll();
 
-        return $this->render_dashboard('dashboard/home', compact('title', 'countImage', 'countArtikel', 'countDocs', 'countManagement'));
+        $complaints = new ComplaintModel();
+        $complaintCounts = $complaints->select('status, COUNT(*) AS total')->groupBy('status')->findAll();
+        $recentComplaints = $complaints->select('id, ticket, subject, category, status, created_at')->orderBy('created_at', 'DESC')->orderBy('id', 'DESC')->findAll(5);
+        $unreadEmails = (new InboxEmailModel())->where('is_read', 0)->countAllResults();
+
+        return $this->render_dashboard('dashboard/home', compact('title', 'countImage', 'countArtikel', 'countDocs', 'countManagement', 'complaintCounts', 'recentComplaints', 'unreadEmails'), false, 'layouts/dashboard');
     }
 }

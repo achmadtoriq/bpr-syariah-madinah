@@ -21,11 +21,11 @@ class InboxController extends BaseController
 
     public function index()
     {
-        $search = $this->request->getGet('q');
+        $search = trim((string) $this->request->getGet('q'));
 
         $query = $this->emailModel->orderBy('received_at', 'DESC');
 
-        if (!empty($search)) {
+        if ($search !== '') {
             $query->groupStart()
                   ->like('subject', $search)
                   ->orLike('sender_name', $search)
@@ -34,8 +34,16 @@ class InboxController extends BaseController
                   ->groupEnd();
         }
 
-        $emails = $query->paginate(15);
+        $emails = $query->paginate(15, 'default', max(1, (int) $this->request->getGet('page')));
         $pager  = $this->emailModel->pager;
+
+        if ($this->request->isAJAX()) {
+            return $this->response->setHeader('Cache-Control', 'private, no-store')->setJSON([
+                'html' => view('dashboard/inbox/partials/results', compact('emails', 'pager', 'search')),
+                'ids' => array_map('intval', array_column($emails, 'id')),
+                'total' => $pager->getTotal(),
+            ]);
+        }
 
         $totalInbox      = $this->emailModel->countAllResults(false);
         $unreadCount     = $this->emailModel->where('is_read', 0)->countAllResults();

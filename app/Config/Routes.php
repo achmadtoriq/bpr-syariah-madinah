@@ -15,6 +15,8 @@ use App\Controllers\ProdukController;
 use App\Controllers\SitemapController;
 use App\Controllers\UploadController;
 use App\Controllers\InboxController;
+use App\Controllers\ComplaintsController;
+use App\Controllers\AdminComplaintsController;
 use CodeIgniter\Router\RouteCollection;
 
 /**
@@ -44,6 +46,19 @@ $routes->get('/berita', [BeritaController::class, 'index']);
 $routes->get('/berita/(:segment)', [BeritaController::class, 'detail']);
 $routes->get('/karir', [KarirController::class, 'index']);
 $routes->get('/hubungi_kami', [ContactUsController::class, 'index']);
+$routes->get('pengaduan', [ComplaintsController::class, 'index'], ['filter' => 'csrf']);
+$routes->post('pengaduan', [ComplaintsController::class, 'store'], ['filter' => 'complaintcsrf']);
+$routes->post('pengaduan/tautan', [ComplaintsController::class, 'resendLink'], ['filter' => 'complaintcsrf:recovery']);
+$routes->get('pengaduan/csrf', [ComplaintsController::class, 'csrf'], ['filter' => 'csrf']);
+$routes->get('pengaduan/lacak/(:segment)', [ComplaintsController::class, 'track']);
+$routes->group('admin/pengaduan', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('/', [AdminComplaintsController::class, 'index']);
+    $routes->get('(:num)', [AdminComplaintsController::class, 'detail']);
+    $routes->get('(:num)/lampiran-email/(:num)', [AdminComplaintsController::class, 'emailAttachment']);
+    $routes->get('(:num)/lampiran', [AdminComplaintsController::class, 'attachment']);
+    $routes->post('(:num)', [AdminComplaintsController::class, 'update'], ['filter' => 'csrf']);
+    $routes->post('(:num)/tautan', [AdminComplaintsController::class, 'renewLink'], ['filter' => 'csrf']);
+});
 
 
 /** Login Route */
@@ -53,7 +68,7 @@ $routes->get('/logout', [AuthController::class, 'logout']);
 
 /** Dashboard Route */
 $routes->group('/', function($routes) {
-    $routes->get('dashboard', [DashboardController::class, 'index']);
+    $routes->get('dashboard', [DashboardController::class, 'index'], ['filter' => 'auth']);
 
     $routes->get('upload', [UploadController::class, 'index']);
     $routes->post('upload/proses', [UploadController::class, 'proses']);

@@ -1,3 +1,4 @@
+<?php helper('dashboard'); ?>
 <?php
 $data = [
     1 => 'Laporan Tahunan & AKB',
@@ -48,14 +49,14 @@ $data = [
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                                         </svg>
                                     </template>
-                                    <i class="fa-solid fa-download text-xs"></i>
+                                    <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('download') ?></span>
                                     <span>Download</span>
                                 </button>
 
                                 <button
                                     @click="deleteDocument(<?= $doc['id'] ?>)"
                                     class="inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-700">
-                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                    <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('trash') ?></span>
                                     <span>Hapus</span>
                                 </button>
                             </div>
@@ -65,7 +66,7 @@ $data = [
             <?php else: ?>
                 <tr>
                     <td colspan="5" class="px-4 py-10 text-center text-slate-500">
-                        Belum ada file diupload.
+                        <?= view('dashboard/partials/empty_state', ['emptyIcon'=>'file', 'emptyTitle'=>'Belum ada dokumen', 'emptyDescription'=>'Unggah laporan atau dokumen resmi melalui formulir unggahan yang tersedia.']) ?>
                     </td>
                 </tr>
             <?php endif; ?>

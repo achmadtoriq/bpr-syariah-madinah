@@ -1,13 +1,14 @@
+<?php helper('dashboard'); ?>
 <main class="min-h-screen bg-slate-50 px-4 pb-12 pt-28 md:px-8 lg:pt-24">
     <div class="mx-auto max-w-7xl" x-data="articleForm()">
-        <div class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end" data-aos="fade-up">
+        <div class="admin-page-heading mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end" data-aos="fade-up">
             <div>
                 <p class="text-sm font-bold uppercase tracking-wide text-emerald-700">Artikel</p>
                 <h1 class="mt-2 text-3xl font-bold text-slate-900">Buat Artikel</h1>
                 <p class="mt-2 text-sm leading-6 text-slate-600">Tulis konten, pilih kategori, dan atur status publikasi.</p>
             </div>
             <a href="<?= base_url('artikel-list') ?>" class="inline-flex w-fit items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700">
-                <i class="fa-solid fa-arrow-left text-xs"></i>
+                <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('back') ?></span>
                 Daftar Artikel
             </a>
         </div>
@@ -97,7 +98,7 @@
                                 x-model="tagsInput"
                                 placeholder="Misal: berita, syariah" />
                             <button type="button" @click="addTags()" class="inline-flex shrink-0 items-center justify-center rounded-md bg-slate-900 px-3 py-2 text-sm font-bold text-white transition hover:bg-emerald-700">
-                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('plus') ?></span>
                             </button>
                         </div>
 
@@ -124,7 +125,7 @@
                                 </template>
                                 <template x-if="!thumbnailPreview">
                                     <div class="text-center text-slate-400">
-                                        <i class="fa-solid fa-image text-2xl"></i>
+                                        <span class="admin-icon text-2xl" aria-hidden="true"><?= dashboard_icon('image') ?></span>
                                         <p class="mt-2 text-xs">Preview thumbnail</p>
                                     </div>
                                 </template>
@@ -158,7 +159,7 @@
                     <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
                         <a href="<?= site_url('/artikel-list') ?>" class="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700">Batal</a>
                         <button type="submit" class="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-5 py-2 text-sm font-bold text-white transition hover:bg-emerald-700">
-                            <i class="fa-solid fa-floppy-disk text-xs"></i>
+                            <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('save') ?></span>
                             Simpan
                         </button>
                     </div>

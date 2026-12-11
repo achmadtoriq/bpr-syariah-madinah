@@ -40,6 +40,16 @@
     <link rel="stylesheet" href="/assets/ckeditor5-46.0.0/ckeditor5/ckeditor5.css">
     <?php endif; ?>
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(FCPATH . 'assets/css/style.css') ?>">
+    <?php if (!empty($adminWorkspace)): ?>
+    <link rel="stylesheet" href="/assets/css/dashboard.css?v=<?= filemtime(FCPATH . 'assets/css/dashboard.css') ?>">
+    <link rel="stylesheet" href="/assets/css/dashboard-modules.css?v=<?= filemtime(FCPATH . 'assets/css/dashboard-modules.css') ?>">
+    <?php endif; ?>
+    <link rel="stylesheet" href="/assets/css/whatsapp-contact.css?v=<?= filemtime(FCPATH . 'assets/css/whatsapp-contact.css') ?>">
+    <script src="/assets/js/whatsapp-contact.js?v=<?= filemtime(FCPATH . 'assets/js/whatsapp-contact.js') ?>" defer></script>
+    <?php if (($pageView ?? '') === 'main/complaints'): ?>
+    <link rel="stylesheet" href="/assets/css/complaints.css?v=<?= filemtime(FCPATH . 'assets/css/complaints.css') ?>">
+    <script src="/assets/js/complaint-form.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-form.js') ?>" defer></script>
+    <?php endif; ?>
 </head>
 
 <body class="w-full" x-data="modalHandler()">
@@ -154,38 +164,9 @@
             background-color: #2563eb;
         }
     </style>
-    <!-- 💬 FLOATING WHATSAPP BUTTON -->
-    <div x-data="{ openWa: false }" class="fixed bottom-6 right-6 z-50">
-        <!-- Popup Menu -->
-        <div x-show="openWa" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95 translate-y-2" x-transition:enter-end="opacity-100 scale-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100 translate-y-0" x-transition:leave-end="opacity-0 scale-95 translate-y-2" @click.away="openWa = false" class="mb-3 w-72 rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10 overflow-hidden" style="display: none;">
-            <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-4 text-white">
-                <div class="flex items-center gap-3">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white font-bold">
-                        <i class="fa-solid fa-headset text-lg"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-sm">Customer Service</h4>
-                        <p class="text-xs text-blue-100">BPRS Syariah Madinah</p>
-                    </div>
-                </div>
-            </div>
-            <div class="p-4 space-y-3 bg-slate-50">
-                <p class="text-xs text-slate-600 leading-relaxed">Assalamu'alaikum! Ada yang bisa kami bantu mengenai tabungan, deposito, atau pembiayaan syariah?</p>
-                <a href="https://wa.me/6282229995259?text=Halo%20BPRS%20Syariah%20Madinah,%20saya%20ingin%20bertanya%20mengenai%20produk%20dan%20layanan" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow transition">
-                    <i class="fa-brands fa-whatsapp text-base"></i> Chat WhatsApp
-                </a>
-            </div>
-        </div>
-
-        <!-- Floating Button -->
-        <button @click="openWa = !openWa" aria-label="Chat WhatsApp CS BPRS Madinah" class="flex items-center justify-center h-14 w-14 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xl shadow-emerald-500/30 transition hover:scale-105 active:scale-95 focus:outline-none relative group">
-            <span class="absolute -top-1 -right-1 flex h-4 w-4">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-400 border-2 border-white"></span>
-            </span>
-            <i class="fa-brands fa-whatsapp text-2xl"></i>
-        </button>
-    </div>
+    <?php if (empty($adminWorkspace)): ?>
+    <?= view('layouts/whatsapp') ?>
+    <?php endif; ?>
 </body>
 
 </html>

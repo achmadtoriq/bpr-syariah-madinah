@@ -76,6 +76,8 @@ abstract class BaseController extends Controller
         $data['pageView'] = ltrim($view, '/');
         $data['seo'] = \App\Libraries\SeoMetadata::build(uri_string(), $data, true);
         if(!$isLoginPage) {
+            $layout = 'layouts/dashboard';
+            $this->response->setHeader('Cache-Control', 'private, no-store');
             $data['header'] = view('layouts/header_dashboard', $data);
         }
         $data['content'] = view($view, $data);

@@ -11,7 +11,7 @@ class SitemapController extends BaseController
         $paths = [
             '', 'profil', 'managemen', 'struktur_organisasi', 'awards',
             'keuangan', 'piagam', 'tabungan', 'deposito', 'pembiayaan',
-            'pelayanan', 'galeri', 'berita', 'karir', 'hubungi_kami',
+            'pelayanan', 'galeri', 'berita', 'karir', 'hubungi_kami', 'pengaduan',
         ];
 
         // Artikel bawaan yang tersedia melalui BeritaController::detail().

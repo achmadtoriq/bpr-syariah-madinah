@@ -1,127 +1,59 @@
 <?php
-$galleryLabels = [
-    1 => 'Kegiatan',
-    2 => 'Pengembangan',
-    3 => 'Inklusi/Literasi',
+$icon = require APPPATH . 'Views/layouts/dashboard_icons.php';
+$total = static fn (array $rows): int => array_sum(array_column($rows, 'total'));
+$galleryTotal = $total($countImage ?? []);
+$articleTotal = $total($countArtikel ?? []);
+$documentTotal = $total($countDocs ?? []);
+$managementTotal = $total($countManagement ?? []);
+$statuses = array_column($complaintCounts ?? [], 'total', 'status');
+$complaintTotal = $total($complaintCounts ?? []);
+$newComplaints = (int) ($statuses['Diterima'] ?? 0);
+$activeComplaints = $complaintTotal - (int) ($statuses['Selesai'] ?? 0) - (int) ($statuses['Ditutup'] ?? 0);
+$closedComplaints = (int) ($statuses['Selesai'] ?? 0) + (int) ($statuses['Ditutup'] ?? 0);
+$user = (string) (session()->get('user') ?? 'Admin');
+$now = new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta'));
+$months = [1=>'Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+$days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+$dateLabel = $days[(int) $now->format('w')] . ', ' . $now->format('j') . ' ' . $months[(int) $now->format('n')] . ' ' . $now->format('Y');
+$metrics = [
+    ['Pengaduan masuk',$complaintTotal,'chat','blue','Total pengaduan tercatat'],
+    ['Dalam penanganan',$activeComplaints,'clock','amber','Pengaduan yang masih terbuka'],
+    ['Selesai & ditutup',$closedComplaints,'check','green','Pengaduan yang telah diakhiri'],
+    ['Email belum dibaca',(int) $unreadEmails,'mail','purple','Di kotak masuk website'],
 ];
-
-$documentLabels = [
-    1 => 'Tahunan & AKB',
-    2 => 'Tata Kelola',
-    3 => 'Publikasi',
-    4 => 'Piagam Audit',
-];
-
-$galleryTotal = array_sum(array_map(static fn ($item) => (int) ($item['total'] ?? 0), $countImage ?? []));
-$articleTotal = array_sum(array_map(static fn ($item) => (int) ($item['total'] ?? 0), $countArtikel ?? []));
-$documentTotal = array_sum(array_map(static fn ($item) => (int) ($item['total'] ?? 0), $countDocs ?? []));
-$managementTotal = array_sum(array_map(static fn ($item) => (int) ($item['total'] ?? 0), $countManagement ?? []));
-
-$cards = [
-    [
-        'title' => 'Upload Galeri',
-        'desc' => 'Kelola dokumentasi kegiatan dan banner homepage.',
-        'url' => base_url('upload'),
-        'icon' => 'fa-image',
-        'accent' => 'emerald',
-        'total' => $galleryTotal,
-        'items' => array_filter($countImage ?? [], static fn ($item) => (int) ($item['loc_id'] ?? 0) < 4),
-        'labels' => $galleryLabels,
-        'labelKey' => 'loc_id',
-    ],
-    [
-        'title' => 'List Artikel',
-        'desc' => 'Pantau artikel berdasarkan status publikasi.',
-        'url' => base_url('artikel-list'),
-        'icon' => 'fa-newspaper',
-        'accent' => 'sky',
-        'total' => $articleTotal,
-        'items' => $countArtikel ?? [],
-        'labels' => [],
-        'labelKey' => 'status',
-    ],
-    [
-        'title' => 'Laporan Keuangan',
-        'desc' => 'Upload dan arsipkan dokumen laporan resmi.',
-        'url' => base_url('docs'),
-        'icon' => 'fa-file-lines',
-        'accent' => 'amber',
-        'total' => $documentTotal,
-        'items' => $countDocs ?? [],
-        'labels' => $documentLabels,
-        'labelKey' => 'type',
-    ],
-    [
-        'title' => 'Data Manajemen',
-        'desc' => 'Kelola struktur pemegang saham dan pengurus.',
-        'url' => base_url('managemen-list'),
-        'icon' => 'fa-users-line',
-        'accent' => 'rose',
-        'total' => $managementTotal,
-        'items' => $countManagement ?? [],
-        'labels' => [],
-        'labelKey' => null,
-    ],
-];
-
-$accentClasses = [
-    'emerald' => 'bg-emerald-50 text-emerald-700 ring-emerald-100',
-    'sky' => 'bg-sky-50 text-sky-700 ring-sky-100',
-    'amber' => 'bg-amber-50 text-amber-700 ring-amber-100',
-    'rose' => 'bg-rose-50 text-rose-700 ring-rose-100',
-];
+$contents = [ ['Galeri',$galleryTotal,'Foto & dokumentasi','image','upload'], ['Artikel',$articleTotal,'Seluruh status publikasi','article','artikel-list'], ['Dokumen',$documentTotal,'Laporan & dokumen resmi','file','docs'], ['Manajemen',$managementTotal,'Data pengurus & pemegang saham','users','managemen-list'] ];
 ?>
-
-<main class="min-h-screen bg-slate-50 px-4 pb-12 pt-28 md:px-8 lg:pt-24">
-    <div class="mx-auto max-w-7xl">
-        <section class="rounded-lg bg-slate-900 p-6 text-white shadow-xl shadow-slate-200 md:p-8" data-aos="fade-up">
-            <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <div>
-                    <p class="text-sm font-semibold text-emerald-300">Dashboard Admin</p>
-                    <h1 class="mt-2 text-3xl font-bold md:text-4xl">Selamat datang, <?= esc(session()->get('user') ?? 'admin') ?></h1>
-                    <p class="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Kelola konten website BPRS Syariah Madinah dari satu tempat.</p>
-                </div>
-                <a href="<?= base_url('/') ?>" target="_blank" class="inline-flex w-fit items-center gap-2 rounded-md bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:bg-emerald-100">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    Lihat Website
-                </a>
-            </div>
-        </section>
-
-        <section class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            <?php foreach ($cards as $index => $card): ?>
-                <a href="<?= $card['url'] ?>" class="group rounded-lg bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl" data-aos="fade-up" data-aos-delay="<?= $index * 100 ?>">
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
-                            <p class="text-sm font-bold text-slate-500"><?= esc($card['title']) ?></p>
-                            <p class="mt-2 text-4xl font-bold text-slate-900"><?= (int) $card['total'] ?></p>
-                        </div>
-                        <span class="inline-flex size-12 items-center justify-center rounded-md ring-1 <?= $accentClasses[$card['accent']] ?>">
-                            <i class="fa-solid <?= $card['icon'] ?>"></i>
-                        </span>
-                    </div>
-                    <p class="mt-4 min-h-12 text-sm leading-6 text-slate-600"><?= esc($card['desc']) ?></p>
-                    <div class="mt-5 space-y-2">
-                        <?php if (!empty($card['items'])): ?>
-                            <?php foreach ($card['items'] as $item): ?>
-                                <?php
-                                $rawLabel = $card['labelKey'] ? ($item[$card['labelKey']] ?? '') : 'Management';
-                                $label = $card['labels'][$rawLabel] ?? $rawLabel ?: 'Management';
-                                ?>
-                                <div class="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 text-xs">
-                                    <span class="capitalize text-slate-600"><?= esc($label) ?></span>
-                                    <span class="font-bold text-slate-900"><?= (int) ($item['total'] ?? 0) ?></span>
-                                </div>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <div class="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 text-xs">
-                                <span class="text-slate-600">Belum ada data</span>
-                                <span class="font-bold text-slate-900">0</span>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-                </a>
+    <main class="db-main" id="dashboard-content">
+        <section class="db-page-heading"><div><p class="db-eyebrow">RINGKASAN WORKSPACE</p><h1>Dashboard</h1><p>Pantau layanan nasabah dan kelola website dalam satu tempat.</p></div><time datetime="<?= $now->format('Y-m-d') ?>"><?= $icon('calendar') ?><?= esc($dateLabel) ?></time></section>
+        <section class="db-welcome"><div><span class="db-welcome-label"><i></i> BPRS SYARIAH MADINAH</span><h2>Selamat datang kembali, <?= esc($user) ?>.</h2><p>Informasi yang terjaga. Layanan yang lebih baik.<br>Mulai hari Anda dengan melihat hal yang perlu ditindaklanjuti.</p><a href="<?= base_url('admin/pengaduan') ?>">Kelola pengaduan <?= $icon('arrow') ?></a></div><div class="db-welcome-art" aria-hidden="true"><div class="db-art-ring"></div><img src="/assets/icon_madinah.ico" width="64" height="64" alt=""><span>Hadir untuk melayani.</span></div></section>
+        <section class="db-metrics" aria-label="Ringkasan layanan">
+            <?php foreach ($metrics as [$label, $value, $symbol, $color, $caption]): ?>
+            <div class="db-metric"><div class="db-metric-top"><span><?= esc($label) ?></span><span class="db-icon db-icon-<?= $color ?>"><?= $icon($symbol) ?></span></div><strong><?= number_format($value, 0, ',', '.') ?></strong><p><?= esc($caption) ?></p></div>
             <?php endforeach; ?>
         </section>
-    </div>
-</main>
+        <div class="db-columns">
+            <section class="db-panel db-complaints"><div class="db-panel-heading"><div><h2>Pengaduan terbaru</h2><p>Lima pengaduan terakhir yang diterima.</p></div><a class="db-text-link" href="<?= base_url('admin/pengaduan') ?>">Lihat semua <?= $icon('arrow') ?></a></div>
+                <?php if (empty($recentComplaints)): ?>
+                <div class="db-empty"><span><?= $icon('chat') ?></span><h3>Belum ada pengaduan masuk</h3><p>Pengaduan nasabah akan tampil di sini setelah<br>formulir pada website dikirim.</p><a href="<?= base_url('pengaduan') ?>" class="db-outline-link">Lihat halaman pengaduan <?= $icon('external') ?></a></div>
+                <?php else: ?>
+                <div class="db-table-scroll" tabindex="0" role="region" aria-label="Daftar pengaduan terbaru"><table><thead><tr><th>Pengaduan</th><th>Status</th><th><span class="db-sr-only">Detail</span></th></tr></thead><tbody>
+                    <?php foreach ($recentComplaints as $complaint): $state = in_array($complaint['status'], ['Selesai','Ditutup'], true) ? 'green' : ($complaint['status'] === 'Diterima' ? 'blue' : 'amber'); ?>
+                    <tr><td><a class="db-ticket" href="<?= base_url('admin/pengaduan/' . (int) $complaint['id']) ?>"><?= esc($complaint['subject']) ?></a><span class="db-ticket-meta"><?= esc($complaint['ticket']) ?> · <?= esc($complaint['category']) ?></span></td><td><span class="db-badge db-badge-<?= $state ?>"><?= esc($complaint['status']) ?></span></td><td><a class="db-row-link" href="<?= base_url('admin/pengaduan/' . (int) $complaint['id']) ?>" aria-label="<?= esc('Detail ' . $complaint['ticket'], 'attr') ?>"><?= $icon('arrow') ?></a></td></tr>
+                    <?php endforeach; ?>
+                </tbody></table></div>
+                <?php endif; ?>
+                <div class="db-panel-footer"><?= $icon('shield') ?><span>Informasi pengaduan hanya untuk petugas yang berwenang.</span></div>
+            </section>
+            <section class="db-panel db-tasks"><div class="db-panel-heading"><div><h2>Perlu perhatian</h2><p>Prioritas untuk Anda hari ini.</p></div><span class="db-heading-dot"></span></div>
+                <a class="db-task" href="<?= base_url('admin/pengaduan?status=' . rawurlencode('Diterima')) ?>"><span class="db-icon db-icon-blue"><?= $icon('chat') ?></span><div><strong>Pengaduan baru</strong><p>Menunggu pemeriksaan awal</p></div><b><?= $newComplaints ?></b><?= $icon('arrow') ?></a>
+                <a class="db-task" href="<?= base_url('inbox') ?>"><span class="db-icon db-icon-purple"><?= $icon('mail') ?></span><div><strong>Email belum dibaca</strong><p>Periksa pesan yang masuk</p></div><b><?= (int) $unreadEmails ?></b><?= $icon('arrow') ?></a>
+                <div class="db-note"><span>CATATAN LAYANAN</span><p>Perbarui status dan tanggapan agar nasabah dapat mengikuti proses penanganan.</p></div>
+            </section>
+        </div>
+        <section class="db-content-section"><div class="db-section-heading"><div><h2>Kelola konten website</h2><p>Informasi yang selalu relevan untuk nasabah.</p></div><a class="db-text-link" href="<?= base_url('artikel') ?>"><?= $icon('plus') ?> Tulis artikel</a></div><div class="db-content-grid">
+            <?php foreach ($contents as [$label, $value, $caption, $symbol, $url]): ?>
+            <a class="db-content-card" href="<?= base_url($url) ?>"><div class="db-content-card-top"><span class="db-content-icon"><?= $icon($symbol) ?></span><span class="db-content-arrow"><?= $icon('arrow') ?></span></div><strong><?= $value ?><span><?= esc($label) ?></span></strong><p><?= esc($caption) ?></p></a>
+            <?php endforeach; ?>
+        </div></section>
+        <footer class="db-footer"><span>© <?= $now->format('Y') ?> BPRS Syariah Madinah Lamongan</span><span>Admin Workspace <i></i> Data saat halaman dimuat · <?= $now->format('H:i') ?> WIB</span></footer>
+    </main>

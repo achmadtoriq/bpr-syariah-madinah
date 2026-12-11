@@ -1,15 +1,16 @@
-<main class="min-h-screen bg-slate-50 px-4 pb-12 pt-28 md:px-8 lg:pt-24">
+<?php helper('dashboard'); ?>
+<main class="admin-detail-email min-h-screen bg-slate-50 px-4 pb-12 pt-28 md:px-8 lg:pt-24">
     <div class="mx-auto max-w-5xl">
         <!-- Top Bar -->
-        <div class="flex items-center justify-between gap-4">
+        <div class="admin-email-actions flex flex-wrap items-center justify-between gap-4">
             <a href="<?= base_url('inbox') ?>" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-emerald-500 hover:text-emerald-700">
-                <i class="fa-solid fa-arrow-left text-xs"></i>
+                <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('back') ?></span>
                 Kembali ke Inbox
             </a>
             <div class="flex items-center gap-3">
                 <span class="text-xs text-slate-500 font-medium">Diterima: <?= date('d M Y, H:i', strtotime($email['received_at'])) ?></span>
                 <a href="<?= base_url('inbox/delete/' . $email['id']) ?>" onclick="return confirm('Hapus email ini beserta lampirannya?')" class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-100">
-                    <i class="fa-solid fa-trash-can text-xs"></i> Hapus Email
+                    <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('trash') ?></span> Hapus Email
                 </a>
             </div>
         </div>
@@ -32,7 +33,7 @@
                     </div>
                     <?php if (!empty($attachments)): ?>
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                            <i class="fa-solid fa-paperclip"></i> <?= count($attachments) ?> Berkas Lampiran
+                            <span class="admin-icon " aria-hidden="true"><?= dashboard_icon('attachment') ?></span> <?= count($attachments) ?> Berkas Lampiran
                         </span>
                     <?php endif; ?>
                 </div>
@@ -43,11 +44,11 @@
                 <div class="mt-6 border-b border-slate-200 pb-6">
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
-                            <i class="fa-solid fa-paperclip"></i> Berkas Lampiran (Download)
+                            <span class="admin-icon " aria-hidden="true"><?= dashboard_icon('attachment') ?></span> Berkas Lampiran (Download)
                         </h3>
                         <?php if (count($attachments) > 1): ?>
                             <a href="<?= base_url('inbox/download-bulk?ids=' . $email['id']) ?>" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100">
-                                <i class="fa-solid fa-file-zipper"></i> Unduh Semua (<?= count($attachments) ?> File .ZIP)
+                                <span class="admin-icon " aria-hidden="true"><?= dashboard_icon('file') ?></span> Unduh Semua (<?= count($attachments) ?> File .ZIP)
                             </a>
                         <?php endif; ?>
                     </div>
@@ -68,7 +69,7 @@
                             <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-emerald-300 hover:bg-emerald-50/20">
                                 <div class="flex items-center gap-3 overflow-hidden">
                                     <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white shadow-xs border border-slate-200 text-lg">
-                                        <i class="fa-solid <?= $iconClass ?>"></i>
+                                        <span class="admin-icon <?= esc($iconClass, 'attr') ?>" aria-hidden="true"><?= dashboard_icon('file') ?></span>
                                     </div>
                                     <div class="truncate">
                                         <p class="truncate text-sm font-bold text-slate-900" title="<?= esc($att['filename']) ?>"><?= esc($att['filename']) ?></p>
@@ -76,7 +77,7 @@
                                     </div>
                                 </div>
                                 <a href="<?= base_url('inbox/download/' . $att['id']) ?>" class="ml-3 shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700">
-                                    <i class="fa-solid fa-download"></i> Unduh
+                                    <span class="admin-icon " aria-hidden="true"><?= dashboard_icon('download') ?></span> Unduh
                                 </a>
                             </div>
                         <?php endforeach; ?>

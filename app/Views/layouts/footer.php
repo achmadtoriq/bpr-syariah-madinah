@@ -33,6 +33,7 @@
             <div class="space-y-3">
                 <h2 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Tentang Kami</h2>
                 <ul class="space-y-2 text-xs text-slate-400">
+                    <li><a href="<?= base_url('pengaduan') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500" aria-hidden="true"></i> Pengaduan Nasabah</a></li>
                     <li><a href="<?= base_url('/profil') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Profil Perusahaan</a></li>
                     <li><a href="<?= base_url('/managemen') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Manajemen</a></li>
                     <li><a href="<?= base_url('/struktur_organisasi') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Struktur Organisasi</a></li>

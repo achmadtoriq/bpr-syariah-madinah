@@ -1,3 +1,4 @@
+<?php helper('dashboard'); ?>
 <?php
 $data = [
     '1' => 'Pemegang Saham',
@@ -36,14 +37,14 @@ $data = [
                         <?= esc($man['kewarganegaraan']) . ', ' . esc($man['tempat_lahir']) . ' ' . date('d F Y', strtotime($man['tanggal_lahir'])) ?>
                     </td>
                     <td class="px-4 py-3 text-center">
-                        <?= esc($man['nama']) ? '<i class="fa-solid fa-circle-check text-emerald-600"></i>' : '<i class="fa-solid fa-circle-xmark text-red-600"></i>' ?>
+                        <span class="admin-icon"><?= dashboard_icon($man['nama'] ? 'check' : 'close') ?></span>
                     </td>
                     <td class="whitespace-nowrap px-4 py-3 text-center text-slate-600"><?= date('d-m-Y H:i:s', strtotime($man['created_at'])) ?></td>
                     <td class="px-4 py-3 text-center">
                         <button
                             @click="deleteDocument(<?= (int) $man['id'] ?>)"
                             class="inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-700">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
+                            <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('trash') ?></span>
                             <span>Hapus</span>
                         </button>
                     </td>
@@ -52,7 +53,7 @@ $data = [
         <?php else: ?>
             <tr>
                 <td colspan="8" class="px-4 py-10 text-center text-slate-500">
-                    Belum ada data.
+                    <?= view('dashboard/partials/empty_state', ['emptyIcon'=>'users', 'emptyTitle'=>'Belum ada data manajemen', 'emptyDescription'=>'Tambahkan data pengurus atau pemegang saham untuk ditampilkan di website.']) ?>
                 </td>
             </tr>
         <?php endif; ?>

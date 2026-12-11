@@ -34,6 +34,7 @@ final class SeoMetadata
             'berita' => ['Berita dan Edukasi Syariah | BPRS Madinah Lamongan', 'Baca berita kegiatan, informasi layanan, dan artikel edukasi perbankan syariah dari BPRS Madinah Lamongan.'],
             'karir' => ['Karir dan Lowongan Kerja | BPRS Madinah Lamongan', 'Lihat informasi karir, lowongan kerja, persyaratan, dan proses rekrutmen yang dipublikasikan BPRS Madinah Lamongan.'],
             'hubungi_kami' => ['Alamat dan Kontak | BPRS Madinah Lamongan', 'Hubungi BPRS Madinah Lamongan. Temukan alamat kantor, nomor telepon, WhatsApp, email, jam layanan, dan petunjuk lokasi.'],
+            'pengaduan' => ['Pengaduan Nasabah | BPRS Madinah Lamongan', 'Sampaikan pengaduan layanan BPRS Madinah melalui formulir online. Ikuti perkembangan penanganan melalui tautan pribadi yang diberikan kepada Anda.'],
         ];
 
         $path = trim($data['canonicalPath'] ?? $path, '/');

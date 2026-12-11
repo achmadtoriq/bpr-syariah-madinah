@@ -1,13 +1,14 @@
+<?php helper('dashboard'); ?>
 <main class="min-h-screen bg-slate-50 px-4 pb-12 pt-28 md:px-8 lg:pt-24">
     <div class="mx-auto max-w-7xl">
-        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end" data-aos="fade-up">
+        <div class="admin-page-heading flex flex-col justify-between gap-4 md:flex-row md:items-end" data-aos="fade-up">
             <div>
                 <p class="text-sm font-bold uppercase tracking-wide text-emerald-700">Galeri</p>
-                <h1 class="mt-2 text-3xl font-bold text-slate-900">Upload Gambar</h1>
+                <h1 class="mt-2 text-3xl font-bold text-slate-900">Galeri website</h1>
                 <p class="mt-2 text-sm leading-6 text-slate-600">Tambahkan dokumentasi kegiatan, banner homepage, dan foto profil.</p>
             </div>
             <a href="<?= base_url('/dashboard') ?>" class="inline-flex w-fit items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700">
-                <i class="fa-solid fa-arrow-left text-xs"></i>
+                <span class="admin-icon text-xs" aria-hidden="true"><?= dashboard_icon('back') ?></span>
                 Dashboard
             </a>
         </div>
@@ -16,7 +17,7 @@
             <div class="rounded-lg bg-white p-5 shadow-sm ring-1 ring-slate-200" x-data="imageCropper()" x-init="init()" data-aos="fade-right">
                 <div class="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
                     <span class="inline-flex size-11 items-center justify-center rounded-md bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span class="admin-icon " aria-hidden="true"><?= dashboard_icon('upload') ?></span>
                     </span>
                     <div>
                         <h2 class="font-bold text-slate-900">Form Upload</h2>
@@ -69,7 +70,7 @@
                             <input type="file" accept="image/*" class="hidden" x-ref="fileInput" @change="handleFile">
                             <div class="flex flex-col items-center justify-center">
                                 <span class="inline-flex size-12 items-center justify-center rounded-md bg-white text-slate-500 shadow-sm">
-                                    <i class="fa-solid fa-plus text-lg"></i>
+                                    <span class="admin-icon text-lg" aria-hidden="true"><?= dashboard_icon('plus') ?></span>
                                 </span>
                                 <p class="mt-3 text-sm font-bold text-slate-700">Upload file</p>
                                 <p class="mt-1 text-xs text-slate-500">PNG, JPG, SVG, WEBP, GIF</p>
@@ -78,7 +79,7 @@
 
                         <div class="relative mt-2 overflow-hidden rounded-lg border border-slate-200 bg-slate-100" x-show="imageUrl">
                             <button @click="reset" class="absolute right-2 top-2 z-10 inline-flex size-8 items-center justify-center rounded-full bg-white text-red-600 shadow hover:bg-red-50">
-                                <i class="fa-solid fa-circle-xmark"></i>
+                                <span class="admin-icon " aria-hidden="true"><?= dashboard_icon('close') ?></span>
                             </button>
                             <img :src="imageUrl" x-ref="image" class="mx-auto max-h-96" />
                         </div>
@@ -114,7 +115,7 @@
                                 <button
                                     @click.prevent="removeImage($refs.img<?= $value['id'] ?>, <?= $value['id'] ?>)"
                                     class="absolute right-2 top-2 z-10 inline-flex size-8 items-center justify-center rounded-full bg-white text-xs text-red-600 opacity-100 shadow transition hover:bg-red-50 md:opacity-0 md:group-hover:opacity-100">
-                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span class="admin-icon " aria-hidden="true"><?= dashboard_icon('trash') ?></span>
                                 </button>
                                 <img src="<?= base_url($value['image_url']) ?>" alt="<?= esc($value['description']) ?>" :alt="description" class="aspect-[4/3] w-full object-cover">
                                 <div class="p-3">
@@ -135,8 +136,8 @@
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <div class="col-span-full rounded-lg border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
-                            Tidak ada data.
+                        <div class="col-span-full rounded-lg border border-dashed border-slate-300 p-4 text-center text-sm text-slate-500">
+                            <?= view('dashboard/partials/empty_state', ['emptyIcon'=>'image', 'emptyTitle'=>'Galeri belum terisi', 'emptyDescription'=>'Unggah foto kegiatan atau dokumentasi melalui formulir yang tersedia.']) ?>
                         </div>
                     <?php endif; ?>
                 </div>
