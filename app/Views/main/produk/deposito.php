@@ -44,19 +44,11 @@
                         Deposito Berjangka Syariah
                     </h1>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Investasi dana simpanan berjangka berbasis prinsip syariah murni dengan imbal hasil (bagi hasil) kompetitif, aman dijamin LPS hingga Rp 2 Miliar, dan dikelola secara profesional untuk keberkahan masa depan Anda.
+                        Investasi dana simpanan berjangka berbasis prinsip syariah murni dengan imbal hasil (bagi hasil) kompetitif, dan dikelola secara profesional untuk keberkahan masa depan Anda.
                     </p>
 
                     <!-- Trust Highlights Strip -->
                     <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
-                        <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
-                            <i class="fa-solid fa-shield-halved text-emerald-600 text-sm"></i>
-                            <span>Dijamin LPS hingga Rp 2 Miliar</span>
-                        </div>
-                        <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
-                            <i class="fa-solid fa-building-columns text-blue-600 text-sm"></i>
-                            <span>Diawasi OJK</span>
-                        </div>
                         <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
                             <i class="fa-solid fa-rotate-right text-amber-500 text-sm"></i>
                             <span>Fasilitas ARO Otomatis</span>
@@ -369,9 +361,6 @@
                     </div>
 
                     <div class="pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
-                        <span class="flex items-center gap-1.5 font-semibold text-emerald-700">
-                            <i class="fa-solid fa-shield-halved text-sm"></i> Simpanan Aman Terjamin LPS
-                        </span>
                         <span class="font-bold text-blue-700">BPRS Madinah Lamongan</span>
                     </div>
                 </div>

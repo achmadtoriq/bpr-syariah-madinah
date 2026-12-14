@@ -1,114 +1,42 @@
 <main class="w-full bg-slate-50 text-slate-900 overflow-x-hidden font-sans">
-    <!-- 🚀 HERO SECTION (Clean Light Theme with Corporate Blue Accents) -->
-    <section class="relative min-h-[88vh] flex items-center overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-b from-blue-50/70 via-white to-slate-50">
-        <!-- Subtle Soft Background Decorative Orbs -->
-        <div class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-200/40 blur-[130px] rounded-full pointer-events-none"></div>
-        <div class="absolute bottom-0 left-10 w-[400px] h-[400px] bg-sky-200/30 blur-[120px] rounded-full pointer-events-none"></div>
-
-        <div class="relative z-10 mx-auto max-w-7xl px-5 md:px-8 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Content -->
-                <div class="lg:col-span-7 space-y-6">
-                    <!-- Regulatory Badge -->
-                    <div class="inline-flex items-center gap-2.5 rounded-full border border-blue-200 bg-white shadow-sm px-4 py-2 text-xs font-semibold text-blue-800">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
-                        </span>
-                        <span>Berizin & Diawasi OJK</span>
-                        <span class="text-slate-300">•</span>
-                        <span class="text-slate-600">Peserta Penjaminan LPS</span>
-                    </div>
-
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-                        Solusi Perbankan <br class="hidden sm:inline" />
-                        <span class="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 bg-clip-text text-transparent">Syariah Terpercaya</span> <br class="hidden sm:inline" />
-                        untuk Anda & Keluarga
-                    </h1>
-
-                    <p class="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                        Nikmati kemudahan simpanan tabungan syariah, investasi deposito mudharabah dengan bagi hasil kompetitif, dan pembiayaan usaha tanpa riba untuk masyarakat Lamongan.
-                    </p>
-
-                    <!-- CTA Group -->
-                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                        <a href="#simulasi" class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-600/25 transition-all hover:scale-105 active:scale-95">
-                            <i class="fa-solid fa-calculator text-base"></i>
-                            Simulasi Bagi Hasil
-                        </a>
-                        <a href="<?= base_url('/tabungan') ?>" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-7 py-3.5 text-sm font-bold text-slate-800 shadow-sm transition-all">
-                            <i class="fa-solid fa-wallet text-blue-600"></i>
-                            Produk Tabungan
-                        </a>
-                    </div>
-
-                    <!-- Trust Metrics Footer -->
-                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 text-slate-800 max-w-xl">
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-extrabold text-blue-700">Rp 2 M</p>
-                            <p class="text-xs font-semibold text-slate-500 mt-1">Maks. Dijamin LPS</p>
-                        </div>
-                        <div class="border-l border-slate-200 pl-4">
-                            <p class="text-2xl sm:text-3xl font-extrabold text-amber-600">100%</p>
-                            <p class="text-xs font-semibold text-slate-500 mt-1">Prinsip Bebas Riba</p>
-                        </div>
-                        <div class="border-l border-slate-200 pl-4">
-                            <p class="text-2xl sm:text-3xl font-extrabold text-sky-600">3+</p>
-                            <p class="text-xs font-semibold text-slate-500 mt-1">Kategori Produk</p>
-                        </div>
-                    </div>
+    <section class="madinah-hero" aria-labelledby="hero-title">
+        <div class="madinah-hero__inner">
+            <div class="madinah-hero__copy">
+                <p class="madinah-hero__eyebrow"><span aria-hidden="true"></span> Tumbuh bersama, penuh berkah</p>
+                <h1 id="hero-title">Lebih dekat.<br>Lebih berkah.<br><span>Bersama Madinah.</span></h1>
+                <p class="madinah-hero__intro">Perbankan syariah untuk setiap langkah Anda. Mulai dari menabung, merencanakan masa depan, hingga mengembangkan usaha bersama keluarga dan masyarakat Lamongan.</p>
+                <div class="madinah-hero__actions">
+                    <a class="madinah-hero__primary" href="<?= base_url('/tabungan') ?>">Temukan Tabungan Anda <svg class="madinah-hero__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+                    <a class="madinah-hero__secondary" href="#simulasi"><svg class="madinah-hero__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1m3 0h1m3 0h0M8 15h1m3 0h1m3 0h0M8 18h1m3 0h1m3 0h0"/></svg> Simulasi Bagi Hasil</a>
                 </div>
-
-                <!-- Right Visual Showcase Card (Light Clean Aesthetic) -->
-                <div class="lg:col-span-5 relative hidden lg:block">
-                    <div class="relative mx-auto max-w-md">
-                        <!-- Main Card -->
-                        <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl shadow-blue-900/5 space-y-5">
-                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                                <div class="flex items-center gap-3">
-                                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-                                        <i class="fa-solid fa-vault text-2xl"></i>
-                                    </div>
-                                    <div>
-                                        <h2 class="font-bold text-slate-900 text-base">Deposito Mudharabah</h2>
-                                        <p class="text-xs text-slate-500">Investasi Aman Syariah</p>
-                                    </div>
-                                </div>
-                                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 border border-blue-200">Nisbah Spesial</span>
-                            </div>
-
-                            <div class="space-y-3 text-xs">
-                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
-                                    <span class="text-slate-600">Indikatif Bagi Hasil</span>
-                                    <span class="font-bold text-blue-700 text-sm">Kompetitif & Transparan</span>
-                                </div>
-                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
-                                    <span class="text-slate-600">Jangka Waktu</span>
-                                    <span class="font-bold text-slate-900">1, 3, 6, 12 Bulan</span>
-                                </div>
-                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
-                                    <span class="text-slate-600">Keamanan Dana</span>
-                                    <span class="font-bold text-amber-700">Peserta Penjaminan LPS</span>
-                                </div>
-                            </div>
-
-                            <a href="#simulasi" class="block w-full py-3 text-center text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition">
-                                Hitung Estimasi Bagi Hasil <i class="fa-solid fa-arrow-right ml-1"></i>
-                            </a>
-                        </div>
-
-                        <!-- Floating Small OJK Badge -->
-                        <div class="absolute -bottom-14 -left-10 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-md p-3.5 shadow-xl flex items-center gap-3 animate-pulse-slow z-20">
-                            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 shrink-0">
-                                <i class="fa-solid fa-shield-halved text-lg"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-slate-900">Diawasi Otoritas Jasa Keuangan</p>
-                                <p class="text-[10px] text-slate-500">No. Izin Resmi OJK</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="madinah-hero__values">
+                    <div><svg class="madinah-hero__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-3 5 2 5-2 4 3-2 7-5 4-7-2-4-4Zm5 0-2 4 4 4m2-9-3 4 2 2 4-3 4 5M3 8l-2 6 4 2M21 8l2 6-4 2"/></svg><span>Prinsip syariah<small>Akad jelas dan transparan</small></span></div>
+                    <div><svg class="madinah-hero__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a7 7 0 0 1-7 7H6l-4 3 1-6a7 7 0 0 1 0-8 8 8 0 0 1 10-3"/><path d="M21 3h-7v7h7l2 2V5a2 2 0 0 0-2-2Z"/></svg><span>Pelayanan personal<small>Diskusikan kebutuhan Anda</small></span></div>
                 </div>
+            </div>
+            <div class="madinah-hero__visual">
+                <figure class="madinah-hero__photo" data-hero-slideshow role="region" aria-roledescription="karusel" aria-label="Pelayanan dan kegiatan Madinah">
+                    <img src="/assets/uploads/bprsmadinah_1753958965.jpg" width="1192" height="670" class="madinah-hero__slide is-active" aria-hidden="false" fetchpriority="high" decoding="async" alt="Petugas Bank Madinah membantu nasabah mengisi formulir di meja pelayanan">
+                    <img src="/assets/uploads/bprsmadinah_1754013864.jpg" width="1280" height="720" decoding="async" class="madinah-hero__slide" aria-hidden="true" alt="Kunjungan petugas Madinah bersama petani di lahan jagung">
+                    <img src="/assets/uploads/bprsmadinah_1754013889.jpg" width="1280" height="720" decoding="async" class="madinah-hero__slide" aria-hidden="true" alt="Petugas Madinah berbincang dengan pelaku usaha peternakan">
+                    <img src="/assets/kantor_madinah.jpeg" width="1280" height="853" decoding="async" class="madinah-hero__slide" aria-hidden="true" alt="Tampak depan kantor pusat Bank Madinah di Lamongan">
+                    <figcaption><span class="madinah-hero__photo-label">BPRS MADINAH · LAMONGAN</span><span>Setiap rencana baik,<br>dimulai dari percakapan.</span></figcaption>
+                    <div class="madinah-hero__slide-controls" hidden>
+                        <div class="madinah-hero__slide-dots" role="group" aria-label="Pilih foto">
+                            <button type="button" data-hero-slide="0" aria-label="Foto 1: Pelayanan nasabah" aria-pressed="true"></button>
+                            <button type="button" data-hero-slide="1" aria-label="Foto 2: Kunjungan pertanian" aria-pressed="false"></button>
+                            <button type="button" data-hero-slide="2" aria-label="Foto 3: Kunjungan peternakan" aria-pressed="false"></button>
+                            <button type="button" data-hero-slide="3" aria-label="Foto 4: Kantor pusat Madinah" aria-pressed="false"></button>
+                        </div>
+                        <button type="button" class="madinah-hero__slide-toggle" aria-label="Jeda pergantian foto">Jeda <span aria-hidden="true">Ⅱ</span></button>
+                    </div>
+                </figure>
+                <a class="madinah-hero__deposit" href="<?= base_url('/deposito') ?>">
+                    <span class="madinah-hero__deposit-icon"><svg class="madinah-hero__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 16C5 16 3 12 3 7c6 0 9 3 9 9Zm0-4c0-6 3-9 9-9 0 6-3 9-9 9Z"/></svg></span>
+                    <span class="madinah-hero__deposit-copy"><small>UNTUK RENCANA MASA DEPAN</small><strong>Deposito Mudharabah</strong><span>Bagi hasil kompetitif · Tenor 1, 3, 6, 12 bulan</span></span>
+                    <span class="madinah-hero__deposit-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+                <span class="madinah-hero__accent" aria-hidden="true">Bersama meraih kebaikan</span>
             </div>
         </div>
     </section>
@@ -116,7 +44,7 @@
     <!-- 🛡️ TRUST & REGULATORY BADGES BAR -->
     <section class="bg-white py-8 border-y border-slate-200 shadow-sm overflow-hidden">
         <div class="mx-auto max-w-7xl px-5 md:px-8">
-            <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-600 mb-6">Lembaga Penjamin & Mitra Resmi Bank</p>
+            <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-600 mb-6">Mitra Resmi Bank</p>
             <div class="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-8 opacity-90 hover:opacity-100 transition">
                 <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
                     <img width="160" height="186" loading="lazy" decoding="async" src="/assets/ib_perbankan_syariah.webp" alt="iB Perbankan Syariah" class="h-10 md:h-12 w-auto object-contain">
@@ -291,7 +219,6 @@
                         <ul class="space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-4">
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Bebas Biaya Administrasi Bulanan</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Setoran Awal Sangat Terjangkau</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-500"></i> Dijamin Lembaga Penjamin Simpanan (LPS)</li>
                         </ul>
                     </div>
                     <div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between gap-3">
@@ -372,13 +299,6 @@
                             </div>
                             <h3 class="font-bold text-slate-900 text-base">100% Akad Syariah</h3>
                             <p class="text-xs text-slate-600 leading-relaxed">Seluruh transaksi dikawal oleh Dewan Pengawas Syariah tanpa unsur maysir atau riba.</p>
-                        </div>
-                        <div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-5 space-y-2 hover:bg-blue-50/50 hover:border-blue-300 transition duration-300">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-700 font-bold">
-                                <i class="fa-solid fa-shield-halved text-lg"></i>
-                            </div>
-                            <h3 class="font-bold text-slate-900 text-base">Dijamin LPS & OJK</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Simpanan Anda dijamin oleh Lembaga Penjamin Simpanan (LPS) hingga Rp 2 Miliar.</p>
                         </div>
                         <div class="rounded-2xl border border-slate-200/80 bg-slate-50 p-5 space-y-2 hover:bg-blue-50/50 hover:border-blue-300 transition duration-300">
                             <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 text-teal-700 font-bold">
@@ -540,10 +460,10 @@
                                     <span>28 Juli 2026</span>
                                 </div>
                                 <h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-2 leading-snug">
-                                    Tips Memilih Deposito Berjangka Syariah yang Aman dijamin LPS
+                                    Tips Memilih Deposito Berjangka Syariah yang Aman
                                 </h3>
                                 <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                                    Strategi tepat mengalokasikan dana cadangan ke dalam instrumen deposito syariah BPRS Madinah yang dijamin LPS hingga Rp 2 Miliar dengan porsi nisbah optimal...
+                                    Strategi tepat mengalokasikan dana cadangan ke dalam instrumen deposito syariah BPRS Madinah dengan porsi nisbah optimal...
                                 </p>
                             </div>
                         </div>

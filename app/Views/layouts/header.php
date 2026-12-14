@@ -12,7 +12,6 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
             <div class="flex items-center space-x-6">
                 <span class="flex items-center gap-2 text-slate-300"><i class="fa-solid fa-phone text-blue-400"></i> (0322) 314 999</span>
                 <span class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-clock text-amber-400"></i> Senin - Jumat: 08.00 - 15.00 WIB</span>
-                <span class="flex items-center gap-2 text-blue-400 font-semibold"><i class="fa-solid fa-shield-halved"></i> Berizin & Diawasi OJK</span>
             </div>
             <div class="flex items-center space-x-4">
                 <a href="https://www.instagram.com/bprsmadinahlamongan?igsh=bjZtNjljaTJxaTJ2" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5"><i class="fa-brands fa-instagram text-pink-400"></i> Instagram</a>

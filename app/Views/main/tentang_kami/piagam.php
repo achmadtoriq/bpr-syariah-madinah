@@ -93,7 +93,7 @@
                     </div>
                     <h2 class="font-bold text-slate-900 text-sm">Kepatuhan Syariah & Regulasi</h2>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Audit dilaksanakan sesuai standar profesional internal audit serta regulasi Otoritas Jasa Keuangan (OJK).
+                        Audit dilaksanakan sesuai standar profesional internal audit.
                     </p>
                 </div>
             </div>

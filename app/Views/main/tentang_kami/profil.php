@@ -64,7 +64,7 @@
                             <strong class="text-slate-900">PT Bank Pembiayaan Rakyat Syariah Madinah (PT BPRS Madinah)</strong> berkedudukan di Lamongan didirikan berdasar Akta Pendirian No. 48 Tahun 2008 yang dikeluarkan oleh Notaris Haryo Bimo Bramantyo, SH, MKn, sebagai pengganti dari Notaris Bambang Heru Djuwito, SH., M.H tertanggal 13 Oktober 2008 dan mendapat pengesahan resmi dari Menteri Hukum dan HAM Republik Indonesia No. AHU-94287.AH,01.01 Tahun 2008.
                         </p>
                         <p>
-                            PT BPRS Madinah secara resmi beroperasi pada tanggal <strong class="text-slate-900">09 Juni 2009</strong> berdasar Izin Usaha No. 11/26/KEP.GBI/DpG/2009 tertanggal 18 Mei 2009 dari Gubernur Bank Indonesia. Secara operasional, kegiatan perbankan dilandasi oleh UU No. 21 Tahun 2008 tentang Perbankan Syariah dan diawasi oleh Otoritas Jasa Keuangan (OJK).
+                            PT BPRS Madinah secara resmi beroperasi pada tanggal <strong class="text-slate-900">09 Juni 2009</strong> berdasar Izin Usaha No. 11/26/KEP.GBI/DpG/2009 tertanggal 18 Mei 2009 dari Gubernur Bank Indonesia. Secara operasional, kegiatan perbankan dilandasi oleh UU No. 21 Tahun 2008 tentang Perbankan Syariah.
                         </p>
                         <p>
                             Bank didirikan dengan modal awal disetor sepenuhnya oleh swasta warga asli Lamongan yang memiliki visi kuat mengembangkan ekonomi kerakyatan berbasis syariah di sektor UMKM, perdagangan, pertanian, dan jasa.
@@ -72,7 +72,7 @@
                     </div>
 
                     <!-- Milestone Highlights Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
                         <div class="bg-blue-50/60 border border-blue-100 p-4 rounded-2xl space-y-1">
                             <span class="text-xs font-bold text-blue-700">13 Okt 2008</span>
                             <h3 class="font-bold text-slate-900 text-sm">Akta Pendirian</h3>
@@ -82,11 +82,6 @@
                             <span class="text-xs font-bold text-blue-700">09 Juni 2009</span>
                             <h3 class="font-bold text-slate-900 text-sm">Resmi Beroperasi</h3>
                             <p class="text-[11px] text-slate-500">Izin Gubernur Bank Indonesia</p>
-                        </div>
-                        <div class="bg-blue-50/60 border border-blue-100 p-4 rounded-2xl space-y-1">
-                            <span class="text-xs font-bold text-blue-700">Regulasi OJK</span>
-                            <h3 class="font-bold text-slate-900 text-sm">Terjamin LPS</h3>
-                            <p class="text-[11px] text-slate-500">Maks. Rp 2 M per Nasabah</p>
                         </div>
                     </div>
                 </div>

@@ -40,6 +40,10 @@
     <link rel="stylesheet" href="/assets/ckeditor5-46.0.0/ckeditor5/ckeditor5.css">
     <?php endif; ?>
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(FCPATH . 'assets/css/style.css') ?>">
+    <?php if (($pageView ?? '') === 'main/home'): ?>
+    <link rel="stylesheet" href="/assets/css/home.css?v=<?= filemtime(FCPATH . 'assets/css/home.css') ?>">
+    <script src="/assets/js/home-slideshow.js?v=<?= filemtime(FCPATH . 'assets/js/home-slideshow.js') ?>" defer></script>
+    <?php endif; ?>
     <?php if (!empty($adminWorkspace)): ?>
     <link rel="stylesheet" href="/assets/css/dashboard.css?v=<?= filemtime(FCPATH . 'assets/css/dashboard.css') ?>">
     <link rel="stylesheet" href="/assets/css/dashboard-modules.css?v=<?= filemtime(FCPATH . 'assets/css/dashboard-modules.css') ?>">

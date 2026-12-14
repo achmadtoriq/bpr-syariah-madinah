@@ -56,7 +56,6 @@
                     </div>
                     <div>
                         <p class="text-2xl font-extrabold text-slate-900">Bank Terpercaya</p>
-                        <p class="text-xs text-slate-500">Berizin & Diawasi OJK serta Penjaminan LPS</p>
                     </div>
                 </div>
             </div>

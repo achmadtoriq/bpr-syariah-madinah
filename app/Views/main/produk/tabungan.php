@@ -159,19 +159,11 @@
                         Tabungan Syariah BPRS Madinah
                     </h1>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-                        Nikmati ketenangan menyimpan dana dengan prinsip syariah yang murni, bebas biaya administrasi bulanan, aman dijamin LPS, dan penuh keberkahan untuk setiap rencana hidup Anda.
+                        Nikmati ketenangan menyimpan dana dengan prinsip syariah yang murni, bebas biaya administrasi bulanan, dan penuh keberkahan untuk setiap rencana hidup Anda.
                     </p>
 
                     <!-- Trust Highlights Strip -->
                     <div class="pt-2 flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
-                        <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
-                            <i class="fa-solid fa-shield-halved text-emerald-600 text-sm"></i>
-                            <span>Dijamin LPS hingga Rp 2 Miliar</span>
-                        </div>
-                        <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
-                            <i class="fa-solid fa-building-columns text-blue-600 text-sm"></i>
-                            <span>Diawasi Otoritas Jasa Keuangan (OJK)</span>
-                        </div>
                         <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
                             <i class="fa-solid fa-percent text-amber-500 text-sm"></i>
                             <span>Bebas Biaya Admin Bulanan</span>
@@ -183,7 +175,6 @@
                 <div class="lg:col-span-4 bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 rounded-3xl p-6 shadow-xl text-white space-y-4 border border-blue-700/50">
                     <div class="flex justify-between items-center border-b border-blue-700/60 pb-3">
                         <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Ringkasan Layanan</span>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase border border-emerald-400/30">Resmi OJK</span>
                     </div>
                     <div class="grid grid-cols-2 gap-4 text-center">
                         <div class="p-3 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10">
@@ -367,10 +358,7 @@
             </div>
 
             <!-- Modal Action Footer -->
-            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <span class="text-xs text-slate-500 flex items-center gap-1.5">
-                    <i class="fa-solid fa-shield-halved text-emerald-600"></i> Simpanan dijamin LPS & diawasi OJK
-                </span>
+            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-end items-center gap-4">
                 <div class="flex items-center gap-3 w-full sm:w-auto">
                     <button @click="showModal = false" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
                         Tutup
@@ -384,7 +372,7 @@
         </div>
     </div>
 
-    <!-- 🔗 POJK COMPLIANCE & QUICK NAVIGATION FOOTER BANNER -->
+    <!-- 🔗 QUICK NAVIGATION FOOTER BANNER -->
     <section class="py-12 bg-slate-100 border-t border-slate-200">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 text-center space-y-6">
             <h2 class="text-xl font-bold text-slate-900">Produk & Layanan Perbankan Lainnya</h2>

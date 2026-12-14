@@ -74,13 +74,10 @@
                     <div class="space-y-0.5">
                         <h2 class="font-bold text-slate-900 text-sm md:text-base">Transparansi Perbankan Terjamin</h2>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Seluruh laporan yang diunggah dipublikasikan secara terbuka sesuai Peraturan Otoritas Jasa Keuangan (POJK) mengenai Keterbukaan Informasi dan Pelaporan Perbankan Syariah.
+                            Seluruh laporan yang diunggah dipublikasikan secara terbuka untuk mendukung keterbukaan informasi dan pelaporan perbankan syariah.
                         </p>
                     </div>
                 </div>
-                <span class="rounded-full bg-blue-100 px-3.5 py-1.5 text-xs font-bold text-blue-800 border border-blue-200 shrink-0">
-                    Kepatuhan POJK & OJK
-                </span>
             </div>
         </div>
     </section>

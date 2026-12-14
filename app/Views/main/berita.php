@@ -31,14 +31,14 @@
         {
             id: 3,
             slug: 'tips-memilih-deposito-syariah',
-            title: 'Tips Memilih Deposito Berjangka Syariah yang Aman dan Dijamin LPS',
+            title: 'Tips Memilih Deposito Berjangka Syariah yang Aman',
             category: 'tips',
             categoryLabel: 'Tips Finansial',
             date: '28 Juli 2026',
             author: 'Tim Analis Finansial',
             thumbnail: '<?= base_url('assets/produk/brosur_deposito.webp') ?>',
-            excerpt: 'Strategi tepat mengalokasikan dana cadangan ke dalam instrumen deposito syariah BPRS Madinah yang dijamin LPS hingga Rp 2 Miliar dengan porsi nisbah optimal.',
-            content: 'Di tengah ketidakpastian ekonomi, memilih instrumen investasi simpanan yang aman dan bebas risiko riba menjadi kebutuhan utama. Deposito Berjangka Syariah BPRS Madinah hadir sebagai solusi tepat bagi masyarakat yang menginginkan imbal hasil kompetitif tanpa rasa khawatir.\n\nBerikut 3 tips penting memilih deposito syariah:\n1. Pastikan bank terdaftar dan diawasi OJK serta menjadi peserta penjaminan LPS.\n2. Sesuaikan tenor investasi (1, 3, 6, atau 12 bulan) dengan kebutuhan likuiditas Anda.\n3. Manfaatkan fasilitas Automatic Roll Over (ARO) untuk perpanjangan deposito otomatis tanpa repot.'
+            excerpt: 'Strategi tepat mengalokasikan dana cadangan ke dalam instrumen deposito syariah BPRS Madinah dengan porsi nisbah optimal.',
+            content: 'Di tengah ketidakpastian ekonomi, memilih instrumen investasi simpanan yang aman dan bebas risiko riba menjadi kebutuhan utama. Deposito Berjangka Syariah BPRS Madinah hadir sebagai solusi tepat bagi masyarakat yang menginginkan imbal hasil kompetitif tanpa rasa khawatir.\n\nBerikut 2 tips penting memilih deposito syariah:\n1. Sesuaikan tenor investasi (1, 3, 6, atau 12 bulan) dengan kebutuhan likuiditas Anda.\n2. Manfaatkan fasilitas Automatic Roll Over (ARO) untuk perpanjangan deposito otomatis tanpa repot.'
         },
         {
             id: 4,
