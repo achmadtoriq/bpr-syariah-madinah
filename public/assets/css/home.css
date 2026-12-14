@@ -1,0 +1,188 @@
+/* A warm, photo-led introduction, scoped to the public home page. */
+.madinah-hero {
+    position: relative;
+    padding: 166px 0 74px;
+    background: radial-gradient(ellipse at 94% 18%, #efe4ce 0, transparent 43%), linear-gradient(115deg, #faf9f5, #f3f5f6);
+    color: #142d50;
+}
+.madinah-hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #183c67 0 64%, #c6a261 64% 82%, #e8dcc5 82%);
+}
+.madinah-hero__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 64px;
+}
+.madinah-hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #826333;
+}
+.madinah-hero__eyebrow > span { width: 25px; height: 2px; background: #b78c4b; }
+.madinah-hero h1 {
+    margin: 0;
+    font-size: clamp(40px, 4.1vw, 59px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -2.2px;
+}
+.madinah-hero h1 > span { color: #a67c3d; }
+.madinah-hero__intro {
+    max-width: 495px;
+    margin: 24px 0 28px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #536172;
+}
+.madinah-hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.madinah-hero__actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 14px 18px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, box-shadow .2s;
+}
+.madinah-hero__primary { background: #173d69; color: #fff; box-shadow: 0 6px 14px #173d691a; }
+.madinah-hero__primary:hover { background: #102e51; box-shadow: 0 8px 20px #173d6929; }
+.madinah-hero__secondary { color: #173d69; border: 1px solid #d4d7d9; background: #ffffff70; }
+.madinah-hero__secondary:hover { background: #fff; }
+.madinah-hero a:focus-visible { outline: 3px solid #a67c3d; outline-offset: 5px; }
+.madinah-hero__values { display: flex; gap: 26px; padding-top: 25px; margin-top: 28px; border-top: 1px solid #dddcd5; }
+.madinah-hero__values > div { display: flex; align-items: center; gap: 10px; }
+.madinah-hero__values .madinah-hero__icon { color: #9c783f; font-size: 19px; }
+.madinah-hero__values span { font-size: 11px; font-weight: 700; }
+.madinah-hero__values small { display: block; margin-top: 4px; font-size: 10px; font-weight: 400; color: #637080; }
+.madinah-hero__visual { position: relative; padding: 0 0 50px 0; }
+.madinah-hero__visual::before {
+    content: "";
+    position: absolute;
+    inset: -14px -14px 84px 34px;
+    border: 1px solid #c6a26180;
+    border-radius: 90px 18px 18px 18px;
+    pointer-events: none;
+}
+.madinah-hero__photo {
+    position: relative;
+    margin: 0;
+    height: 423px;
+    border-radius: 76px 14px 14px 14px;
+    overflow: hidden;
+    background: #d9cbb4;
+    box-shadow: 0 22px 50px #333a4214;
+}
+.madinah-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 53% center; }
+.madinah-hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, #0d2444e8 100%); }
+.madinah-hero__photo figcaption { position: absolute; z-index: 1; bottom: 42px; left: 28px; right: 24px; color: #fff; }
+.madinah-hero__photo-label { display: block; color: #eed3a2; font-size: 9px; font-weight: 700; letter-spacing: 1.8px; margin-bottom: 10px; }
+.madinah-hero__photo figcaption > span:last-child { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: -.5px; }
+.madinah-hero__deposit {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    margin: -20px 18px 0 -22px;
+    border: 1px solid #e5e2da;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 14px 32px #172e5010;
+    text-decoration: none;
+    transition: box-shadow .2s;
+}
+.madinah-hero__deposit:hover { box-shadow: 0 16px 34px #172e5026; }
+.madinah-hero__deposit-icon { display: grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; background: #f7f1e6; border-radius: 11px; color: #96713c; font-size: 22px; }
+.madinah-hero__deposit-copy { display: flex; flex-direction: column; gap: 5px; }
+.madinah-hero__deposit-copy small { font-size: 8px; letter-spacing: 1px; font-weight: 700; color: #8c6d3d; }
+.madinah-hero__deposit-copy strong { font-size: 15px; color: #173455; }
+.madinah-hero__deposit-copy > span { font-size: 10px; color: #667181; }
+.madinah-hero__deposit-arrow { margin-left: auto; color: #173d69; }
+.madinah-hero__accent { position: absolute; bottom: 20px; right: 18px; color: #7a7468; font-size: 10px; letter-spacing: .4px; }
+@media (min-width: 1500px) { .madinah-hero { padding-top: 176px; padding-bottom: 80px; } }
+@media (max-width: 1100px) {
+    .madinah-hero__inner { gap: 32px; }
+    .madinah-hero__values { gap: 16px; flex-wrap: wrap; }
+    .madinah-hero h1 { font-size: 46px; }
+    .madinah-hero__photo { height: 410px; }
+    .madinah-hero__deposit { margin-left: -8px; margin-right: 8px; padding: 15px; gap: 10px; }
+}
+@media (max-width: 959px) {
+    .madinah-hero { padding: 112px 0 34px; }
+    .madinah-hero__inner { grid-template-columns: 1fr; gap: 38px; padding: 0 22px; }
+    .madinah-hero h1 { font-size: clamp(38px, 8.5vw, 54px); letter-spacing: -1.6px; }
+    .madinah-hero__eyebrow { font-size: 10px; letter-spacing: .9px; margin-bottom: 18px; }
+    .madinah-hero__intro { margin: 20px 0 24px; font-size: 14px; max-width: none; }
+    .madinah-hero__actions { gap: 10px; }
+    .madinah-hero__actions a { font-size: 11px; padding: 13px 14px; }
+    .madinah-hero__values { margin-top: 23px; padding-top: 20px; gap: 20px; }
+    .madinah-hero__visual { max-width: 540px; width: 100%; margin: 0 auto; padding-bottom: 30px; }
+    .madinah-hero__photo { height: 360px; border-top-left-radius: 58px; }
+    .madinah-hero__visual::before { inset: -10px -8px 60px 25px; border-top-left-radius: 68px; }
+    .madinah-hero__photo figcaption { left: 22px; }
+    .madinah-hero__deposit { margin: -22px 8px 0; padding: 16px 13px; }
+    .madinah-hero__deposit-copy strong { font-size: 14px; }
+    .madinah-hero__deposit-copy > span { font-size: 9px; }
+    .madinah-hero__accent { right: 10px; bottom: 3px; }
+}
+@media (max-width: 380px) {
+    .madinah-hero__actions a { width: 100%; }
+    .madinah-hero__photo { height: 320px; }
+    .madinah-hero__deposit-icon { width: 34px; height: 38px; font-size: 18px; }
+    .madinah-hero__deposit-copy small { font-size: 7px; }
+}
+
+.madinah-hero__icon { flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+/* Photos crossfade without shifting the hero or its product card. */
+.madinah-hero__photo .madinah-hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms ease;
+    object-position: center;
+}
+.madinah-hero__photo .madinah-hero__slide.is-active { opacity: 1; }
+.madinah-hero__photo figcaption { bottom: 84px; pointer-events: none; }
+.madinah-hero__slide-controls {
+    position: absolute;
+    z-index: 2;
+    bottom: 32px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.madinah-hero__slide-controls[hidden] { display: none; }
+.madinah-hero__slide-dots { display: flex; gap: 2px; }
+.madinah-hero__slide-dots button { width: 34px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+.madinah-hero__slide-dots button::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ffffff70; transition: width .3s, background .3s; }
+.madinah-hero__slide-dots button[aria-pressed="true"]::after { width: 22px; border-radius: 5px; background: #eed3a2; }
+.madinah-hero__slide-toggle { padding: 8px 12px; min-height: 40px; border: 1px solid #ffffff60; background: #102744a6; border-radius: 20px; color: white; font-size: 10px; cursor: pointer; }
+.madinah-hero__slide-controls button:focus-visible { outline: 2px solid #eed3a2; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    .madinah-hero__photo .madinah-hero__slide,
+    .madinah-hero__slide-dots button::after { transition: none; }
+}

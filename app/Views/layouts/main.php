@@ -41,8 +41,8 @@
     <?php endif; ?>
     <link rel="stylesheet" href="/assets/css/style.css?v=<?= filemtime(FCPATH . 'assets/css/style.css') ?>">
     <?php if (($pageView ?? '') === 'main/home'): ?>
-    <link rel="stylesheet" href="/assets/css/home.css?v=<?= filemtime(FCPATH . 'assets/css/home.css') ?>">
-    <script src="/assets/js/home-slideshow.js?v=<?= filemtime(FCPATH . 'assets/js/home-slideshow.js') ?>" defer></script>
+    <link rel="stylesheet" href="/assets/css/home.css?v=<?= is_file(FCPATH . 'assets/css/home.css') ? filemtime(FCPATH . 'assets/css/home.css') : '1' ?>">
+    <script src="/assets/js/home-slideshow.js?v=<?= is_file(FCPATH . 'assets/js/home-slideshow.js') ? filemtime(FCPATH . 'assets/js/home-slideshow.js') : '1' ?>" defer></script>
     <?php endif; ?>
     <?php if (!empty($adminWorkspace)): ?>
     <link rel="stylesheet" href="/assets/css/dashboard.css?v=<?= filemtime(FCPATH . 'assets/css/dashboard.css') ?>">
