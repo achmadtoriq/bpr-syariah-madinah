@@ -34,7 +34,7 @@
     <?php endif; ?>
 
     <script src="https://unpkg.com/alpinejs" defer></script>
-    <script src="https://kit.fontawesome.com/a7feba845e.js" crossorigin="anonymous" defer></script>
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
 
     <?php if (($pageView ?? '') === 'dashboard/artikel/artikel'): ?>
     <link rel="stylesheet" href="/assets/ckeditor5-46.0.0/ckeditor5/ckeditor5.css">

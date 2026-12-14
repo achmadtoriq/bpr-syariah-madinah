@@ -107,7 +107,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
                     Tentang Kami
                     <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" :class="openTentangKami ? 'rotate-180 text-blue-600' : ''"></i>
                 </button>
-                <div x-show="openTentangKami" x-collapse class="ml-4 space-y-1 my-1 border-l-2 border-blue-500/30 pl-3">
+                <div x-show="openTentangKami" x-transition.opacity class="ml-4 space-y-1 my-1 border-l-2 border-blue-500/30 pl-3">
                     <a href="<?= base_url('/profil') ?>" class="block py-2 text-xs font-semibold text-slate-700 hover:text-blue-700">Profil Perusahaan</a>
                     <a href="<?= base_url('/managemen') ?>" class="block py-2 text-xs font-semibold text-slate-700 hover:text-blue-700">Manajemen</a>
                     <a href="<?= base_url('/struktur_organisasi') ?>" class="block py-2 text-xs font-semibold text-slate-700 hover:text-blue-700">Struktur Organisasi</a>
@@ -123,7 +123,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
                     Produk & Layanan
                     <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" :class="openProduk ? 'rotate-180 text-blue-600' : ''"></i>
                 </button>
-                <div x-show="openProduk" x-collapse class="ml-4 space-y-1 my-1 border-l-2 border-blue-500/30 pl-3">
+                <div x-show="openProduk" x-transition.opacity class="ml-4 space-y-1 my-1 border-l-2 border-blue-500/30 pl-3">
                     <a href="<?= base_url('/tabungan') ?>" class="block py-2 text-xs font-semibold text-slate-700 hover:text-blue-700">Tabungan Syariah</a>
                     <a href="<?= base_url('/deposito') ?>" class="block py-2 text-xs font-semibold text-slate-700 hover:text-blue-700">Deposito Mudharabah</a>
                     <a href="<?= base_url('/pembiayaan') ?>" class="block py-2 text-xs font-semibold text-slate-700 hover:text-blue-700">Pembiayaan Syariah</a>
