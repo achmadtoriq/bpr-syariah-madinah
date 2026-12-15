@@ -67,9 +67,6 @@
                 </div>
 
                 <div class="rounded-2xl border border-blue-500/30 bg-blue-950/40 p-4 space-y-2">
-                    <div class="flex items-center gap-2 text-blue-400 font-bold text-xs">
-                        <i class="fa-solid fa-shield-halved text-sm"></i> Perbankan Syariah Aman
-                    </div>
                     <p class="text-[11px] text-slate-300 leading-relaxed">
                         PT BPRS Syariah Madinah berizin & diawasi OJK serta peserta penjaminan LPS (Lembaga Penjamin Simpanan) maks. Rp 2 Miliar per nasabah.
                     </p>
