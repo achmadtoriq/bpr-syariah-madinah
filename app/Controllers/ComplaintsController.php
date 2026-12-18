@@ -53,6 +53,17 @@ class ComplaintsController extends BaseController
                 return redirect()->to(base_url('pengaduan') . '#form-pengaduan')->withCookies()->withInput()
                     ->with('complaint_error', 'Bukti pendukung harus berupa berkas PDF, JPG, atau PNG yang valid.');
             }
+            if ($mime !== 'application/pdf') {
+                if ($file->getSize() > 1024 * 1024) {
+                    return redirect()->to(base_url('pengaduan') . '#form-pengaduan')->withCookies()->withInput()
+                        ->with('complaint_error', 'Gambar yang dikirim maksimal 1 MB. Pilih ulang gambar dan tunggu kompresi selesai sebelum mengirim.');
+                }
+                $dimensions = @getimagesize($file->getTempName());
+                if (!$dimensions || $dimensions[0] * $dimensions[1] > 24000000) {
+                    return redirect()->to(base_url('pengaduan') . '#form-pengaduan')->withCookies()->withInput()
+                        ->with('complaint_error', 'Gambar harus valid dan memiliki resolusi maksimal 24 megapiksel.');
+                }
+            }
         }
         if (!service('throttler')->check('complaint-' . hash('sha256', $this->request->getIPAddress()), 3, 3600)) {
             return redirect()->to(base_url('pengaduan') . '#form-pengaduan')->withCookies()->withInput()

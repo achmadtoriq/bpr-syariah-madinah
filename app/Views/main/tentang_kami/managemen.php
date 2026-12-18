@@ -83,7 +83,7 @@ if (!function_exists('formatManagementItems')) {
                     </div>
 
                     <!-- Pejabat Cards Grid -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="grid grid-cols-1 <?= $posisi === 'Pemegang Saham' ? 'lg:grid-cols-3' : 'lg:grid-cols-2' ?> gap-8">
                         <?php foreach ($pejabatList as $p): ?>
                             <?php 
                                 $listPendidikan = formatManagementItems($p['pendidikan'] ?? '');
@@ -93,7 +93,7 @@ if (!function_exists('formatManagementItems')) {
                                 $photoPath = !empty($p['photo']) ? trim($p['photo']) : '';
                                 $photoUrl = !empty($photoPath) ? (str_starts_with($photoPath, 'http') ? $photoPath : '/' . ltrim($photoPath, '/')) : '';
                             ?>
-                            <div x-data="{ openEdu: false, openExp: false, openCert: false }" class="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-6 md:p-8 shadow-sm hover:shadow-xl hover:bg-white hover:border-blue-300 transition duration-300 flex flex-col md:flex-row gap-6 items-start">
+                            <div x-data="{ openEdu: false, openExp: false, openCert: false }" class="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-6 md:p-8 shadow-sm hover:shadow-xl hover:bg-white hover:border-blue-300 transition duration-300 flex flex-col <?= $posisi === 'Pemegang Saham' ? '' : 'md:flex-row' ?> gap-6 items-start">
                                 <!-- Photo Avatar Column (Rounded-2xl Squircle) -->
                                 <div class="shrink-0 space-y-3 text-center w-full md:w-auto">
                                     <div class="relative mx-auto w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-md border-2 border-blue-100 bg-white group">
@@ -102,7 +102,7 @@ if (!function_exists('formatManagementItems')) {
                                                 src="<?= esc($photoUrl) ?>" 
                                                 alt="<?= esc($p['nama']) ?>" 
                                                 class="w-full h-full object-cover object-top transition duration-300 group-hover:scale-105" 
-                                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
                                             />
                                             <div class="hidden w-full h-full flex-col items-center justify-center bg-blue-50 text-blue-700 p-2 text-center">
                                                 <i class="fa-solid fa-user-tie text-4xl mb-1 text-blue-600"></i>

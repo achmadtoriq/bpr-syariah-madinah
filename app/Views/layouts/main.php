@@ -50,8 +50,13 @@
     <?php endif; ?>
     <link rel="stylesheet" href="/assets/css/whatsapp-contact.css?v=<?= filemtime(FCPATH . 'assets/css/whatsapp-contact.css') ?>">
     <script src="/assets/js/whatsapp-contact.js?v=<?= filemtime(FCPATH . 'assets/js/whatsapp-contact.js') ?>" defer></script>
+    <?php if (($pageView ?? '') === 'dashboard/complaints/detail'): ?>
+    <script src="/assets/js/complaint-update.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-update.js') ?>" defer></script>
+    <?php endif; ?>
     <?php if (($pageView ?? '') === 'main/complaints'): ?>
     <link rel="stylesheet" href="/assets/css/complaints.css?v=<?= filemtime(FCPATH . 'assets/css/complaints.css') ?>">
+    <script src="/assets/js/complaint-tabs.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-tabs.js') ?>" defer></script>
+    <script src="/assets/js/complaint-attachment.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-attachment.js') ?>" defer></script>
     <script src="/assets/js/complaint-form.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-form.js') ?>" defer></script>
     <?php endif; ?>
 </head>

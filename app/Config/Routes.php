@@ -46,11 +46,11 @@ $routes->get('/berita', [BeritaController::class, 'index']);
 $routes->get('/berita/(:segment)', [BeritaController::class, 'detail']);
 $routes->get('/karir', [KarirController::class, 'index']);
 $routes->get('/hubungi_kami', [ContactUsController::class, 'index']);
-// $routes->get('pengaduan', [ComplaintsController::class, 'index'], ['filter' => 'csrf']);
-// $routes->post('pengaduan', [ComplaintsController::class, 'store'], ['filter' => 'complaintcsrf']);
-// $routes->post('pengaduan/tautan', [ComplaintsController::class, 'resendLink'], ['filter' => 'complaintcsrf:recovery']);
-// $routes->get('pengaduan/csrf', [ComplaintsController::class, 'csrf'], ['filter' => 'csrf']);
-// $routes->get('pengaduan/lacak/(:segment)', [ComplaintsController::class, 'track']);
+$routes->get('pengaduan', [ComplaintsController::class, 'index'], ['filter' => 'csrf']);
+$routes->post('pengaduan', [ComplaintsController::class, 'store'], ['filter' => 'complaintcsrf']);
+$routes->post('pengaduan/tautan', [ComplaintsController::class, 'resendLink'], ['filter' => 'complaintcsrf:recovery']);
+$routes->get('pengaduan/csrf', [ComplaintsController::class, 'csrf'], ['filter' => 'csrf']);
+$routes->get('pengaduan/lacak/(:segment)', [ComplaintsController::class, 'track']);
 $routes->group('admin/pengaduan', ['filter' => 'auth'], static function ($routes) {
     $routes->get('/', [AdminComplaintsController::class, 'index']);
     $routes->get('(:num)', [AdminComplaintsController::class, 'detail']);

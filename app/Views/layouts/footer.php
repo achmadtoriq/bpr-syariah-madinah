@@ -1,3 +1,4 @@
+<?php helper('complaint'); ?>
 <footer class="bg-slate-900 text-slate-300 text-sm pt-16 pb-8 border-t border-slate-800">
     <div class="container mx-auto max-w-7xl px-5 md:px-8">
         <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
@@ -33,7 +34,9 @@
             <div class="space-y-3">
                 <h2 class="font-bold text-white text-base tracking-wide border-b border-blue-500/30 pb-2 inline-block">Tentang Kami</h2>
                 <ul class="space-y-2 text-xs text-slate-400">
+                    <?php if (complaint_menu_enabled()): ?>
                     <li><a href="<?= base_url('pengaduan') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500" aria-hidden="true"></i> Pengaduan Nasabah</a></li>
+                    <?php endif; ?>
                     <li><a href="<?= base_url('/profil') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Profil Perusahaan</a></li>
                     <li><a href="<?= base_url('/managemen') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Manajemen</a></li>
                     <li><a href="<?= base_url('/struktur_organisasi') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Struktur Organisasi</a></li>

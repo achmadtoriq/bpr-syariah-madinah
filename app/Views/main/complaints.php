@@ -7,7 +7,7 @@
                 <div>
                     <p class="complaint-eyebrow"><span></span> KAMI SIAP MENDENGARKAN</p>
                     <h1>Setiap masukan Anda,<br><em>langkah kami lebih baik.</em></h1>
-                    <p class="complaint-intro">Ada kendala dengan layanan kami? Sampaikan pengaduan Anda. Kami membantu menelusuri masalahnya, dan Anda bisa mengikuti perkembangannya.</p>
+                    <p class="complaint-intro">Ada kendala dengan layanan kami? Sampaikan pengaduan secara online atau datang langsung ke kantor. Pilih cara yang paling nyaman untuk Anda.</p>
                     <div class="complaint-actions"><a class="complaint-button" href="#form-pengaduan">Sampaikan pengaduan <span aria-hidden="true">↗</span></a><a class="complaint-text-link" href="#pantau-pengaduan">Sudah pernah melapor? <span aria-hidden="true">↓</span></a></div>
                     <div class="complaint-hero-notes"><span><i class="fa-solid fa-lock" aria-hidden="true"></i> Akses pelacakan pribadi</span><span><i class="fa-regular fa-envelope" aria-hidden="true"></i> Pembaruan melalui email</span></div>
                 </div>
@@ -21,6 +21,12 @@
     </section>
 
     <div class="complaint-container complaint-content">
+        <nav class="complaint-tabs" aria-label="Cara menyampaikan pengaduan" data-complaint-tabs>
+            <a class="complaint-tab" id="tab-pengaduan-online" href="#pengaduan-online"><i class="fa-solid fa-globe" aria-hidden="true"></i> Pengaduan Online</a>
+            <a class="complaint-tab" id="tab-pengaduan-kantor" href="#pengaduan-kantor"><i class="fa-solid fa-building" aria-hidden="true"></i> Pengaduan Datang ke Kantor</a>
+        </nav>
+
+        <div id="pengaduan-online" class="complaint-tab-panel">
         <section class="complaint-process" aria-labelledby="alur-pengaduan">
             <div><p class="complaint-eyebrow">ALUR PENGADUAN</p><h2 id="alur-pengaduan">Jelas dari awal<br>hingga tindak lanjut.</h2></div>
             <ol><li><span>01</span><div><h3>Ceritakan kendalanya</h3><p>Lengkapi informasi dan bukti pendukung bila ada.</p></div></li><li><span>02</span><div><h3>Kami periksa</h3><p>Petugas menelaah pengaduan dan memberikan tanggapan.</p></div></li><li><span>03</span><div><h3>Ikuti perkembangannya</h3><p>Buka tautan pribadi untuk melihat status penanganan.</p></div></li></ol>
@@ -43,8 +49,14 @@
                     <fieldset><legend><span>B</span> Cerita dan rincian pengaduan</legend><div class="complaint-fields">
                         <div class="complaint-field complaint-field-wide"><label for="complaint-category">Produk / layanan terkait <span>*</span></label><select id="complaint-category" name="category" required><option value="">Pilih produk atau layanan</option><?php foreach ($categories as $category): ?><option value="<?= esc($category, 'attr') ?>" <?= old('category') === $category ? 'selected' : '' ?>><?= esc($category) ?></option><?php endforeach; ?></select></div>
                         <div class="complaint-field complaint-field-wide"><label for="complaint-subject">Judul pengaduan <span>*</span></label><input id="complaint-subject" name="subject" maxlength="160" placeholder="Ringkasan singkat kendala yang Anda alami" value="<?= esc(old('subject'), 'attr') ?>" required></div>
-                        <div class="complaint-field complaint-field-wide"><label for="complaint-message">Kronologi pengaduan <span>*</span></label><textarea id="complaint-message" name="message" rows="6" minlength="30" maxlength="5000" placeholder="Ceritakan apa yang terjadi, kapan kejadiannya, dan penyelesaian yang Anda harapkan." aria-describedby="complaint-message-help" required><?= esc(old('message')) ?></textarea><small id="complaint-message-help">Minimal 30 karakter. Jangan cantumkan PIN, kata sandi, atau kode OTP.</small></div>
-                        <div class="complaint-field complaint-field-wide"><label for="complaint-attachment">Bukti pendukung <small>Opsional</small></label><div class="complaint-upload"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><input id="complaint-attachment" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="complaint-file-help"><small id="complaint-file-help">Satu berkas PDF, JPG, atau PNG. Maksimal 5 MB. Hindari dokumen identitas jika tidak diperlukan.</small></div></div>
+                        <div class="complaint-field complaint-field-wide"><label for="complaint-message">Kronologi pengaduan <span>*</span></label><textarea id="complaint-message" name="message" rows="6" minlength="30" maxlength="5000" placeholder="Ceritakan apa yang terjadi, kapan kejadiannya, dan penyelesaian yang Anda harapkan." aria-describedby="complaint-message-help complaint-message-count" required><?= esc(old('message')) ?></textarea><div class="complaint-message-meta"><small id="complaint-message-help">Minimal 30 karakter. Jangan cantumkan PIN, kata sandi, atau kode OTP.</small><small id="complaint-message-count"><?= number_format(mb_strlen((string) old('message')), 0, ',', '.') ?> / 5.000 karakter</small></div></div>
+                        <div class="complaint-field complaint-field-wide"><label for="complaint-attachment">Bukti pendukung <small>Opsional</small></label><div class="complaint-upload"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><input id="complaint-attachment" name="attachment" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="complaint-file-help complaint-file-status"><small id="complaint-file-help">Satu berkas PDF, JPG, atau PNG. File awal maksimal 5 MB. Gambar dikompres sebelum dikirim hingga maksimal 1 MB (sisi terpanjang 1.920 piksel). PDF maksimal 5 MB. Hindari dokumen identitas jika tidak diperlukan.</small></div>
+                            <div class="complaint-attachment-preview" id="complaint-attachment-preview" hidden>
+                                <img id="complaint-attachment-image" alt="Pratinjau bukti pendukung yang akan dikirim" hidden>
+                                <div class="complaint-attachment-details"><strong id="complaint-attachment-name"></strong><button type="button" id="complaint-attachment-remove">Hapus berkas</button></div>
+                            </div>
+                            <small id="complaint-file-status" role="status" aria-live="polite"></small>
+                        </div>
                     </div></fieldset>
                     <label class="complaint-consent" for="complaint-consent"><input id="complaint-consent" name="consent" type="checkbox" value="1" required <?= old('consent') ? 'checked' : '' ?>><span>Saya menyatakan informasi yang diberikan benar dan menyetujui penggunaan data ini untuk verifikasi serta penanganan pengaduan saya.</span></label>
                     <div class="complaint-form-footer"><p><i class="fa-solid fa-lock" aria-hidden="true"></i> Data digunakan untuk menangani pengaduan Anda.</p><button class="complaint-button" type="submit">Kirim pengaduan <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></button></div>
@@ -64,5 +76,42 @@
             <details name="complaint-faq"><summary>Bagaimana cara mengecek status pengaduan?<span class="complaint-faq-indicator" aria-hidden="true"></span></summary><p>Buka tautan pribadi yang diberikan setelah formulir berhasil dikirim. Tautan juga dikirim melalui email jika layanan email tersedia. Anda tidak perlu membuat akun. Jika email tanda terima tidak ditemukan, gunakan formulir Kirim ulang tautan dengan nomor tiket dan email terdaftar.</p></details>
             <details name="complaint-faq"><summary>Kapan pengaduan saya mendapat tanggapan?<span class="complaint-faq-indicator" aria-hidden="true"></span></summary><p>Petugas memeriksa laporan pada jam layanan. Lama penanganan bergantung pada kelengkapan informasi dan masalah yang dilaporkan. Perkembangannya dapat dilihat melalui tautan pribadi Anda.</p></details>
         </div></section>
+        </div>
+
+        <div id="pengaduan-kantor" class="complaint-tab-panel">
+            <div class="complaint-workspace complaint-office-workspace">
+                <section class="complaint-form-panel" aria-labelledby="complaint-office-title">
+                    <div class="complaint-panel-header"><span class="complaint-section-number">LAYANAN TATAP MUKA</span><h2 id="complaint-office-title">Sampaikan langsung kepada petugas kami.</h2><p>Siapkan informasi dan berkas pendukung agar petugas dapat memeriksa serta menindaklanjuti pengaduan Anda.</p></div>
+                    <ol class="complaint-office-steps">
+                        <li><span>01</span><div><h3>Siapkan berkas dan kronologi</h3><p>Catat kendala yang dialami, tanggal kejadian, produk atau layanan terkait, serta penyelesaian yang Anda harapkan. Bawa berkas sesuai daftar persiapan.</p></div></li>
+                        <li><span>02</span><div><h3>Datang ke kantor pada jam layanan</h3><p>Sampaikan kepada petugas bahwa Anda ingin mengajukan pengaduan nasabah. Petugas akan mengarahkan Anda ke bagian yang menangani pengaduan.</p></div></li>
+                        <li><span>03</span><div><h3>Sampaikan pengaduan dan lengkapi data</h3><p>Jelaskan kronologi, tunjukkan identitas dan bukti pendukung, lalu lengkapi formulir pengaduan dengan bantuan petugas. Pastikan nomor kontak Anda aktif.</p></div></li>
+                        <li><span>04</span><div><h3>Simpan bukti penerimaan dan ikuti tindak lanjut</h3><p>Minta bukti penerimaan atau nomor pengaduan kepada petugas. Konfirmasikan cara memperoleh informasi perkembangan dan simpan bukti tersebut untuk tindak lanjut.</p></div></li>
+                    </ol>
+                </section>
+                <aside class="complaint-sidebar">
+                    <section class="complaint-help-card complaint-office-documents" aria-labelledby="complaint-documents-title">
+                        <p class="complaint-eyebrow">SEBELUM BERANGKAT</p><h2 id="complaint-documents-title">Berkas yang perlu disiapkan</h2>
+                        <ul>
+                            <li><strong>Identitas diri</strong><p>KTP atau identitas lain yang berlaku, beserta salinannya untuk keperluan verifikasi.</p></li>
+                            <li><strong>Data produk atau layanan terkait</strong><p>Buku tabungan, nomor rekening, atau dokumen produk yang berkaitan dengan pengaduan, jika ada.</p></li>
+                            <li><strong>Kronologi pengaduan</strong><p>Catatan kejadian, tanggal, dan rincian kendala yang ingin dilaporkan.</p></li>
+                            <li><strong>Bukti pendukung, jika ada</strong><p>Misalnya bukti transaksi, kuitansi, tangkapan layar, atau korespondensi terkait.</p></li>
+                            <li><strong>Jika diwakilkan</strong><p>Siapkan surat kuasa serta identitas nasabah dan penerima kuasa. Hubungi kantor terlebih dahulu untuk memastikan kelengkapannya.</p></li>
+                        </ul>
+                        <p class="complaint-office-note">Kebutuhan berkas dapat disesuaikan dengan pengaduan Anda. Hubungi petugas sebelum datang untuk memastikan dokumen yang perlu dibawa.</p>
+                    </section>
+                    <section class="complaint-help-card"><p class="complaint-eyebrow">RENCANAKAN KUNJUNGAN</p><h2>Kantor BPRS Madinah Lamongan</h2><p class="complaint-office-address">Jl. Lamongrejo No.77, Krajan, Jetis, Kec. Lamongan, Kabupaten Lamongan, Jawa Timur 62214</p><p class="complaint-hours">Senin–Jumat, 08.00–15.00 WIB</p><a class="complaint-office-link" href="<?= base_url('hubungi_kami') ?>">Lihat lokasi kantor <span aria-hidden="true">→</span></a><a href="tel:0322314999"><i class="fa-solid fa-phone" aria-hidden="true"></i><span><small>Konfirmasi sebelum berkunjung</small><b>(0322) 314 999</b></span><span aria-hidden="true">↗</span></a></section>
+                    <div class="complaint-safety-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><p><b>Tetap jaga informasi pribadi.</b><br>Petugas tidak meminta PIN, kata sandi, maupun kode OTP untuk menangani laporan Anda.</p></div>
+                </aside>
+            </div>
+        </div>
     </div>
 </main>
+<dialog id="complaint-loading" class="complaint-loading-dialog" aria-labelledby="complaint-loading-title" aria-describedby="complaint-loading-description">
+    <div role="status" aria-live="polite">
+        <span class="complaint-loading-spinner" aria-hidden="true"></span>
+        <h2 id="complaint-loading-title">Mengirim pengaduan…</h2>
+        <p id="complaint-loading-description">Mohon tunggu. Pengaduan dan berkas Anda sedang dikirim. Biarkan halaman ini tetap terbuka.</p>
+    </div>
+</dialog>
