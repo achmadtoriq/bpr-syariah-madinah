@@ -70,6 +70,7 @@ class ComplaintsController extends BaseController
                 ->with('complaint_error', 'Batas pengiriman tercapai. Silakan coba kembali satu jam lagi atau hubungi kantor kami.');
         }
         $savedPath = null;
+        $saveStage = 'database';
         try {
             $model = new ComplaintModel();
             $db = db_connect();
@@ -84,21 +85,26 @@ class ComplaintsController extends BaseController
             $data['status'] = 'Diterima';
             $file = $this->request->getFile('attachment');
             if ($file && $file->getError() !== UPLOAD_ERR_NO_FILE) {
+                $saveStage = 'attachment';
                 $data['attachment'] = bin2hex(random_bytes(16)) . '.' . $extension;
                 $data['attachment_name'] = $file->getClientName();
                 $file->move(WRITEPATH . 'uploads/complaints', $data['attachment']);
                 $savedPath = WRITEPATH . 'uploads/complaints/' . $data['attachment'];
             }
+            $saveStage = 'complaint';
             $db->transStart();
             $id = $model->insert($data, true);
             if (!$id) {
                 throw new \RuntimeException('Ticket insert failed');
             }
+            $saveStage = 'history';
             $db->table('complaint_updates')->insert([
                 'complaint_id' => $id, 'status' => 'Diterima', 'is_internal' => 0,
                 'message' => 'Pengaduan Anda telah tercatat dan menunggu pemeriksaan petugas.', 'created_at' => date('Y-m-d H:i:s'),
             ]);
+            $saveStage = 'receipt_queue';
             (new \App\Libraries\ComplaintReceiptQueue())->enqueue((int) $id, $token);
+            $saveStage = 'commit';
             $db->transComplete();
             if (!$db->transStatus()) {
                 throw new \RuntimeException('Ticket transaction failed');
@@ -110,7 +116,9 @@ class ComplaintsController extends BaseController
             if ($savedPath && is_file($savedPath)) {
                 unlink($savedPath);
             }
-            log_message('error', 'Penyimpanan pengaduan tidak tersedia.');
+            log_message('error', 'Penyimpanan pengaduan gagal: tahap={stage}; jenis={type}; kode={code}.', [
+                'stage' => $saveStage, 'type' => get_class($exception), 'code' => (string) $exception->getCode(),
+            ]);
             return redirect()->to(base_url('pengaduan') . '#form-pengaduan')->withCookies()->withInput()
                 ->with('complaint_error', 'Pengaduan belum tersimpan karena layanan sedang tidak tersedia. Silakan coba lagi atau hubungi (0322) 314 999.');
         }
