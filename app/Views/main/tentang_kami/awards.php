@@ -20,7 +20,7 @@
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Penghargaan & Apresiasi</h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Bukti komitmen BPRS Syariah Madinah Lamongan dalam menjaga kinerja keuangan yang sehat, transparan, dan terpercaya secara konsisten.
+                    Bukti komitmen BPRS Madinah Lamongan dalam menjaga kinerja keuangan yang sehat, transparan, dan terpercaya secara konsisten.
                 </p>
             </div>
         </div>

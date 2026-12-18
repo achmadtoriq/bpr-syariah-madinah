@@ -138,7 +138,7 @@
                             </div>
                             <div>
                                 <span class="text-[11px] font-bold text-blue-700 uppercase tracking-widest block mb-0.5">Kantor Pusat Operasional</span>
-                                <h2 class="text-xl font-extrabold text-slate-900 leading-snug">PT BPRS Syariah Madinah Lamongan</h2>
+                                <h2 class="text-xl font-extrabold text-slate-900 leading-snug">PT BPRS Madinah Lamongan</h2>
                             </div>
                         </div>
 

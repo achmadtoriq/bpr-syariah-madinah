@@ -35,7 +35,7 @@
                     </div>
                     <div>
                         <p class="text-slate-900 font-bold"><?= esc($article['user_id'] ?? 'Humas BPRS Madinah') ?></p>
-                        <p class="text-[10px] text-slate-600 font-medium">BPRS Syariah Madinah Lamongan</p>
+                        <p class="text-[10px] text-slate-600 font-medium">BPRS Madinah Lamongan</p>
                     </div>
                 </div>
             </div>
@@ -69,7 +69,7 @@
                             endforeach; 
                             ?>
                         <?php else: ?>
-                            <p>Informasi artikel lengkap BPRS Syariah Madinah Lamongan.</p>
+                            <p>Informasi artikel lengkap BPRS Madinah Lamongan.</p>
                         <?php endif; ?>
                     </div>
 

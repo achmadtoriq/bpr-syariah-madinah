@@ -2,16 +2,16 @@
     'use strict';
 
     const topicMessages = {
-        'Informasi produk': 'Saya ingin mengetahui pilihan produk dan layanan BPRS Syariah Madinah. Mohon informasi produk yang sesuai dengan kebutuhan saya.',
+        'Informasi produk': 'Saya ingin mengetahui pilihan produk dan layanan BPRS Madinah. Mohon informasi produk yang sesuai dengan kebutuhan saya.',
         'Tabungan': 'Saya ingin mengetahui informasi tabungan syariah, termasuk persyaratan pembukaan rekening, akad, dan setoran awal. Mohon bantuannya.',
         'Deposito': 'Saya ingin mengetahui informasi deposito syariah, termasuk minimum penempatan, pilihan jangka waktu, dan estimasi bagi hasil. Mohon bantuannya.',
         'Pembiayaan': 'Saya ingin berkonsultasi mengenai pembiayaan syariah, termasuk pilihan pembiayaan, persyaratan pengajuan, dan simulasi angsuran. Mohon bantuannya.',
-        'Layanan lainnya': 'Saya ingin berkonsultasi mengenai layanan perbankan lainnya di BPRS Syariah Madinah. Mohon bantuan petugas untuk informasi lebih lanjut.',
+        'Layanan lainnya': 'Saya ingin berkonsultasi mengenai layanan perbankan lainnya di BPRS Madinah. Mohon bantuan petugas untuk informasi lebih lanjut.',
     };
 
     function buildMessage(name, topic, message) {
         return [
-            'Assalamu’alaikum, BPRS Syariah Madinah.',
+            'Assalamu’alaikum, BPRS Madinah.',
             '',
             'Nama: ' + name.trim(),
             'Topik: ' + topic.trim(),

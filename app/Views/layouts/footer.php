@@ -5,9 +5,9 @@
             <!-- Col 1: About & Logo -->
             <div class="lg:col-span-2 space-y-4">
                 <div class="flex items-center gap-3">
-                    <img width="640" height="157" src="/assets/madinah.webp" alt="Logo BPRS Syariah Madinah" class="h-10 w-auto bg-white p-2 rounded-xl shadow">
+                    <img width="640" height="157" src="/assets/madinah.webp" alt="Logo BPRS Madinah" class="h-10 w-auto bg-white p-2 rounded-xl shadow">
                     <div>
-                        <h2 class="font-bold text-white text-base">PT BPRS Syariah Madinah</h2>
+                        <h2 class="font-bold text-white text-base">PT BPRS Madinah</h2>
                         <p class="text-xs text-slate-400">Lamongan, Jawa Timur</p>
                     </div>
                 </div>
@@ -71,7 +71,7 @@
 
                 <div class="rounded-2xl border border-blue-500/30 bg-blue-950/40 p-4 space-y-2">
                     <p class="text-[11px] text-slate-300 leading-relaxed">
-                        PT BPRS Syariah Madinah berizin & diawasi OJK serta peserta penjaminan LPS (Lembaga Penjamin Simpanan) maks. Rp 2 Miliar per nasabah.
+                        PT BPRS Madinah berizin & diawasi OJK serta peserta penjaminan LPS (Lembaga Penjamin Simpanan) maks. Rp 2 Miliar per nasabah.
                     </p>
                 </div>
             </div>
@@ -79,7 +79,7 @@
 
         <!-- Bottom Copyright & Disclaimer -->
         <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
-            <p>&copy; <?= date('Y') ?> PT BPRS Syariah Madinah Lamongan. All Rights Reserved.</p>
+            <p>&copy; <?= date('Y') ?> PT BPRS Madinah Lamongan. All Rights Reserved.</p>
             <div class="flex items-center gap-6">
                 <span class="hover:text-slate-400 transition cursor-pointer">Syarat & Ketentuan</span>
                 <span class="hover:text-slate-400 transition cursor-pointer">Kebijakan Privasi</span>

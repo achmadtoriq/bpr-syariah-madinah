@@ -20,7 +20,7 @@
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Piagam Audit Intern (Audit Charter)</h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Landasan kerja, wewenang, dan kerangka independensi Satuan Kerja Audit Intern (SKAI) PT BPRS Syariah Madinah Lamongan dalam memastikan efektivitas pengendalian internal dan efisiensi operasional.
+                    Landasan kerja, wewenang, dan kerangka independensi Satuan Kerja Audit Intern (SKAI) PT BPRS Madinah Lamongan dalam memastikan efektivitas pengendalian internal dan efisiensi operasional.
                 </p>
             </div>
         </div>

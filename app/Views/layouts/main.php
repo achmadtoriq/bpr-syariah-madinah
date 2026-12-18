@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title><?= esc($title ?? 'BPRS Syariah Madinah Lamongan - Perbankan Syariah Terpercaya') ?></title>
+    <title><?= esc($title ?? 'BPRS Madinah Lamongan - Perbankan Syariah Terpercaya') ?></title>
     <?= view('layouts/seo', ['seo' => $seo ?? \App\Libraries\SeoMetadata::build(uri_string())]) ?>
     <?= view('layouts/analytics', ['seo' => $seo ?? []]) ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">

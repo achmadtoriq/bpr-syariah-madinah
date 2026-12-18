@@ -20,7 +20,7 @@
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Laporan Keuangan & GCG</h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Dokumen resmi Laporan Keuangan Publikasi, Laporan Pelaksanaan Tata Kelola (GCG), serta Laporan Tahunan PT BPRS Syariah Madinah Lamongan yang disajikan secara transparan dan akuntabel.
+                    Dokumen resmi Laporan Keuangan Publikasi, Laporan Pelaksanaan Tata Kelola (GCG), serta Laporan Tahunan PT BPRS Madinah Lamongan yang disajikan secara transparan dan akuntabel.
                 </p>
             </div>
         </div>

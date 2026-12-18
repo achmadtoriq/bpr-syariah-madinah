@@ -3,23 +3,23 @@
         <div class="relative hidden overflow-hidden lg:block">
             <img
                 src="<?= base_url('assets/kantor_madinah.jpeg') ?>"
-                alt="Kantor BPRS Syariah Madinah"
+                alt="Kantor BPRS Madinah"
                 class="absolute inset-0 h-full w-full object-cover"
             >
             <div class="absolute inset-0 bg-slate-950/65"></div>
             <div class="relative z-10 flex h-full flex-col justify-between p-10 text-white">
                 <a href="<?= base_url('/') ?>" class="inline-flex w-fit items-center gap-3">
                     <span class="flex size-12 items-center justify-center rounded-md bg-white p-2">
-                        <img src="<?= base_url('assets/madinah.png') ?>" alt="BPRS Syariah Madinah" class="h-full w-full object-contain">
+                        <img src="<?= base_url('assets/madinah.png') ?>" alt="BPRS Madinah" class="h-full w-full object-contain">
                     </span>
-                    <span class="text-sm font-bold">BPRS Syariah Madinah</span>
+                    <span class="text-sm font-bold">BPRS Madinah</span>
                 </a>
 
                 <div class="max-w-xl" data-aos="fade-up">
                     <p class="text-sm font-bold uppercase tracking-wide text-emerald-300">Dashboard Admin</p>
                     <h1 class="mt-4 text-5xl font-bold leading-tight">Kelola konten website dengan aman.</h1>
                     <p class="mt-5 text-base leading-8 text-slate-200">
-                        Masuk untuk memperbarui galeri, artikel, laporan keuangan, dan data manajemen website BPRS Syariah Madinah.
+                        Masuk untuk memperbarui galeri, artikel, laporan keuangan, dan data manajemen website BPRS Madinah.
                     </p>
                 </div>
 
@@ -44,7 +44,7 @@
             <div class="w-full max-w-md" data-aos="fade-up">
                 <div class="mb-8 text-center lg:hidden">
                     <a href="<?= base_url('/') ?>" class="mx-auto inline-flex size-16 items-center justify-center rounded-lg bg-white p-3 shadow-sm ring-1 ring-slate-200">
-                        <img src="<?= base_url('assets/madinah.png') ?>" alt="BPRS Syariah Madinah" class="h-full w-full object-contain">
+                        <img src="<?= base_url('assets/madinah.png') ?>" alt="BPRS Madinah" class="h-full w-full object-contain">
                     </a>
                 </div>
 
@@ -110,7 +110,7 @@
                 </div>
 
                 <p class="mt-5 text-center text-xs text-slate-500">
-                    &copy; <?= date('Y') ?> BPRS Syariah Madinah Lamongan
+                    &copy; <?= date('Y') ?> BPRS Madinah Lamongan
                 </p>
             </div>
         </div>

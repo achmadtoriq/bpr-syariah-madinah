@@ -11,7 +11,7 @@
             <p id="wa-contact-description">Ceritakan kebutuhan Anda. Kami siapkan pesannya untuk dilanjutkan ke WhatsApp Customer Service Madinah.</p>
             <form id="wa-contact-form" action="https://web.whatsapp.com/send" method="get" target="_self">
                 <input type="hidden" name="phone" id="wa-contact-phone" value="6282229995259">
-                <input type="hidden" name="text" id="wa-contact-text" value="Halo BPRS Syariah Madinah, saya ingin bertanya mengenai produk dan layanan.">
+                <input type="hidden" name="text" id="wa-contact-text" value="Halo BPRS Madinah, saya ingin bertanya mengenai produk dan layanan.">
                 <label for="wa-contact-name">Nama Anda <span aria-hidden="true">*</span></label>
                 <input id="wa-contact-name" type="text" maxlength="100" autocomplete="name" placeholder="Masukkan nama Anda" required autofocus>
                 <label for="wa-contact-topic">Topik <span aria-hidden="true">*</span></label>

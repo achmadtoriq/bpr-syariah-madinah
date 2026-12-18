@@ -51,7 +51,7 @@ if (!function_exists('formatManagementItems')) {
                 <span class="inline-block rounded-full bg-blue-100 border border-blue-200 px-4 py-1.5 text-xs font-bold text-blue-800 uppercase tracking-widest">Tata Kelola BPRS Madinah</span>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Jajaran Manajemen & Pemimpin</h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Profil profesional Pemegang Saham, Dewan Komisaris, Dewan Pengawas Syariah, dan Direksi yang mengawal operasional BPRS Syariah Madinah Lamongan dengan amanah dan Good Corporate Governance.
+                    Profil profesional Pemegang Saham, Dewan Komisaris, Dewan Pengawas Syariah, dan Direksi yang mengawal operasional BPRS Madinah Lamongan dengan amanah dan Good Corporate Governance.
                 </p>
             </div>
         </div>

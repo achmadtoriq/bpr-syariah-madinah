@@ -318,7 +318,7 @@
                 </div>
 
                 <div class="lg:col-span-6 relative">
-                    <img width="259" height="160" loading="lazy" decoding="async" src="/assets/rumah_bprs.jpg" alt="Layanan BPRS Syariah Madinah" class="h-[460px] w-full rounded-3xl object-cover shadow-xl border border-slate-200">
+                    <img width="259" height="160" loading="lazy" decoding="async" src="/assets/rumah_bprs.jpg" alt="Layanan BPRS Madinah" class="h-[460px] w-full rounded-3xl object-cover shadow-xl border border-slate-200">
                 </div>
             </div>
         </div>
@@ -499,7 +499,7 @@
                                 <div class="grid grid-cols-2 gap-4 md:grid-cols-4 p-4 bg-white">
                                     <template x-for="image in group" :key="image.image_url">
                                         <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-[4/3]">
-                                            <img width="800" height="600" loading="lazy" decoding="async" :src="image.image_url" alt="Dokumentasi kegiatan BPRS Syariah Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+                                            <img width="800" height="600" loading="lazy" decoding="async" :src="image.image_url" alt="Dokumentasi kegiatan BPRS Madinah" class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
                                         </div>
                                     </template>
                                 </div>
@@ -561,7 +561,7 @@
 
                 <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-xl border border-slate-200 h-[380px] bg-slate-200">
                     <iframe 
-                        title="Peta Lokasi Kantor BPRS Syariah Madinah Lamongan"
+                        title="Peta Lokasi Kantor BPRS Madinah Lamongan"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.083759962254!2d112.4132893!3d-7.1162359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77f0a82cf61a15%3A0x6b872b7a8a1c97ef!2sJl.%20Lamongrejo%20No.77%2C%20Krajan%2C%20Jetis%2C%20Kec.%20Lamongan%2C%20Kabupaten%20Lamongan%2C%20Jawa%20Timur%2062214!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
                         class="w-full h-full border-0" 
                         allowfullscreen="" 

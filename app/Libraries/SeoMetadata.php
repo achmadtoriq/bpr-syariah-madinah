@@ -57,7 +57,7 @@ final class SeoMetadata
 
         $graph = [[
             '@type' => 'BankOrCreditUnion', '@id' => $organization,
-            'name' => 'PT BPRS Syariah Madinah Lamongan', 'url' => $home,
+            'name' => 'PT BPRS Madinah Lamongan', 'url' => $home,
             'logo' => base_url('assets/madinah.webp'), 'image' => base_url('assets/rumah_bprs.jpg'),
             'telephone' => '+62322314999', 'email' => 'bank.madinah@gmail.com',
             'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Jl. Lamongrejo No.77, Krajan, Jetis', 'addressLocality' => 'Lamongan', 'addressRegion' => 'Jawa Timur', 'postalCode' => '62214', 'addressCountry' => 'ID'],

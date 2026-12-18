@@ -25,7 +25,7 @@ $contents = [ ['Galeri',$galleryTotal,'Foto & dokumentasi','image','upload'], ['
 ?>
     <main class="db-main" id="dashboard-content">
         <section class="db-page-heading"><div><p class="db-eyebrow">RINGKASAN WORKSPACE</p><h1>Dashboard</h1><p>Pantau layanan nasabah dan kelola website dalam satu tempat.</p></div><time datetime="<?= $now->format('Y-m-d') ?>"><?= $icon('calendar') ?><?= esc($dateLabel) ?></time></section>
-        <section class="db-welcome"><div><span class="db-welcome-label"><i></i> BPRS SYARIAH MADINAH</span><h2>Selamat datang kembali, <?= esc($user) ?>.</h2><p>Informasi yang terjaga. Layanan yang lebih baik.<br>Mulai hari Anda dengan melihat hal yang perlu ditindaklanjuti.</p><a href="<?= base_url('admin/pengaduan') ?>">Kelola pengaduan <?= $icon('arrow') ?></a></div><div class="db-welcome-art" aria-hidden="true"><div class="db-art-ring"></div><img src="/assets/icon_madinah.ico" width="64" height="64" alt=""><span>Hadir untuk melayani.</span></div></section>
+        <section class="db-welcome"><div><span class="db-welcome-label"><i></i> BPRS MADINAH</span><h2>Selamat datang kembali, <?= esc($user) ?>.</h2><p>Informasi yang terjaga. Layanan yang lebih baik.<br>Mulai hari Anda dengan melihat hal yang perlu ditindaklanjuti.</p><a href="<?= base_url('admin/pengaduan') ?>">Kelola pengaduan <?= $icon('arrow') ?></a></div><div class="db-welcome-art" aria-hidden="true"><div class="db-art-ring"></div><img src="/assets/icon_madinah.ico" width="64" height="64" alt=""><span>Hadir untuk melayani.</span></div></section>
         <section class="db-metrics" aria-label="Ringkasan layanan">
             <?php foreach ($metrics as [$label, $value, $symbol, $color, $caption]): ?>
             <div class="db-metric"><div class="db-metric-top"><span><?= esc($label) ?></span><span class="db-icon db-icon-<?= $color ?>"><?= $icon($symbol) ?></span></div><strong><?= number_format($value, 0, ',', '.') ?></strong><p><?= esc($caption) ?></p></div>
@@ -55,5 +55,5 @@ $contents = [ ['Galeri',$galleryTotal,'Foto & dokumentasi','image','upload'], ['
             <a class="db-content-card" href="<?= base_url($url) ?>"><div class="db-content-card-top"><span class="db-content-icon"><?= $icon($symbol) ?></span><span class="db-content-arrow"><?= $icon('arrow') ?></span></div><strong><?= $value ?><span><?= esc($label) ?></span></strong><p><?= esc($caption) ?></p></a>
             <?php endforeach; ?>
         </div></section>
-        <footer class="db-footer"><span>© <?= $now->format('Y') ?> BPRS Syariah Madinah Lamongan</span><span>Admin Workspace <i></i> Data saat halaman dimuat · <?= $now->format('H:i') ?> WIB</span></footer>
+        <footer class="db-footer"><span>© <?= $now->format('Y') ?> BPRS Madinah Lamongan</span><span>Admin Workspace <i></i> Data saat halaman dimuat · <?= $now->format('H:i') ?> WIB</span></footer>
     </main>

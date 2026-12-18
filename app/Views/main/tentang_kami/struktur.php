@@ -21,7 +21,7 @@
                     </span>
                     <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Bagan Struktur Organisasi</h1>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Bagan struktur organisasi resmi PT BPRS Syariah Madinah Lamongan secara terstruktur, simetris, dan presisi.
+                        Bagan struktur organisasi resmi PT BPRS Madinah Lamongan secara terstruktur, simetris, dan presisi.
                     </p>
                 </div>
 

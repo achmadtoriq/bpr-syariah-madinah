@@ -18,7 +18,7 @@
                 <span class="inline-block rounded-full bg-blue-100 border border-blue-200 px-4 py-1.5 text-xs font-bold text-blue-800 uppercase tracking-widest">Tentang BPRS Madinah</span>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Profil & Sejarah Perusahaan</h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Mengenal lebih dekat PT BPRS Syariah Madinah Lamongan — Bank Pembiayaan Rakyat Syariah yang berkomitmen membangun perekonomian syariah masyarakat Lamongan dan sekitarnya.
+                    Mengenal lebih dekat PT BPRS Madinah Lamongan — Bank Pembiayaan Rakyat Syariah yang berkomitmen membangun perekonomian syariah masyarakat Lamongan dan sekitarnya.
                 </p>
             </div>
         </div>
@@ -31,7 +31,7 @@
                 <!-- Left Visual Image -->
                 <div class="lg:col-span-5 relative">
                     <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 group">
-                        <img src="/assets/kantor_madinah.jpeg" alt="Kantor BPRS Syariah Madinah Lamongan" class="w-full h-[420px] object-cover transition duration-700 group-hover:scale-105">
+                        <img src="/assets/kantor_madinah.jpeg" alt="Kantor BPRS Madinah Lamongan" class="w-full h-[420px] object-cover transition duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
                         
                         <div class="absolute bottom-6 left-6 right-6 rounded-xl bg-slate-900 p-3 text-white space-y-1">
@@ -56,7 +56,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="space-y-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Sejarah Pendirian</span>
-                        <h2 class="text-3xl font-extrabold text-slate-900">Perjalanan BPRS Syariah Madinah</h2>
+                        <h2 class="text-3xl font-extrabold text-slate-900">Perjalanan BPRS Madinah</h2>
                     </div>
 
                     <div class="space-y-4 text-slate-600 text-sm leading-relaxed text-justify">
@@ -95,7 +95,7 @@
             <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
                 <span class="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-bold text-blue-800 uppercase tracking-wide">Arah & Komitmen</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Visi & Misi Perusahaan</h2>
-                <p class="text-slate-600 text-sm">Pedoman utama seluruh insan BPRS Syariah Madinah dalam memberikan pelayanan terbaik.</p>
+                <p class="text-slate-600 text-sm">Pedoman utama seluruh insan BPRS Madinah dalam memberikan pelayanan terbaik.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -192,7 +192,7 @@
             <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
                 <span class="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-bold text-blue-800 uppercase tracking-wide">Budaya Kerja Perusahaan</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Nilai Utama Budaya Kerja ( I T Q O N )</h2>
-                <p class="text-slate-600 text-sm">5 Budaya Kerja dan 8 Perilaku Utama Insan BPRS Syariah Madinah.</p>
+                <p class="text-slate-600 text-sm">5 Budaya Kerja dan 8 Perilaku Utama Insan BPRS Madinah.</p>
             </div>
 
             <!-- 5 Pillar Cards Grid -->

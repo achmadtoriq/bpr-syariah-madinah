@@ -26,7 +26,7 @@
             author: 'Tim Literasi Perbankan',
             thumbnail: '<?= base_url('assets/produk/tabungan_simpel.png') ?>',
             excerpt: 'Sinergi BPRS Madinah bersama sekolah-sekolah di Kabupaten Lamongan untuk membangun budaya hemat dan menabung sejak dini melalui Tabungan SimPel iB.',
-            content: 'Sebagai komitmen terhadap peningkatan literasi keuangan inklusif, PT BPRS Syariah Madinah Lamongan menyelenggarakan sosialisasi Tabungan Simpanan Pelajar (SimPel iB) di berbagai sekolah dan madrasah mitra di Kabupaten Lamongan.\n\nProgram ini bertujuan memberikan pemahaman mendasar bagi para siswa mengenai pentingnya mengelola uang jajan dan merencanakan masa depan sejak dini. Dengan setoran awal super ringan mulai dari Rp 1.000 dan bebas biaya administrasi bulanan, Tabungan SimPel iB mendapatkan sambutan hangat dari jajaran kepala sekolah, guru, dan para orang tua siswa.'
+            content: 'Sebagai komitmen terhadap peningkatan literasi keuangan inklusif, PT BPRS Madinah Lamongan menyelenggarakan sosialisasi Tabungan Simpanan Pelajar (SimPel iB) di berbagai sekolah dan madrasah mitra di Kabupaten Lamongan.\n\nProgram ini bertujuan memberikan pemahaman mendasar bagi para siswa mengenai pentingnya mengelola uang jajan dan merencanakan masa depan sejak dini. Dengan setoran awal super ringan mulai dari Rp 1.000 dan bebas biaya administrasi bulanan, Tabungan SimPel iB mendapatkan sambutan hangat dari jajaran kepala sekolah, guru, dan para orang tua siswa.'
         },
         {
             id: 3,
@@ -272,7 +272,7 @@
             <!-- Modal Action Footer -->
             <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <span class="text-xs text-slate-500 flex items-center gap-1.5">
-                    <i class="fa-solid fa-building-columns text-blue-600"></i> Publikasi Resmi BPRS Syariah Madinah Lamongan
+                    <i class="fa-solid fa-building-columns text-blue-600"></i> Publikasi Resmi BPRS Madinah Lamongan
                 </span>
                 <div class="flex items-center gap-3 w-full sm:w-auto">
                     <a :href="'<?= base_url('/berita/') ?>' + (modalData.slug || modalData.id)" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-1.5">
