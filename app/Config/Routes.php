@@ -114,7 +114,9 @@ $routes->group('/', ['filter' => 'auth:website'], static function($routes) {
 
     $routes->get('managemen-list', [ManagemenController::class, 'index']);
     $routes->get('managemen-form', [ManagemenController::class, 'create']);
-    $routes->post('managemen/store', [ManagemenController::class, 'store']);
+    $routes->get('managemen/(:num)/foto', [ManagemenController::class, 'editPhoto']);
+    $routes->post('managemen/(:num)/foto', [ManagemenController::class, 'updatePhoto'], ['filter' => 'csrf']);
+    $routes->post('managemen/store', [ManagemenController::class, 'store'], ['filter' => 'csrf']);
     $routes->delete('managemen/delete/(:num)', [ManagemenController::class, 'delete']);
 
     /* Email Inbox */

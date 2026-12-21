@@ -49,6 +49,7 @@ $data = [
                     </td>
                     <td class="whitespace-nowrap px-4 py-3 text-center text-slate-600"><?= date('d-m-Y H:i:s', strtotime($man['created_at'])) ?></td>
                     <td class="px-4 py-3 text-center">
+                        <a href="<?= base_url('managemen/' . (int) $man['id'] . '/foto') ?>" class="admin-button admin-button-secondary" style="margin: 0 6px 6px 0; white-space: nowrap;">Edit Foto</a>
                         <button
                             @click="deleteDocument(<?= (int) $man['id'] ?>)"
                             class="inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-700">

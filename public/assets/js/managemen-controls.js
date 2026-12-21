@@ -1,16 +1,17 @@
-function pemegangSahamForm(security = {}) {
+function pemegangSahamForm(security = {}, record = {}) {
     return {
         csrf: security.hash || '',
         csrfName: security.name || '',
         imageSize: '',
         message: '',
         imageFile: null,
-        imageUrl: '',
+        imageUrl: record.photoUrl || '',
+        saving: false,
         cropper: null,
         form: {
             role: '',
             jabatan: '',
-            nama: '',
+            nama: record.name || '',
             kewarganegaraan: '',
             tempat_lahir: '',
             tanggal_lahir: '',
@@ -31,12 +32,11 @@ function pemegangSahamForm(security = {}) {
             this.message = '';
             this.imageFile = null;
             this.imageSize = '';
+            if (this.cropper) { this.cropper.destroy(); this.cropper = null; }
             if (this.imageUrl.startsWith('blob:')) URL.revokeObjectURL(this.imageUrl);
             this.imageUrl = URL.createObjectURL(file);
 
             this.$nextTick(() => {
-                if (this.cropper) this.cropper.destroy();
-
                 this.cropper = new Cropper(this.$refs.image, {
                     aspectRatio: 3 / 4,
                     viewMode: 1,
@@ -112,7 +112,10 @@ function pemegangSahamForm(security = {}) {
         },
 
         async submitForm() {
+            if (this.saving) return;
+            this.saving = true;
             try {
+                if (record.photoOnly && !this.cropper && !this.imageFile) throw new Error('Pilih foto baru terlebih dahulu.');
                 await this.cropImage();
 
                 let formData = new FormData();
@@ -130,7 +133,7 @@ function pemegangSahamForm(security = {}) {
                     }
                 }
 
-                const res = await fetch('/managemen/store', {
+                const res = await fetch(record.uploadUrl || '/managemen/store', {
                     method: 'POST',
                     body: formData
                 });
@@ -158,11 +161,15 @@ function pemegangSahamForm(security = {}) {
                         pelatihan: ['']
                     };
 
-                    // ⏱ Reload setelah 3 detik
-                    setTimeout(() => history.back(), 1000);
+                    setTimeout(() => {
+                        if (record.returnUrl) window.location.assign(record.returnUrl);
+                        else history.back();
+                    }, 1000);
                 }
             } catch (err) {
                 this.message = err.message || 'Terjadi kesalahan saat menyimpan';
+            } finally {
+                this.saving = false;
             }
         }
     }
