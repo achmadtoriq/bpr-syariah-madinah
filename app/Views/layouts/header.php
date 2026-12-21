@@ -6,7 +6,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
 ?>
 
 <!-- ✅ HEADER / NAVBAR (Corporate Blue Theme) -->
-<header class="w-full fixed top-0 left-0 z-50 transition-all duration-300">
+<header class="public-site-header w-full fixed top-0 left-0 z-50 transition-all duration-300">
     <!-- Top Announcement Bar -->
     <div class="hidden md:block bg-slate-900 text-slate-300 text-xs py-2 border-b border-slate-800">
         <div class="container mx-auto max-w-7xl px-5 md:px-8 flex justify-between items-center">
@@ -24,14 +24,14 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
 
     <!-- Main Navigation Bar -->
     <div class="bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
-        <div class="container mx-auto max-w-7xl px-5 md:px-8 py-3.5 flex items-center justify-between">
+        <div class="public-nav-row container mx-auto max-w-7xl px-5 md:px-8 py-3.5 flex items-center justify-between">
             <!-- Logo -->
-            <a href="<?= base_url() ?>" class="flex items-center gap-3 group">
+            <a href="<?= base_url() ?>" class="public-nav-brand flex items-center gap-3 group">
                 <img width="640" height="157" src="/assets/madinah.webp" alt="Logo BPRS Madinah" class="h-9 md:h-11 w-auto transition group-hover:scale-105">
             </a>
 
             <!-- Desktop Nav -->
-            <nav class="hidden lg:flex items-center space-x-4" x-data="{ open_kami: false, open_produk: false }">
+            <nav class="public-desktop-nav hidden lg:flex items-center space-x-4" x-data="{ open_kami: false, open_produk: false }">
                 <a href="<?= base_url() ?>" class="text-sm font-semibold transition <?= $uri->getPath() === '/' ? 'text-blue-700 font-bold border-b-2 border-blue-600 py-1' : 'text-slate-700 hover:text-blue-600' ?>">Home</a>
 
                 <!-- Dropdown "Tentang Kami" -->
@@ -73,6 +73,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
                 </div>
 
                 <a href="<?= base_url('/galeri') ?>" class="text-sm font-semibold transition <?= $uri->getPath() === '/galeri' ? 'text-blue-700 font-bold border-b-2 border-blue-600 py-1' : 'text-slate-700 hover:text-blue-600' ?>">Galeri</a>
+                <a href="<?= base_url('karir') ?>" class="text-sm font-semibold transition <?= trim($uri->getPath(), '/') === 'karir' ? 'text-blue-700 font-bold border-b-2 border-blue-600 py-1' : 'text-slate-700 hover:text-blue-600' ?>" <?= trim($uri->getPath(), '/') === 'karir' ? 'aria-current="page"' : '' ?>>Karir</a>
                 <?php if (complaint_menu_enabled()): ?>
                 <?= view('layouts/complaint_menu', ['mobile' => false]) ?>
                 <?php endif; ?>
@@ -80,9 +81,9 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
             </nav>
 
             <!-- Quick Action CTA Buttons (Desktop) -->
-            <div class="hidden xl:flex items-center space-x-3">
-                <a href="#simulasi" class="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-600/30 bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100">
-                    <i class="fa-solid fa-calculator text-blue-600"></i> Simulasi
+            <div class="public-nav-actions hidden xl:flex items-center space-x-3">
+                <a href="#simulasi" aria-label="Simulasi bagi hasil dan angsuran" title="Simulasi bagi hasil dan angsuran" class="public-nav-simulation inline-flex items-center justify-center gap-2 rounded-xl border border-blue-600/30 bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100">
+                    <i class="fa-solid fa-calculator text-blue-600" aria-hidden="true"></i> <span class="public-nav-simulation-label">Simulasi</span>
                 </a>
                 <a href="<?= base_url('/hubungi_kami') ?>" class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 active:scale-95">
                     <i class="fa-solid fa-paper-plane"></i> Hubungi Kami
@@ -90,7 +91,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
             </div>
 
             <!-- Mobile Button -->
-            <button class="lg:hidden text-slate-700 hover:text-blue-600 focus:outline-none p-2 rounded-lg" @click="open = !open" aria-label="Menu navigasi" aria-controls="mobile-navigation" :aria-expanded="open">
+            <button class="public-mobile-toggle lg:hidden text-slate-700 hover:text-blue-600 focus:outline-none p-2 rounded-lg" @click="open = !open" aria-label="Menu navigasi" aria-controls="mobile-navigation" :aria-expanded="open">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                     <path x-show="open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" style="display: none;" />
@@ -100,7 +101,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-navigation" x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" class="lg:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden" style="display: none;" x-data="{ openTentangKami: false, openProduk: false }">
+    <div id="mobile-navigation" x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" class="public-mobile-drawer lg:hidden bg-white border-b border-slate-200 shadow-xl overflow-hidden" style="display: none;" x-data="{ openTentangKami: false, openProduk: false }">
         <div class="px-5 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
             <a href="<?= base_url('/') ?>" class="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 rounded-lg">Home</a>
 
@@ -135,6 +136,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
             </div>
 
             <a href="<?= base_url('/galeri') ?>" class="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 rounded-lg">Galeri</a>
+            <a href="<?= base_url('karir') ?>" class="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 rounded-lg" <?= trim($uri->getPath(), '/') === 'karir' ? 'aria-current="page"' : '' ?>>Karir</a>
             <?php if (complaint_menu_enabled()): ?>
                 <?= view('layouts/complaint_menu', ['mobile' => true]) ?>
             <?php endif; ?>

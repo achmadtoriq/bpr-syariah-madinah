@@ -44,6 +44,9 @@
     <link rel="stylesheet" href="/assets/css/home.css?v=<?= is_file(FCPATH . 'assets/css/home.css') ? filemtime(FCPATH . 'assets/css/home.css') : '1' ?>">
     <script src="/assets/js/home-slideshow.js?v=<?= is_file(FCPATH . 'assets/js/home-slideshow.js') ? filemtime(FCPATH . 'assets/js/home-slideshow.js') : '1' ?>" defer></script>
     <?php endif; ?>
+    <?php if (empty($adminWorkspace)): ?>
+    <link rel="stylesheet" href="<?= base_url('assets/css/navigation.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/navigation.css') ?>">
+    <?php endif; ?>
     <?php if (!empty($adminWorkspace)): ?>
     <link rel="stylesheet" href="/assets/css/dashboard.css?v=<?= filemtime(FCPATH . 'assets/css/dashboard.css') ?>">
     <link rel="stylesheet" href="/assets/css/dashboard-modules.css?v=<?= filemtime(FCPATH . 'assets/css/dashboard-modules.css') ?>">
@@ -59,8 +62,11 @@
     <script src="/assets/js/complaint-attachment.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-attachment.js') ?>" defer></script>
     <script src="/assets/js/complaint-form.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-form.js') ?>" defer></script>
     <?php endif; ?>
-    <?php if (str_starts_with($pageView ?? '', 'dashboard/users/')): ?>
+    <?php if (str_starts_with($pageView ?? '', 'dashboard/users/') || str_starts_with($pageView ?? '', 'dashboard/careers/')): ?>
     <script src="/assets/js/user-management.js?v=<?= filemtime(FCPATH . 'assets/js/user-management.js') ?>" defer></script>
+    <?php endif; ?>
+    <?php if (in_array($pageView ?? '', ['main/karir', 'main/career_detail'], true)): ?>
+    <link rel="stylesheet" href="<?= base_url('assets/css/career.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/career.css') ?>">
     <?php endif; ?>
     <?php if (($pageView ?? '') === 'main/wbs/index'): ?>
     <link rel="stylesheet" href="/assets/css/wbs.css?v=<?= filemtime(FCPATH . 'assets/css/wbs.css') ?>">

@@ -15,6 +15,7 @@ $adminSections = [
     'dashboard/upload' => ['upload', 'Galeri'],
     'dashboard/artikel' => ['artikel-list', 'Artikel'],
     'dashboard/Dokumen' => ['docs', 'Dokumen'],
+    'dashboard/careers' => ['admin/karir', 'Karir'],
     'dashboard/managemen' => ['managemen-list', 'Manajemen'],
 ];
 [$activeAdminUrl, $adminSectionLabel] = ['dashboard', 'Dashboard'];
@@ -34,6 +35,7 @@ if (session('can_manage_users')) {
     $nav[] = ['Manajemen User', 'admin/users', 'users'];
     $nav[] = ['Audit Log', 'admin/audit-log', 'clock'];
 }
+if (session('can_manage_users') && in_array(strtolower($user), ['admin', 'superadmin'], true)) $nav[] = ['Karir', 'admin/karir', 'article'];
 $nav[] = ['Ubah Password', 'akun/password', 'shield'];
 ?>
 <a class="db-skip" href="#dashboard-content">Lewati ke konten</a>

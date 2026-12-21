@@ -1,0 +1,8 @@
+<main class="career-page">
+    <section class="career-hero"><div class="career-container"><nav class="career-breadcrumb" aria-label="Breadcrumb"><a href="<?= base_url() ?>">Beranda</a><span>/</span><a href="<?= base_url('karir') ?>">Karir</a><span>/</span><span>Detail lowongan</span></nav><p class="career-eyebrow">LOWONGAN BPRS MADINAH</p><h1><?= esc($vacancy['title']) ?></h1><p class="career-intro"><?= esc($vacancy['location']) ?> · <?= esc($vacancy['employment_type']) ?></p><span class="career-tag"><?= $vacancy['deadline'] ? 'Batas lamaran: ' . esc(date('d-m-Y', strtotime($vacancy['deadline']))) . ' (WIB)' : 'Batas lamaran tidak ditentukan' ?></span></div></section>
+    <div class="career-container career-content career-detail-content">
+        <?php foreach (['description' => 'Deskripsi pekerjaan', 'requirements' => 'Persyaratan', 'application_instructions' => 'Cara melamar'] as $field => $label): ?><section class="career-detail-card"><h2><?= esc($label) ?></h2><div class="career-description"><?= esc($vacancy[$field]) ?></div></section><?php endforeach; ?>
+        <?php if ($vacancy['application_email']): ?><section class="career-detail-card"><h2>Kirim lamaran</h2><p>Tujuan pengiriman: <strong><?= esc($vacancy['application_email']) ?></strong></p><a class="career-button" href="mailto:<?= esc($vacancy['application_email'], 'attr') ?>?subject=<?= rawurlencode('Lamaran - ' . $vacancy['title']) ?>">Melamar melalui email <span aria-hidden="true">↗</span></a><p class="career-application-note">Tombol membuka aplikasi email Anda. Ikuti tata cara dan kelengkapan dokumen yang tercantum di atas.</p></section><?php endif; ?>
+        <a href="<?= base_url('karir') ?>" class="career-back">← Kembali ke daftar lowongan</a>
+    </div>
+</main>

@@ -41,6 +41,7 @@
                     <li><a href="<?= base_url('/profil') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Profil Perusahaan</a></li>
                     <li><a href="<?= base_url('/managemen') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Manajemen</a></li>
                     <li><a href="<?= base_url('/struktur_organisasi') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Struktur Organisasi</a></li>
+                    <li><a href="<?= base_url('karir') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500" aria-hidden="true"></i> Karir</a></li>
                     <li><a href="<?= base_url('/awards') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Penghargaan</a></li>
                     <li><a href="<?= base_url('/keuangan') ?>" class="hover:text-blue-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[10px] text-blue-500"></i> Laporan Keuangan</a></li>
                 </ul>

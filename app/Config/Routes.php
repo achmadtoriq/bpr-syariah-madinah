@@ -45,6 +45,7 @@ $routes->get('/api/galeri_all', [GaleriController::class, 'getImages']);
 $routes->get('/berita', [BeritaController::class, 'index']);
 $routes->get('/berita/(:segment)', [BeritaController::class, 'detail']);
 $routes->get('/karir', [KarirController::class, 'index']);
+$routes->get('karir/(:num)', [KarirController::class, 'detail']);
 $routes->get('/hubungi_kami', [ContactUsController::class, 'index']);
 $routes->get('pengaduan', [ComplaintsController::class, 'index'], ['filter' => 'csrf']);
 $routes->post('pengaduan', [ComplaintsController::class, 'store'], ['filter' => 'complaintcsrf']);
@@ -55,6 +56,14 @@ $routes->get('whistleblowing-system', [\App\Controllers\WbsController::class, 'i
 $routes->post('whistleblowing-system', [\App\Controllers\WbsController::class, 'store'], ['filter' => 'wbscsrf']);
 $routes->get('whistleblowing-system/csrf', [\App\Controllers\WbsController::class, 'csrf'], ['filter' => 'csrf']);
 $routes->get('whistleblowing-system/lacak/(:segment)', [\App\Controllers\WbsController::class, 'track']);
+$routes->group('admin/karir', ['filter' => 'auth:career-admin'], static function ($routes) {
+    $routes->get('/', [\App\Controllers\AdminCareersController::class, 'index']);
+    $routes->get('tambah', [\App\Controllers\AdminCareersController::class, 'create']);
+    $routes->get('(:num)/edit', [\App\Controllers\AdminCareersController::class, 'edit']);
+    $routes->post('/', [\App\Controllers\AdminCareersController::class, 'store'], ['filter' => 'csrf']);
+    $routes->post('(:num)', [\App\Controllers\AdminCareersController::class, 'update'], ['filter' => 'csrf']);
+});
+
 $routes->get('admin/audit-log', [\App\Controllers\AdminAuditLogController::class, 'index'], ['filter' => 'auth:user-admin']);
 $routes->group('admin/users', ['filter' => 'auth:user-admin'], static function ($routes) {
     $routes->get('/', [\App\Controllers\AdminUsersController::class, 'index']);

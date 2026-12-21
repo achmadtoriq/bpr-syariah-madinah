@@ -177,3 +177,30 @@ body:has(.admin-save-loading[open]){overflow:hidden}
 @media(max-width:640px){.um-management .admin-form input:not([type=checkbox]):not([type=hidden]),.um-management .admin-filter-field input{font-size:16px}}
 
 .db-password-reminder{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 32px 0;padding:16px 20px;border:1px solid #ecd6a9;border-radius:12px;background:#fffbef;color:#785a24;font-size:12px;line-height:1.7}.db-password-reminder strong,.db-password-reminder span{display:block}.db-password-reminder span{font-size:11px;color:#8a744d}.db-password-reminder a{flex-shrink:0;font-weight:700;text-decoration:underline}.um-password-generator{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.um-password-generator small{margin:0}.um-password-generator button{cursor:pointer}@media(max-width:640px){.db-password-reminder{margin:16px 18px 0;align-items:flex-start;flex-direction:column;gap:10px}}
+
+.career-admin-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}.career-admin-fields label{display:block}.career-admin-fields input{width:100%}@media(max-width:640px){.career-admin-fields{grid-template-columns:1fr}}
+
+/* Compact career editor: content on the left, publishing controls on the right. */
+.admin-form.career-editor{display:grid;grid-template-columns:minmax(0,1fr)280px;gap:22px;align-items:start;max-width:1240px}
+.career-editor-main{display:grid;gap:20px;min-width:0}
+.career-editor-heading{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #e8eef6}
+.career-editor-heading>span{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:1px solid #dce7f8;background:#f0f5fe;border-radius:10px;color:#3e73bf;font-size:11px;font-weight:800}
+.career-editor-heading h2{font-size:14px;font-weight:800;color:#315477;margin:0;line-height:1.5}
+.career-editor-heading p{font-size:10px;line-height:1.7;color:#899db3;margin:4px 0 0}
+.career-editor-fields{display:grid;gap:17px}
+.career-editor .career-admin-fields{gap:17px}
+.career-editor label{font-size:11px;font-weight:650}
+.career-editor label em{float:right;font-style:normal;font-weight:400;font-size:10px;color:#96a7ba}
+.career-editor textarea{min-height:0;resize:vertical;font-size:12px;line-height:1.75}
+.career-editor-sidebar{position:sticky;top:96px;min-width:0}
+.career-editor-sidebar .admin-surface-body{padding:22px}
+.career-editor-sidebar .career-editor-heading{padding:20px 22px}
+.career-editor-sidebar small{font-size:10px}
+.career-editor-actions{display:grid;gap:9px;padding-top:6px}
+.career-editor-actions .admin-button{width:100%;justify-content:center}
+.career-editor-footnote{font-size:10px;text-align:center;color:#95a6b9;margin:0}
+@media(max-width:1100px){.admin-form.career-editor{grid-template-columns:minmax(0,1fr)250px;gap:18px}.career-editor-copy{grid-template-columns:1fr}}
+@media(max-width:900px){.admin-form.career-editor{grid-template-columns:1fr}.career-editor-sidebar{position:static}.career-editor-copy{grid-template-columns:1fr 1fr}.career-editor-sidebar .career-editor-fields{grid-template-columns:1fr 1fr}.career-editor-sidebar .career-editor-actions,.career-editor-sidebar .career-editor-footnote{grid-column:1/-1}}
+@media(max-width:640px){.career-editor-heading{padding:18px}.career-editor .admin-surface-body{padding:18px}.career-editor .career-admin-fields,.career-editor-sidebar .career-editor-fields{grid-template-columns:1fr}.career-editor-sidebar .career-editor-heading{padding:18px}.career-editor textarea{font-size:16px}}
+
+.career-editor-extra{border-top:1px solid #e6edf5;padding-top:16px;grid-column:1/-1}.career-editor-extra summary{cursor:pointer;font-size:11px;font-weight:700;color:#537aa8;line-height:1.7}.career-editor-extra summary>span{display:block;font-size:10px;font-weight:400;color:#9aabbe;padding-left:14px}.career-editor-extra-content{display:grid;gap:16px;padding-top:16px}

@@ -1,0 +1,21 @@
+/* Give the public navigation its own spacing, independent of Tailwind breakpoints. */
+.public-site-header .public-nav-row{max-width:1440px;gap:28px}
+.public-site-header .public-nav-brand{flex-shrink:0}
+.public-site-header .public-desktop-nav{display:none;flex:1;justify-content:center;gap:24px;white-space:nowrap}
+.public-site-header .public-desktop-nav>:not([hidden])~:not([hidden]){margin-left:0;margin-right:0}
+.public-site-header .public-desktop-nav>a,.public-site-header .public-desktop-nav>div>button,.public-site-header .public-desktop-nav>details>summary{padding-top:10px;padding-bottom:10px}
+.public-site-header .public-nav-actions{display:none;flex-shrink:0;white-space:nowrap}
+.public-site-header .public-nav-simulation{display:inline-flex}
+.public-site-header .public-nav-simulation-label{display:none}
+.public-site-header .public-mobile-toggle{display:block;margin-left:auto;flex-shrink:0}
+.public-site-header .public-mobile-drawer{display:block}
+@media(min-width:1200px){
+ .public-site-header .public-desktop-nav{display:flex}
+ .public-site-header .public-nav-actions{display:flex}
+ .public-site-header .public-mobile-toggle,.public-site-header .public-mobile-drawer{display:none!important}
+}
+@media(min-width:1440px){
+ .public-site-header .public-desktop-nav{gap:28px}
+ .public-site-header .public-nav-row{gap:36px}
+ .public-site-header .public-nav-simulation-label{display:inline}
+}

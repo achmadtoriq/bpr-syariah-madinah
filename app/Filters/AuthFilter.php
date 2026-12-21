@@ -30,6 +30,10 @@ class AuthFilter implements FilterInterface
                 return $response->setStatusCode(403)->setBody('Anda tidak memiliki akses ke modul ini.');
             }
         }
+        if (in_array('career-admin', $arguments ?? [], true)
+            && (empty($user['can_manage_users']) || !in_array(strtolower($user['username']), ['admin', 'superadmin'], true))) {
+            return $response->setStatusCode(403)->setBody('Pengelolaan Karir hanya untuk admin dan superadmin.');
+        }
         if (in_array('user-admin', $arguments ?? [], true) && empty($user['can_manage_users'])) {
             return $response->setStatusCode(403)->setBody('Akses Manajemen User hanya untuk admin utama.');
         }
