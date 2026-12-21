@@ -90,30 +90,26 @@ if (!function_exists('formatManagementItems')) {
                                 $listPengalaman = formatManagementItems($p['pengalaman_kerja'] ?? '');
                                 $listPelatihan = formatManagementItems($p['pelatihan'] ?? '');
 
-                                $photoPath = !empty($p['photo']) ? trim($p['photo']) : '';
-                                $photoUrl = !empty($photoPath) ? (str_starts_with($photoPath, 'http') ? $photoPath : '/' . ltrim($photoPath, '/')) : '';
+                                $photoUrl = \App\Libraries\ManagementPhoto::url($p['photo'] ?? null);
                             ?>
                             <div x-data="{ openEdu: false, openExp: false, openCert: false }" class="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-6 md:p-8 shadow-sm hover:shadow-xl hover:bg-white hover:border-blue-300 transition duration-300 flex flex-col <?= $posisi === 'Pemegang Saham' ? '' : 'md:flex-row' ?> gap-6 items-start">
                                 <!-- Photo Avatar Column (Rounded-2xl Squircle) -->
                                 <div class="shrink-0 space-y-3 text-center w-full md:w-auto">
                                     <div class="relative mx-auto w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden shadow-md border-2 border-blue-100 bg-white group">
-                                        <?php if (!empty($photoUrl)): ?>
-                                            <img 
-                                                src="<?= esc($photoUrl) ?>" 
-                                                alt="<?= esc($p['nama']) ?>" 
-                                                class="w-full h-full object-cover object-top transition duration-300 group-hover:scale-105" 
-                                                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                                        <?php if ($photoUrl !== ''): ?>
+                                            <img
+                                                src="<?= esc($photoUrl, 'attr') ?>"
+                                                alt="Foto <?= esc($p['nama'], 'attr') ?>"
+                                                width="144" height="144" loading="lazy"
+                                                class="w-full h-full object-cover object-top transition duration-300 group-hover:scale-105"
+                                                onerror="this.hidden = true; this.style.display = 'none'; this.nextElementSibling.style.display = 'flex';"
                                             />
-                                            <div class="hidden w-full h-full flex-col items-center justify-center bg-blue-50 text-blue-700 p-2 text-center">
-                                                <i class="fa-solid fa-user-tie text-4xl mb-1 text-blue-600"></i>
-                                                <span class="text-[11px] font-bold text-blue-900 leading-tight"><?= esc($p['nama']) ?></span>
-                                            </div>
-                                        <?php else: ?>
-                                            <div class="w-full h-full flex flex-col items-center justify-center bg-blue-50 text-blue-700 p-2 text-center">
-                                                <i class="fa-solid fa-user-tie text-4xl mb-1 text-blue-600"></i>
-                                                <span class="text-[11px] font-bold text-blue-900 leading-tight"><?= esc($p['nama']) ?></span>
-                                            </div>
                                         <?php endif; ?>
+                                        <div role="img" aria-label="Foto <?= esc($p['nama'], 'attr') ?> belum tersedia"
+                                             style="display: <?= $photoUrl !== '' ? 'none' : 'flex' ?>; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(145deg, #eff6ff, #e2ecfa); color: #52729b; padding: 12px; text-align: center;">
+                                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#d4e3f7"/><circle cx="24" cy="18" r="8" fill="#7898c2"/><path d="M10 40c0-9 6-14 14-14s14 5 14 14" fill="#7898c2"/></svg>
+                                            <span style="font-size: 10px; line-height: 1.4; font-weight: 600;">Foto belum tersedia</span>
+                                        </div>
                                     </div>
                                     <span class="inline-block rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold text-blue-800 shadow-xs">
                                         <?= esc($posisi) ?>

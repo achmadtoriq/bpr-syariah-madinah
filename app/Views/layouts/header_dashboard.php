@@ -1,4 +1,5 @@
 <?php
+helper('wbs');
 $icon = require APPPATH . 'Views/layouts/dashboard_icons.php';
 $user = (string) (session()->get('user') ?? 'Admin');
 $initial = mb_strtoupper(mb_substr($user, 0, 1));
@@ -6,6 +7,10 @@ $newComplaints = (int) ($newComplaints ?? 0);
 $adminSections = [
     'dashboard/home' => ['dashboard', 'Dashboard'],
     'dashboard/complaints' => ['admin/pengaduan', 'Pengaduan'],
+    'dashboard/users/change_password' => ['akun/password', 'Ubah Password'],
+    'dashboard/users/audit' => ['admin/audit-log', 'Audit Log'],
+    'dashboard/users' => ['admin/users', 'Manajemen User'],
+    'dashboard/wbs' => ['admin/wbs', 'Whistleblowing System'],
     'dashboard/inbox' => ['inbox', 'Email masuk'],
     'dashboard/upload' => ['upload', 'Galeri'],
     'dashboard/artikel' => ['artikel-list', 'Artikel'],
@@ -19,7 +24,17 @@ foreach ($adminSections as $prefix => $section) {
         break;
     }
 }
-$nav = [ ['Dashboard','dashboard','grid'], ['Pengaduan','admin/pengaduan','chat'], ['Email masuk','inbox','mail'], ['Galeri','upload','image'], ['Artikel','artikel-list','article'], ['Dokumen','docs','file'], ['Manajemen','managemen-list','users'] ];
+$nav = [['Dashboard','dashboard','grid']];
+if (session('can_manage_complaints')) $nav[] = ['Pengaduan Nasabah','admin/pengaduan','chat'];
+if (session('can_manage_wbs')) $nav[] = ['Whistleblowing System','admin/wbs','shield'];
+if (session('can_manage_website')) {
+    $nav = array_merge($nav, [['Email masuk','inbox','mail'], ['Galeri','upload','image'], ['Artikel','artikel-list','article'], ['Dokumen','docs','file'], ['Manajemen','managemen-list','users']]);
+}
+if (session('can_manage_users')) {
+    $nav[] = ['Manajemen User', 'admin/users', 'users'];
+    $nav[] = ['Audit Log', 'admin/audit-log', 'clock'];
+}
+$nav[] = ['Ubah Password', 'akun/password', 'shield'];
 ?>
 <a class="db-skip" href="#dashboard-content">Lewati ke konten</a>
 <aside class="db-sidebar" aria-label="Navigasi admin">
@@ -35,4 +50,8 @@ $nav = [ ['Dashboard','dashboard','grid'], ['Pengaduan','admin/pengaduan','chat'
     </div>
 </aside>
 <div class="db-workspace">
-    <header class="db-topbar"><div class="db-breadcrumb">Workspace <span>/</span> <strong><?= esc($adminSectionLabel) ?></strong></div><div class="db-profile"><span class="db-avatar"><?= esc($initial) ?></span><div><strong><?= esc($user) ?></strong><span>Administrator</span></div><a class="db-account-logout" href="<?= base_url('logout') ?>" aria-label="Keluar dari akun" title="Keluar dari akun"><?= $icon('logout') ?></a></div></header>
+    <header class="db-topbar"><div class="db-breadcrumb">Workspace <span>/</span> <strong><?= esc($adminSectionLabel) ?></strong></div><div class="db-profile"><span class="db-avatar"><?= esc($initial) ?></span><div><strong><?= esc($user) ?></strong><span><?= session('can_manage_users') ? 'Admin utama' : (session('can_manage_website') ? 'Administrator' : 'Petugas pengaduan') ?></span></div><a class="db-account-logout" href="<?= base_url('logout') ?>" aria-label="Keluar dari akun" title="Keluar dari akun"><?= $icon('logout') ?></a></div></header>
+
+<?php if (session('password_change_recommended') && ($pageView ?? '') !== 'dashboard/users/change_password'): ?>
+<div class="db-password-reminder" role="status"><div><strong>Disarankan mengganti password sementara.</strong><span>Buat password pribadi agar akses akun hanya diketahui oleh Anda.</span></div><a href="<?= base_url('akun/password') ?>">Ubah password →</a></div>
+<?php endif; ?>

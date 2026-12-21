@@ -49,21 +49,29 @@ class ManagemenController extends BaseController
 
             // --- Upload Image ---
             $file = $this->request->getFile('image');
-            if ($file && $file->isValid()) {
+            if ($file && $file->getError() !== UPLOAD_ERR_NO_FILE) {
+                if (!$file->isValid() || !$this->validateData([], [
+                    'image' => 'uploaded[image]|max_size[image,1024]|is_image[image]|mime_in[image,image/jpeg,image/png,image/webp]|max_dims[image,1600,1600]',
+                ])) {
+                    return $this->response->setJSON([
+                        'status' => 'error',
+                        'message' => 'Foto tidak valid. Gunakan JPG, PNG, atau WEBP maksimal 1 MB setelah kompresi dan dimensi maksimal 1600 × 1600 piksel.',
+                        'csrf' => csrf_hash(),
+                    ]);
+                }
                 // Buat folder penyimpanan (misal: writable/uploads/pemegang-saham)
                 $uploadPath = ROOTPATH . 'public/assets/uploads/managemen';
                 if (!is_dir($uploadPath)) {
                     mkdir($uploadPath, 0777, true);
                 }
 
-                // Bersihkan nama file dari karakter . , diganti _
-                $safeNama = preg_replace('/[.,]/', '_', strtolower($data['nama']));
-                $newName = $safeNama . '.' . $file->getExtension();
-
-                // Pakai nama file asli atau generate baru
-                $file->move($uploadPath, str_replace(' ', '_',  $newName));
-
-                $data['photo'] = 'assets/uploads/managemen/' . $newName;
+                // Store the actual moved filename, including any collision suffix.
+                $safeNama = preg_replace('/[^a-z0-9_-]+/', '_', strtolower($data['nama']));
+                $safeNama = trim($safeNama, '_') ?: 'profil';
+                $extension = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$file->getMimeType()];
+                $newName = $safeNama . '.' . $extension;
+                $file->move($uploadPath, $newName);
+                $data['photo'] = 'assets/uploads/managemen/' . $file->getName();
             }
 
             // --- Simpan ke DB ---

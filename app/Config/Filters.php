@@ -28,6 +28,8 @@ class Filters extends BaseFilters
      */
     public array $aliases = [
         'csrf'          => CSRF::class,
+        'wbsaccess' => \App\Filters\WbsAccess::class,
+        'wbscsrf' => \App\Filters\WbsCsrf::class,
         'complaintcsrf' => \App\Filters\ComplaintCsrf::class,
         'toolbar'       => DebugToolbar::class,
         'honeypot'      => Honeypot::class,

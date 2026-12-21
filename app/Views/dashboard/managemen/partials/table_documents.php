@@ -37,7 +37,15 @@ $data = [
                         <?= esc($man['kewarganegaraan']) . ', ' . esc($man['tempat_lahir']) . ' ' . date('d F Y', strtotime($man['tanggal_lahir'])) ?>
                     </td>
                     <td class="px-4 py-3 text-center">
-                        <span class="admin-icon"><?= dashboard_icon($man['nama'] ? 'check' : 'close') ?></span>
+                        <?php $photoUrl = \App\Libraries\ManagementPhoto::url($man['photo'] ?? null); ?>
+                        <?php if ($photoUrl !== ''): ?>
+                            <a href="<?= esc($photoUrl, 'attr') ?>" target="_blank" rel="noopener" aria-label="Lihat foto <?= esc($man['nama'], 'attr') ?>" style="display: inline-block;">
+                                <img src="<?= esc($photoUrl, 'attr') ?>" alt="Foto <?= esc($man['nama'], 'attr') ?>" width="48" height="48" loading="lazy" style="width: 48px; height: 48px; object-fit: cover; object-position: top; border-radius: 8px;" onerror="this.style.display='none';this.parentElement.nextElementSibling.hidden=false;">
+                            </a>
+                            <span hidden>Foto tidak dapat dimuat</span>
+                        <?php else: ?>
+                            <span class="text-xs text-slate-500">Foto belum tersedia</span>
+                        <?php endif; ?>
                     </td>
                     <td class="whitespace-nowrap px-4 py-3 text-center text-slate-600"><?= date('d-m-Y H:i:s', strtotime($man['created_at'])) ?></td>
                     <td class="px-4 py-3 text-center">

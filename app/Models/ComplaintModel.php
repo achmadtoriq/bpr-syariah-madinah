@@ -12,5 +12,5 @@ class ComplaintModel extends Model
     protected $table = 'complaints';
     protected $returnType = 'array';
     protected $useTimestamps = true;
-    protected $allowedFields = ['ticket', 'token_hash', 'name', 'email', 'phone', 'category', 'subject', 'message', 'status', 'attachment', 'attachment_name', 'email_sent', 'source'];
+    protected $allowedFields = ['ticket', 'token_hash', 'name', 'mother_name', 'email', 'phone', 'category', 'subject', 'message', 'status', 'attachment', 'attachment_name', 'email_sent', 'source'];
 }

@@ -1,5 +1,5 @@
 <?php helper('dashboard'); ?>
-<main x-data="pemegangSahamForm()" class="min-h-screen bg-slate-50 px-4 pb-12 pt-28 md:px-8 lg:pt-24">
+<main x-data="pemegangSahamForm(<?= esc(json_encode(['name' => csrf_token(), 'hash' => csrf_hash()]), 'attr') ?>)" class="min-h-screen bg-slate-50 px-4 pb-12 pt-28 md:px-8 lg:pt-24">
     <div class="mx-auto max-w-7xl">
         <div class="admin-page-heading flex flex-col justify-between gap-4 md:flex-row md:items-end" data-aos="fade-up">
             <div>
@@ -37,4 +37,4 @@
     </div>
 </main>
 
-<script src="<?= base_url('assets/js/managemen-controls.js') ?>"></script>
+<script src="<?= base_url('assets/js/managemen-controls.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/managemen-controls.js') ?>"></script>

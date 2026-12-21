@@ -21,17 +21,19 @@ $metrics = [
     ['Selesai & ditutup',$closedComplaints,'check','green','Pengaduan yang telah diakhiri'],
     ['Email belum dibaca',(int) $unreadEmails,'mail','purple','Di kotak masuk website'],
 ];
+if (!session('can_manage_complaints')) $metrics = array_slice($metrics, 3);
 $contents = [ ['Galeri',$galleryTotal,'Foto & dokumentasi','image','upload'], ['Artikel',$articleTotal,'Seluruh status publikasi','article','artikel-list'], ['Dokumen',$documentTotal,'Laporan & dokumen resmi','file','docs'], ['Manajemen',$managementTotal,'Data pengurus & pemegang saham','users','managemen-list'] ];
 ?>
     <main class="db-main" id="dashboard-content">
         <section class="db-page-heading"><div><p class="db-eyebrow">RINGKASAN WORKSPACE</p><h1>Dashboard</h1><p>Pantau layanan nasabah dan kelola website dalam satu tempat.</p></div><time datetime="<?= $now->format('Y-m-d') ?>"><?= $icon('calendar') ?><?= esc($dateLabel) ?></time></section>
-        <section class="db-welcome"><div><span class="db-welcome-label"><i></i> BPRS MADINAH</span><h2>Selamat datang kembali, <?= esc($user) ?>.</h2><p>Informasi yang terjaga. Layanan yang lebih baik.<br>Mulai hari Anda dengan melihat hal yang perlu ditindaklanjuti.</p><a href="<?= base_url('admin/pengaduan') ?>">Kelola pengaduan <?= $icon('arrow') ?></a></div><div class="db-welcome-art" aria-hidden="true"><div class="db-art-ring"></div><img src="/assets/icon_madinah.ico" width="64" height="64" alt=""><span>Hadir untuk melayani.</span></div></section>
+        <section class="db-welcome"><div><span class="db-welcome-label"><i></i> BPRS MADINAH</span><h2>Selamat datang kembali, <?= esc($user) ?>.</h2><p>Informasi yang terjaga. Layanan yang lebih baik.<br>Mulai hari Anda dengan melihat hal yang perlu ditindaklanjuti.</p><?php if (session('can_manage_complaints')): ?><a href="<?= base_url('admin/pengaduan') ?>">Kelola pengaduan <?= $icon('arrow') ?></a><?php endif; ?></div><div class="db-welcome-art" aria-hidden="true"><div class="db-art-ring"></div><img src="/assets/icon_madinah.ico" width="64" height="64" alt=""><span>Hadir untuk melayani.</span></div></section>
         <section class="db-metrics" aria-label="Ringkasan layanan">
             <?php foreach ($metrics as [$label, $value, $symbol, $color, $caption]): ?>
             <div class="db-metric"><div class="db-metric-top"><span><?= esc($label) ?></span><span class="db-icon db-icon-<?= $color ?>"><?= $icon($symbol) ?></span></div><strong><?= number_format($value, 0, ',', '.') ?></strong><p><?= esc($caption) ?></p></div>
             <?php endforeach; ?>
         </section>
         <div class="db-columns">
+            <?php if (session('can_manage_complaints')): ?>
             <section class="db-panel db-complaints"><div class="db-panel-heading"><div><h2>Pengaduan terbaru</h2><p>Lima pengaduan terakhir yang diterima.</p></div><a class="db-text-link" href="<?= base_url('admin/pengaduan') ?>">Lihat semua <?= $icon('arrow') ?></a></div>
                 <?php if (empty($recentComplaints)): ?>
                 <div class="db-empty"><span><?= $icon('chat') ?></span><h3>Belum ada pengaduan masuk</h3><p>Pengaduan nasabah akan tampil di sini setelah<br>formulir pada website dikirim.</p><a href="<?= base_url('pengaduan') ?>" class="db-outline-link">Lihat halaman pengaduan <?= $icon('external') ?></a></div>
@@ -44,9 +46,10 @@ $contents = [ ['Galeri',$galleryTotal,'Foto & dokumentasi','image','upload'], ['
                 <?php endif; ?>
                 <div class="db-panel-footer"><?= $icon('shield') ?><span>Informasi pengaduan hanya untuk petugas yang berwenang.</span></div>
             </section>
+            <?php endif; ?>
             <section class="db-panel db-tasks"><div class="db-panel-heading"><div><h2>Perlu perhatian</h2><p>Prioritas untuk Anda hari ini.</p></div><span class="db-heading-dot"></span></div>
-                <a class="db-task" href="<?= base_url('admin/pengaduan?status=' . rawurlencode('Diterima')) ?>"><span class="db-icon db-icon-blue"><?= $icon('chat') ?></span><div><strong>Pengaduan baru</strong><p>Menunggu pemeriksaan awal</p></div><b><?= $newComplaints ?></b><?= $icon('arrow') ?></a>
-                <a class="db-task" href="<?= base_url('inbox') ?>"><span class="db-icon db-icon-purple"><?= $icon('mail') ?></span><div><strong>Email belum dibaca</strong><p>Periksa pesan yang masuk</p></div><b><?= (int) $unreadEmails ?></b><?= $icon('arrow') ?></a>
+                <?php if (session('can_manage_complaints')): ?><a class="db-task" href="<?= base_url('admin/pengaduan?status=' . rawurlencode('Diterima')) ?>"><span class="db-icon db-icon-blue"><?= $icon('chat') ?></span><div><strong>Pengaduan baru</strong><p>Menunggu pemeriksaan awal</p></div><b><?= $newComplaints ?></b><?= $icon('arrow') ?></a>
+                <?php endif; ?><a class="db-task" href="<?= base_url('inbox') ?>"><span class="db-icon db-icon-purple"><?= $icon('mail') ?></span><div><strong>Email belum dibaca</strong><p>Periksa pesan yang masuk</p></div><b><?= (int) $unreadEmails ?></b><?= $icon('arrow') ?></a>
                 <div class="db-note"><span>CATATAN LAYANAN</span><p>Perbarui status dan tanggapan agar nasabah dapat mengikuti proses penanganan.</p></div>
             </section>
         </div>

@@ -29,6 +29,7 @@ class ComplaintsController extends BaseController
         $file = $this->request->getFile('attachment');
         $rules = [
             'name' => 'required|max_length[120]',
+            'mother_name' => 'permit_empty|max_length[120]',
             'email' => 'required|valid_email|max_length[254]',
             'phone' => 'required|regex_match[/^[0-9+() .-]{8,25}$/]',
             'category' => 'required|in_list[' . implode(',', ComplaintModel::CATEGORIES) . ']',
@@ -80,6 +81,7 @@ class ComplaintsController extends BaseController
             foreach (['name', 'email', 'phone', 'category', 'subject', 'message'] as $field) {
                 $data[$field] = trim((string) $this->request->getPost($field));
             }
+            $data['mother_name'] = trim((string) $this->request->getPost('mother_name')) ?: null;
             $data['ticket'] = 'MDN-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(5)));
             $data['token_hash'] = hash('sha256', $token);
             $data['status'] = 'Diterima';

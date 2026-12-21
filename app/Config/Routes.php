@@ -51,7 +51,30 @@ $routes->post('pengaduan', [ComplaintsController::class, 'store'], ['filter' => 
 $routes->post('pengaduan/tautan', [ComplaintsController::class, 'resendLink'], ['filter' => 'complaintcsrf:recovery']);
 $routes->get('pengaduan/csrf', [ComplaintsController::class, 'csrf'], ['filter' => 'csrf']);
 $routes->get('pengaduan/lacak/(:segment)', [ComplaintsController::class, 'track']);
-$routes->group('admin/pengaduan', ['filter' => 'auth'], static function ($routes) {
+$routes->get('whistleblowing-system', [\App\Controllers\WbsController::class, 'index'], ['filter' => 'csrf']);
+$routes->post('whistleblowing-system', [\App\Controllers\WbsController::class, 'store'], ['filter' => 'wbscsrf']);
+$routes->get('whistleblowing-system/csrf', [\App\Controllers\WbsController::class, 'csrf'], ['filter' => 'csrf']);
+$routes->get('whistleblowing-system/lacak/(:segment)', [\App\Controllers\WbsController::class, 'track']);
+$routes->get('admin/audit-log', [\App\Controllers\AdminAuditLogController::class, 'index'], ['filter' => 'auth:user-admin']);
+$routes->group('admin/users', ['filter' => 'auth:user-admin'], static function ($routes) {
+    $routes->get('/', [\App\Controllers\AdminUsersController::class, 'index']);
+    $routes->get('riwayat-login', [\App\Controllers\AdminUsersController::class, 'history']);
+    $routes->get('(:num)', [\App\Controllers\AdminUsersController::class, 'detail']);
+    $routes->post('/', [\App\Controllers\AdminUsersController::class, 'create'], ['filter' => 'csrf']);
+    $routes->post('(:num)/status', [\App\Controllers\AdminUsersController::class, 'status'], ['filter' => 'csrf']);
+    $routes->post('(:num)/akses', [\App\Controllers\AdminUsersController::class, 'permissions'], ['filter' => 'csrf']);
+    $routes->post('(:num)/hapus', [\App\Controllers\AdminUsersController::class, 'delete'], ['filter' => 'csrf']);
+    $routes->post('(:num)/password', [\App\Controllers\AdminUsersController::class, 'resetPassword'], ['filter' => 'csrf']);
+});
+
+$routes->group('admin/wbs', ['filter' => 'wbsaccess'], static function ($routes) {
+    $routes->get('/', [\App\Controllers\AdminWbsController::class, 'index']);
+    $routes->get('(:num)', [\App\Controllers\AdminWbsController::class, 'detail']);
+    $routes->get('(:num)/lampiran', [\App\Controllers\AdminWbsController::class, 'attachment']);
+    $routes->post('(:num)', [\App\Controllers\AdminWbsController::class, 'update'], ['filter' => 'csrf']);
+});
+
+$routes->group('admin/pengaduan', ['filter' => 'auth:complaints'], static function ($routes) {
     $routes->get('/', [AdminComplaintsController::class, 'index']);
     $routes->get('(:num)', [AdminComplaintsController::class, 'detail']);
     $routes->get('(:num)/lampiran-email/(:num)', [AdminComplaintsController::class, 'emailAttachment']);
@@ -63,12 +86,15 @@ $routes->group('admin/pengaduan', ['filter' => 'auth'], static function ($routes
 
 /** Login Route */
 $routes->get('/login', [AuthController::class, 'login'], ['filter' => 'guest']);
-$routes->post('/login', [AuthController::class, 'attemptLogin'], ['filter' => 'guest']);
+$routes->post('/login', [AuthController::class, 'attemptLogin'], ['filter' => ['guest', 'csrf']]);
 $routes->get('/logout', [AuthController::class, 'logout']);
 
+$routes->get('akun/password', [\App\Controllers\AccountPasswordController::class, 'index'], ['filter' => 'auth']);
+$routes->post('akun/password', [\App\Controllers\AccountPasswordController::class, 'update'], ['filter' => ['auth', 'csrf']]);
+
 /** Dashboard Route */
-$routes->group('/', function($routes) {
-    $routes->get('dashboard', [DashboardController::class, 'index'], ['filter' => 'auth']);
+$routes->get('dashboard', [DashboardController::class, 'index'], ['filter' => 'auth']);
+$routes->group('/', ['filter' => 'auth:website'], static function($routes) {
 
     $routes->get('upload', [UploadController::class, 'index']);
     $routes->post('upload/proses', [UploadController::class, 'proses']);

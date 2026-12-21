@@ -24,12 +24,17 @@
         <nav class="complaint-tabs" aria-label="Cara menyampaikan pengaduan" data-complaint-tabs>
             <a class="complaint-tab" id="tab-pengaduan-online" href="#pengaduan-online"><i class="fa-solid fa-globe" aria-hidden="true"></i> Pengaduan Online</a>
             <a class="complaint-tab" id="tab-pengaduan-kantor" href="#pengaduan-kantor"><i class="fa-solid fa-building" aria-hidden="true"></i> Pengaduan Datang ke Kantor</a>
+            <a class="complaint-tab" id="tab-prosedur-pengaduan" href="#prosedur-pengaduan"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Prosedur Pengaduan</a>
         </nav>
 
         <div id="pengaduan-online" class="complaint-tab-panel">
         <section class="complaint-process" aria-labelledby="alur-pengaduan">
-            <div><p class="complaint-eyebrow">ALUR PENGADUAN</p><h2 id="alur-pengaduan">Jelas dari awal<br>hingga tindak lanjut.</h2></div>
-            <ol><li><span>01</span><div><h3>Ceritakan kendalanya</h3><p>Lengkapi informasi dan bukti pendukung bila ada.</p></div></li><li><span>02</span><div><h3>Kami periksa</h3><p>Petugas menelaah pengaduan dan memberikan tanggapan.</p></div></li><li><span>03</span><div><h3>Ikuti perkembangannya</h3><p>Buka tautan pribadi untuk melihat status penanganan.</p></div></li></ol>
+            <div class="complaint-process-intro"><p class="complaint-eyebrow">ALUR PENGADUAN</p><h2 id="alur-pengaduan">Jelas dari awal<br>hingga tindak lanjut.</h2><p>Tiga langkah mudah untuk menyampaikan dan memantau pengaduan Anda.</p></div>
+            <ol>
+                <li class="complaint-process-step"><div class="complaint-step-top"><span class="complaint-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16 3a2.1 2.1 0 0 1 3 3L8 17l-4 1 1-4Z"/><path d="m14 5 3 3"/></svg></span><span class="complaint-step-number">01</span></div><div><h3>Ceritakan kendalanya</h3><p>Lengkapi informasi dan bukti pendukung bila ada.</p></div></li>
+                <li class="complaint-process-step"><div class="complaint-step-top"><span class="complaint-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6m-12 6 2 2 5-5"/></svg></span><span class="complaint-step-number">02</span></div><div><h3>Kami periksa</h3><p>Petugas menelaah pengaduan dan memberikan tanggapan.</p></div></li>
+                <li class="complaint-process-step"><div class="complaint-step-top"><span class="complaint-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m7 13 3-3 3 3 4-5m-4 0h4v4"/></svg></span><span class="complaint-step-number">03</span></div><div><h3>Ikuti perkembangannya</h3><p>Buka tautan pribadi untuk melihat status penanganan.</p></div></li>
+            </ol>
         </section>
 
         <div class="complaint-workspace">
@@ -44,6 +49,7 @@
                     <fieldset><legend><span>A</span> Informasi pelapor</legend><div class="complaint-fields">
                         <div class="complaint-field"><label for="complaint-name">Nama lengkap <span>*</span></label><input id="complaint-name" name="name" autocomplete="name" maxlength="120" placeholder="Nama sesuai identitas" value="<?= esc(old('name'), 'attr') ?>" required></div>
                         <div class="complaint-field"><label for="complaint-phone">Nomor telepon / WhatsApp <span>*</span></label><input id="complaint-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" pattern="[0-9+() .\-]{8,25}" placeholder="Contoh: 081234567890" value="<?= esc(old('phone'), 'attr') ?>" required></div>
+                        <div class="complaint-field complaint-field-wide"><label for="complaint-mother-name">Nama ibu kandung <small>Opsional</small></label><input id="complaint-mother-name" name="mother_name" maxlength="120" autocomplete="off" placeholder="Nama lengkap ibu kandung" value="<?= esc(old('mother_name'), 'attr') ?>"></div>
                         <div class="complaint-field complaint-field-wide"><label for="complaint-email">Alamat email <span>*</span></label><input id="complaint-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="nama@email.com" value="<?= esc(old('email'), 'attr') ?>" aria-describedby="complaint-email-help" required><small id="complaint-email-help">Tautan pelacakan pribadi dikirim ke email ini. Pastikan email aktif dan benar. Notifikasi dikirim dari <?= esc(complaint_email()) ?>.</small></div>
                     </div></fieldset>
                     <fieldset><legend><span>B</span> Cerita dan rincian pengaduan</legend><div class="complaint-fields">
@@ -105,6 +111,9 @@
                     <div class="complaint-safety-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><p><b>Tetap jaga informasi pribadi.</b><br>Petugas tidak meminta PIN, kata sandi, maupun kode OTP untuk menangani laporan Anda.</p></div>
                 </aside>
             </div>
+        </div>
+        <div id="prosedur-pengaduan" class="complaint-tab-panel">
+            <?= view('main/complaint_procedure') ?>
         </div>
     </div>
 </main>

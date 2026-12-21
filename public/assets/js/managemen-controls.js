@@ -1,6 +1,8 @@
-function pemegangSahamForm() {
+function pemegangSahamForm(security = {}) {
     return {
-        csrf: '<?= csrf_hash() ?>',
+        csrf: security.hash || '',
+        csrfName: security.name || '',
+        imageSize: '',
         message: '',
         imageFile: null,
         imageUrl: '',
@@ -21,6 +23,15 @@ function pemegangSahamForm() {
             const file = event.target.files[0];
             if (!file) return;
 
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                this.message = 'Gunakan JPG, PNG, atau WEBP maksimal 5 MB.';
+                event.target.value = '';
+                return;
+            }
+            this.message = '';
+            this.imageFile = null;
+            this.imageSize = '';
+            if (this.imageUrl.startsWith('blob:')) URL.revokeObjectURL(this.imageUrl);
             this.imageUrl = URL.createObjectURL(file);
 
             this.$nextTick(() => {
@@ -34,39 +45,37 @@ function pemegangSahamForm() {
             });
         },
 
-        // ✅ jadikan Promise supaya bisa ditunggu
-        cropImage() {
-            return new Promise((resolve, reject) => {
-                if (!this.cropper) return resolve(null);
-
-                const canvas = this.cropper.getCroppedCanvas();
-                canvas.toBlob((blob) => {
-                    if (!blob) return reject('Gagal membuat blob dari canvas');
-
-                    let nama = this.form.nama ?
-                        this.form.nama.trim()
-                        .replace(/[.,]/g, '_')
-                        .replace(/\s+/g, '_')
-                        .replace(/[^a-zA-Z0-9_]/g, '') :
-                        'cropped';
-
-                    let fileName = `${nama}.png`;
-
-                    this.imageFile = new File([blob], fileName, {
-                        type: "image/png"
-                    });
-
-                    this.imageUrl = canvas.toDataURL();
-                    this.cropper.destroy();
-                    this.cropper = null;
-
-                    resolve(this.imageFile);
-                }, "image/png");
+        async cropImage() {
+            if (!this.cropper) return this.imageFile;
+            const canvas = this.cropper.getCroppedCanvas({
+                maxWidth: 768,
+                maxHeight: 1024,
+                fillColor: '#ffffff',
+                imageSmoothingEnabled: true,
+                imageSmoothingQuality: 'high'
             });
+            if (!canvas) throw new Error('Foto tidak dapat diproses. Pilih ulang gambar.');
+            let blob;
+            for (const quality of [0.82, 0.72, 0.62, 0.52]) {
+                blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+                if (!blob) throw new Error('Foto gagal dikompres. Pilih ulang gambar.');
+                if (blob.size <= 512 * 1024) break;
+            }
+            if (blob.size > 1024 * 1024) throw new Error('Foto masih terlalu besar setelah dikompres. Gunakan gambar lain.');
+            const name = this.form.nama.trim().replace(/[^a-zA-Z0-9_-]+/g, '_') || 'profil';
+            this.imageFile = new File([blob], `${name}.jpg`, { type: 'image/jpeg' });
+            this.cropper.destroy();
+            this.cropper = null;
+            if (this.imageUrl.startsWith('blob:')) URL.revokeObjectURL(this.imageUrl);
+            this.imageUrl = URL.createObjectURL(blob);
+            this.imageSize = `Ukuran setelah kompresi: ${Math.ceil(blob.size / 1024)} KB`;
+            return this.imageFile;
         },
 
         resetImage() {
             this.imageFile = null;
+            this.imageSize = '';
+            if (this.imageUrl.startsWith('blob:')) URL.revokeObjectURL(this.imageUrl);
             this.imageUrl = '';
             if (this.cropper) {
                 this.cropper.destroy();
@@ -107,7 +116,7 @@ function pemegangSahamForm() {
                 await this.cropImage();
 
                 let formData = new FormData();
-                formData.append('<?= csrf_token() ?>', this.csrf);
+                formData.append(this.csrfName, this.csrf);
 
                 if (this.imageFile) {
                     formData.append('image', this.imageFile);
@@ -128,6 +137,11 @@ function pemegangSahamForm() {
 
                 const result = await res.json();
 
+                if (result.csrf) this.csrf = result.csrf;
+                if (result.status !== 'success') {
+                    this.message = result.message || 'Data gagal disimpan.';
+                    return;
+                }
                 if (result.status === 'success') {
                     this.message = result.message;
                     this.csrf = result.csrf;
@@ -148,7 +162,7 @@ function pemegangSahamForm() {
                     setTimeout(() => history.back(), 1000);
                 }
             } catch (err) {
-                this.message = 'Terjadi kesalahan saat menyimpan';
+                this.message = err.message || 'Terjadi kesalahan saat menyimpan';
             }
         }
     }

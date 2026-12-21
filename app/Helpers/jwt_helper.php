@@ -10,8 +10,9 @@ function generateAccessToken($user)
         'iss' => 'yourdomain.com',
         'aud' => 'yourdomain.com',
         'iat' => time(),
-        'exp' => time() + 60 * 2, // 5 menit
+        'exp' => time() + 60 * 2, // 2 menit
         'uid' => $user['id'],
+        'ver' => (int) ($user['auth_version'] ?? 0),
         'logout' => '/logout',
         'data' => [
             "username" => $user['username']
@@ -27,6 +28,7 @@ function generateRefreshToken($user)
         'iat' => time(),
         'exp' => time() + 3600 * 24 * 7, // 7 hari
         'uid' => $user['id'],
+        'ver' => (int) ($user['auth_version'] ?? 0),
         'logout' => '/logout',
         'data' => [
             "username" => $user['username']

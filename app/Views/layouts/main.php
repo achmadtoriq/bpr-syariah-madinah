@@ -50,14 +50,21 @@
     <?php endif; ?>
     <link rel="stylesheet" href="/assets/css/whatsapp-contact.css?v=<?= filemtime(FCPATH . 'assets/css/whatsapp-contact.css') ?>">
     <script src="/assets/js/whatsapp-contact.js?v=<?= filemtime(FCPATH . 'assets/js/whatsapp-contact.js') ?>" defer></script>
-    <?php if (($pageView ?? '') === 'dashboard/complaints/detail'): ?>
+    <?php if (in_array($pageView ?? '', ['dashboard/complaints/detail', 'dashboard/wbs/detail'], true)): ?>
     <script src="/assets/js/complaint-update.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-update.js') ?>" defer></script>
     <?php endif; ?>
-    <?php if (($pageView ?? '') === 'main/complaints'): ?>
+    <?php if (in_array($pageView ?? '', ['main/complaints', 'main/wbs/index'], true)): ?>
     <link rel="stylesheet" href="/assets/css/complaints.css?v=<?= filemtime(FCPATH . 'assets/css/complaints.css') ?>">
     <script src="/assets/js/complaint-tabs.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-tabs.js') ?>" defer></script>
     <script src="/assets/js/complaint-attachment.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-attachment.js') ?>" defer></script>
     <script src="/assets/js/complaint-form.js?v=<?= filemtime(FCPATH . 'assets/js/complaint-form.js') ?>" defer></script>
+    <?php endif; ?>
+    <?php if (str_starts_with($pageView ?? '', 'dashboard/users/')): ?>
+    <script src="/assets/js/user-management.js?v=<?= filemtime(FCPATH . 'assets/js/user-management.js') ?>" defer></script>
+    <?php endif; ?>
+    <?php if (($pageView ?? '') === 'main/wbs/index'): ?>
+    <link rel="stylesheet" href="/assets/css/wbs.css?v=<?= filemtime(FCPATH . 'assets/css/wbs.css') ?>">
+    <script src="/assets/js/wbs.js?v=<?= filemtime(FCPATH . 'assets/js/wbs.js') ?>" defer></script>
     <?php endif; ?>
 </head>
 
@@ -173,7 +180,7 @@
             background-color: #2563eb;
         }
     </style>
-    <?php if (empty($adminWorkspace)): ?>
+    <?php if (empty($adminWorkspace) && ($pageView ?? '') !== 'main/wbs/index'): ?>
     <?= view('layouts/whatsapp') ?>
     <?php endif; ?>
 </body>

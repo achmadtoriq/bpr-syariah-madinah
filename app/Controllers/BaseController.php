@@ -60,7 +60,7 @@ abstract class BaseController extends Controller
     protected function render(string $view, array $data = [], string $layout = 'layouts/main')
     {
         $data['pageView'] = ltrim($view, '/');
-        $data['seo'] = \App\Libraries\SeoMetadata::build(uri_string(), $data);
+        $data['seo'] = \App\Libraries\SeoMetadata::build(uri_string(), $data, (bool) ($data['privatePage'] ?? false));
         $data['title'] = $data['seo']['title'];
         // Render isi view dulu (sebagai konten)
         $data['header'] = view('layouts/header', $data);

@@ -8,13 +8,13 @@
             <div class="mt-2 cursor-pointer rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center transition hover:border-emerald-400 hover:bg-emerald-50/50"
                 @click="$refs.fileInput.click()"
                 x-show="!imageUrl">
-                <input id="management-photo" type="file" accept="image/*" class="hidden" x-ref="fileInput" @change="handleFile">
+                <input id="management-photo" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" x-ref="fileInput" @change="handleFile">
                 <div class="flex flex-col items-center justify-center">
                     <span class="inline-flex size-12 items-center justify-center rounded-md bg-white text-slate-500 shadow-sm">
                         <span class="admin-icon text-lg" aria-hidden="true"><?= dashboard_icon('plus') ?></span>
                     </span>
                     <p class="mt-3 text-sm font-bold text-slate-700">Upload file</p>
-                    <p class="mt-1 text-xs text-slate-500">PNG, JPG, SVG, WEBP, GIF</p>
+                    <p class="mt-1 text-xs text-slate-500">JPG, PNG, atau WEBP · Maksimal 5 MB. Otomatis dikompres menjadi JPG maksimal 768 × 1024 piksel.</p>
                 </div>
             </div>
 
@@ -25,6 +25,8 @@
                 <img :src="imageUrl" x-ref="image" class="mx-auto max-h-96" />
             </div>
         </div>
+
+        <p x-show="imageSize" x-text="imageSize" role="status" class="text-xs text-slate-500"></p>
 
         <div class="grid gap-5 md:grid-cols-2">
             <div class="md:col-span-2">

@@ -56,3 +56,19 @@
 .animate-pulse-slow {
   animation: pulse-slow 3s infinite ease-in-out;
 }
+
+/* Public complaint channels navigation */
+.public-complaint-menu{position:relative;font-size:14px;font-weight:600;color:#334155}
+.public-complaint-menu summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:5px 0}
+.public-complaint-menu summary::-webkit-details-marker{display:none}
+.public-complaint-menu summary i{font-size:10px;transition:transform .2s}
+.public-complaint-menu[open] summary i{transform:rotate(180deg)}
+.public-complaint-menu.is-active>summary,.public-complaint-menu summary:hover{color:#1d4ed8}
+.public-complaint-dropdown{position:absolute;top:100%;left:0;width:285px;padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 15px 40px #152b4b20;z-index:60}
+.public-complaint-dropdown a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;font-size:12px;color:#334155}
+.public-complaint-dropdown a:hover,.public-complaint-dropdown a[aria-current=page]{background:#eff6ff;color:#1d4ed8}
+.public-complaint-dropdown a>i{color:#2563eb;width:18px;text-align:center}
+.public-complaint-dropdown small{display:block;font-size:10px;font-weight:400;color:#64748b;margin-top:3px}
+.public-complaint-menu-mobile>summary{padding:10px 12px;justify-content:space-between}
+.public-complaint-menu-mobile .public-complaint-dropdown{position:static;width:auto;margin-left:12px;box-shadow:none;border:0;border-left:2px solid #bfdbfe;border-radius:0}
+.public-complaint-menu :is(summary,a):focus-visible{outline:3px solid #93c5fd;outline-offset:3px}

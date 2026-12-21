@@ -1,0 +1,1 @@
+<?php foreach (['error', 'success'] as $notice): ?><?php if (session($notice)): ?><div class="admin-alert admin-alert-<?= $notice === 'error' ? 'error' : 'success' ?>" role="<?= $notice === 'error' ? 'alert' : 'status' ?>"><?= esc(session($notice)) ?></div><?php endif; ?><?php endforeach; ?>

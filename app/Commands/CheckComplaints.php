@@ -29,7 +29,7 @@ class CheckComplaints extends BaseCommand
             $db = db_connect();
             $db->initialize();
             $schemas = [
-                'complaints' => ['id', 'ticket', 'token_hash', 'name', 'email', 'phone', 'category', 'subject', 'message', 'status', 'attachment', 'attachment_name', 'email_sent', 'source', 'created_at', 'updated_at'],
+                'complaints' => ['id', 'ticket', 'token_hash', 'name', 'mother_name', 'email', 'phone', 'category', 'subject', 'message', 'status', 'attachment', 'attachment_name', 'email_sent', 'source', 'created_at', 'updated_at'],
                 'complaint_updates' => ['id', 'complaint_id', 'status', 'message', 'is_internal', 'created_at'],
                 'complaint_receipts' => ['id', 'complaint_id', 'token_cipher', 'status', 'attempts', 'created_at', 'available_at', 'locked_at', 'sent_at'],
             ];

@@ -74,7 +74,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
 
                 <a href="<?= base_url('/galeri') ?>" class="text-sm font-semibold transition <?= $uri->getPath() === '/galeri' ? 'text-blue-700 font-bold border-b-2 border-blue-600 py-1' : 'text-slate-700 hover:text-blue-600' ?>">Galeri</a>
                 <?php if (complaint_menu_enabled()): ?>
-                <a href="<?= base_url('pengaduan') ?>" <?= trim($uri->getPath(), '/') === 'pengaduan' ? 'aria-current="page"' : '' ?> class="text-sm font-semibold transition <?= trim($uri->getPath(), '/') === 'pengaduan' ? 'text-blue-700 font-bold border-b-2 border-blue-600 py-1' : 'text-slate-700 hover:text-blue-600' ?>">Pengaduan</a>
+                <?= view('layouts/complaint_menu', ['mobile' => false]) ?>
                 <?php endif; ?>
                 <a href="<?= base_url('/hubungi_kami') ?>" class="text-sm font-semibold transition <?= $uri->getPath() === '/hubungi_kami' ? 'text-blue-700 font-bold border-b-2 border-blue-600 py-1' : 'text-slate-700 hover:text-blue-600' ?>">Kontak Kami</a>
             </nav>
@@ -136,7 +136,7 @@ $arr_tentang_kami = array('/profil', '/managemen', '/struktur_organisasi', '/pen
 
             <a href="<?= base_url('/galeri') ?>" class="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 rounded-lg">Galeri</a>
             <?php if (complaint_menu_enabled()): ?>
-            <a href="<?= base_url('pengaduan') ?>" <?= trim($uri->getPath(), '/') === 'pengaduan' ? 'aria-current="page"' : '' ?> class="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 rounded-lg">Pengaduan Nasabah</a>
+                <?= view('layouts/complaint_menu', ['mobile' => true]) ?>
             <?php endif; ?>
             <a href="<?= base_url('/hubungi_kami') ?>" class="block px-3 py-2.5 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-700 rounded-lg">Kontak Kami</a>
 
