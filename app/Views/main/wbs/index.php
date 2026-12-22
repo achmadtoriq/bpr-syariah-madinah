@@ -34,7 +34,16 @@
                 </form>
                 <?php endif; ?>
             </section>
-            <aside class="complaint-sidebar"><section class="wbs-side-card"><span class="complaint-section-number">PENGELOLAAN TERPISAH</span><h2>Saluran khusus.<br>Penanganan terarah.</h2><p>Laporan WBS tidak masuk ke daftar pengaduan nasabah. Akses pengelola dibatasi pada akun petugas yang ditunjuk.</p></section><section class="complaint-help-card"><p class="complaint-eyebrow">SEBELUM MENGIRIM</p><h2>Perhatikan informasi yang dibagikan.</h2><ul class="wbs-tips"><li>Sampaikan dugaan, fakta, dan bukti secara jelas.</li><li>Untuk laporan anonim, periksa kembali nama pada kronologi, gambar, nama file, serta metadata PDF.</li><li>Simpan tautan pribadi di tempat yang aman. Tanpa tautan tersebut, pelacakan mandiri tidak dapat dibuka kembali.</li><li>Pengaturan anonim pada formulir tidak menghapus catatan akses teknis milik server atau penyedia jaringan.</li></ul></section></aside>
+            <aside class="complaint-sidebar"><section class="wbs-side-card wbs-protection" aria-labelledby="wbs-protection-title">
+                    <span class="complaint-section-number">WHISTLEBLOWER PROTECTION</span>
+                    <h2 id="wbs-protection-title">Jaminan Kerahasiaan &amp; Keamanan</h2>
+                    <p>Sesuai kebijakan Anti-Fraud, <strong>PT BPRS Madinah Lamongan</strong> memberikan perlindungan penuh terhadap:</p>
+                    <ul class="wbs-protection-list">
+                        <li>Kerahasiaan identitas dan data pribadi pelapor.</li>
+                        <li>Perlindungan dari segala bentuk intimidasi, pembalasan, atau diskriminasi.</li>
+                        <li>Pemeriksaan dilakukan secara independen oleh Tim Audit Intern (SKAI).</li>
+                    </ul>
+                </section><section class="complaint-help-card"><p class="complaint-eyebrow">SEBELUM MENGIRIM</p><h2>Perhatikan informasi yang dibagikan.</h2><ul class="wbs-tips"><li>Sampaikan dugaan, fakta, dan bukti secara jelas.</li><li>Untuk laporan anonim, periksa kembali nama pada kronologi, gambar, nama file, serta metadata PDF.</li><li>Simpan tautan pribadi di tempat yang aman. Tanpa tautan tersebut, pelacakan mandiri tidak dapat dibuka kembali.</li><li>Pengaturan anonim pada formulir tidak menghapus catatan akses teknis milik server atau penyedia jaringan.</li></ul></section></aside>
         </div>
     </div>
 </main>

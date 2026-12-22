@@ -79,7 +79,7 @@ class AdminComplaintsController extends BaseController
             (new ComplaintModel())->update($id, ['email_sent' => $sent]);
         }
         return redirect()->to(base_url('admin/pengaduan/' . $id))
-            ->with('success', $sent ? 'Pembaruan tersimpan.' : 'Pembaruan tersimpan, tetapi email belum terkirim. Pelapor tetap dapat melihatnya melalui tautan pribadi.');
+            ->with('success', $internal ? 'Catatan internal tersimpan. Tidak ada email yang dikirim ke pelapor.' : ($sent ? 'Pembaruan tersimpan dan notifikasi email telah dikirim ke pelapor.' : 'Pembaruan tersimpan, tetapi email belum terkirim. Pelapor tetap dapat melihatnya melalui tautan pribadi.'));
     }
 
     public function attachment(int $id)
